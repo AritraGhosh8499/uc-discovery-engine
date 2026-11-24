@@ -160,7 +160,8 @@ def freeze():
                + [f"renamed: {d[i]['name']} -> {f[i]['name']}" for i in f if i in d and f[i]["name"] != d[i]["name"]]
                + [f"redefined: {f[i]['name']}" for i in f if i in d and f[i]["definition"] != d[i]["definition"]]
                + [f"{k.replace('_', ' ')} changed: {f[i]['name']} ({d[i].get(k)} -> {f[i].get(k)})"
-                  for i in f if i in d for k in ("driver_type", "severity_hint", "evidence") if f[i].get(k) != d[i].get(k)]
+                  for i in f if i in d for k in ("driver_type", "severity_hint") if f[i].get(k) != d[i].get(k)]
+               + [f"marked as untested hypothesis: {f[i]['name']}" for i in f if f[i].get("evidence") == "hypothesis"]
                + [f"quotes removed (not found in collected posts): {f[i]['name']}"
                   for i in f if i in d and not f[i].get("quote_1") and d[i].get("quote_1")])
     from . import runlog
