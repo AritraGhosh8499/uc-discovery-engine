@@ -158,7 +158,11 @@ def freeze():
     changes = ([f"added: {f[i]['name']}" for i in f if i not in d]
                + [f"removed: {d[i]['name']}" for i in d if i not in f]
                + [f"renamed: {d[i]['name']} -> {f[i]['name']}" for i in f if i in d and f[i]["name"] != d[i]["name"]]
-               + [f"redefined: {f[i]['name']}" for i in f if i in d and f[i]["definition"] != d[i]["definition"]])
+               + [f"redefined: {f[i]['name']}" for i in f if i in d and f[i]["definition"] != d[i]["definition"]]
+               + [f"{k.replace('_', ' ')} changed: {f[i]['name']} ({d[i].get(k)} -> {f[i].get(k)})"
+                  for i in f if i in d for k in ("driver_type", "severity_hint", "evidence") if f[i].get(k) != d[i].get(k)]
+               + [f"quotes removed (not found in collected posts): {f[i]['name']}"
+                  for i in f if i in d and not f[i].get("quote_1") and d[i].get("quote_1")])
     from . import runlog
     runlog.log("4_codebook", {"draft_themes": len(d), "final_themes": len(f), "human_edits": changes,
                               "themes": [t["name"] for t in final["codebook"]["themes"]]})
