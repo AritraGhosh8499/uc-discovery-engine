@@ -1,0 +1,11 @@
+-r requirements.txt
+google-play-scraper
+requests
+praw
+youtube-comment-downloader
+pypdf
+torch
+transformers
+sentence-transformers
+bertopic
+scikit-learn

@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.streamlit/secrets.toml
+data/raw/
+data/llm_labels.jsonl
+data/labelled_partial.parquet
+data/last_batch_id.txt
+.DS_Store
