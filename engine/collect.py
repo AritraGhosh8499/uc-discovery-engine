@@ -68,7 +68,17 @@ def _write(source: str, rows: list[dict]) -> None:
     with out.open("w", encoding="utf-8") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False, default=str) + "\n")
-    print(f"[{source}] wrote {len(rows)} items -> {out.relative_to(ROOT)}")
+    by_where: dict[str, int] = {}
+    for r in rows:
+        by_where[r["source_detail"]] = by_where.get(r["source_detail"], 0) + 1
+    print(f"[{source}] collected {len(rows)} items -> {out.relative_to(ROOT)}")
+    for w, n in sorted(by_where.items(), key=lambda x: -x[1]):
+        print(f"    {w}: {n}")
+    log_p = ROOT / "data" / "collection_log.json"
+    log = json.loads(log_p.read_text()) if log_p.exists() else {}
+    log[source] = {"collected_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                   "items": len(rows), "by_where": by_where}
+    log_p.write_text(json.dumps(log, indent=2))
 
 
 def _row(source, detail, text, rating=None, date=None, url=None, **meta):
@@ -206,6 +216,80 @@ def _reddit_comments(permalink: str, limit: int = 30) -> list[dict]:
     return out[:limit]
 
 
+ARCTIC = "https://arctic-shift.photon-reddit.com/api"
+
+
+def _arctic(path: str, params: dict) -> list[dict]:
+    for attempt in range(4):
+        r = S.get(f"{ARCTIC}/{path}", params=params, timeout=60)
+        if r.status_code in (429, 500, 502, 503, 504):
+            time.sleep(5 * (attempt + 1))
+            continue
+        r.raise_for_status()
+        return r.json().get("data") or []
+    return []
+
+
+def reddit_archive(per_query: int = 100, comments_for_top: int = 80) -> list[dict]:
+    """Public Reddit posts and comments via the Arctic Shift archive (no key needed).
+    Used because Reddit refuses anonymous requests and its API would not issue an app.
+    Finds: (a) posts and comments mentioning UC in Indian city/household subs,
+           (b) 'who do I call?' posts, plus the comments under the busiest threads."""
+    rows, posts = [], {}
+
+    def add_post(d, sub, q, kind):
+        if d["id"] in posts:
+            return
+        text = (d.get("title", "") + "\n" + (d.get("selftext") or "")).strip()
+        if d.get("selftext") in ("[deleted]", "[removed]"):
+            text = d.get("title", "")
+        posts[d["id"]] = (d, kind)
+        rows.append(_row("reddit", f"r/{sub}", text, None, datetime.fromtimestamp(d["created_utc"], tz=timezone.utc),
+                         "https://www.reddit.com" + d.get("permalink", f"/comments/{d['id']}"), kind=kind, query=q,
+                         score=d.get("score"), n_comments=d.get("num_comments"), is_post=True, subreddit=sub,
+                         via="arctic_shift"))
+
+    def add_comment(c, sub, kind, parent_title=None, q=None):
+        body = c.get("body") or ""
+        if body in ("[deleted]", "[removed]") or not body.strip():
+            return
+        link = c.get("link_id", "").replace("t3_", "")
+        rows.append(_row("reddit", f"r/{sub}", body, None, datetime.fromtimestamp(c["created_utc"], tz=timezone.utc),
+                         f"https://www.reddit.com/r/{sub}/comments/{link}/_/{c['id']}/", kind=kind, query=q,
+                         parent_title=parent_title, score=c.get("score"), is_post=False, subreddit=sub,
+                         via="arctic_shift"))
+
+    for sub in REDDIT_SUBS:
+        for q in UC_TERMS[:3]:
+            try:
+                for d in _arctic("posts/search", {"subreddit": sub, "query": q, "limit": per_query}):
+                    add_post(d, sub, q, "uc_mention")
+                for c in _arctic("comments/search", {"subreddit": sub, "body": q, "limit": per_query}):
+                    add_comment(c, sub, "uc_mention", q=q)
+            except Exception as e:  # noqa: BLE001
+                print(f"[reddit-archive] {sub} {q}: {e}")
+            time.sleep(1)
+    for sub in REDDIT_SUBS[:8]:
+        for q in NEED_QUERIES:
+            try:
+                for d in _arctic("posts/search", {"subreddit": sub, "query": q, "limit": 50}):
+                    add_post(d, sub, q, "who_do_i_call")
+            except Exception as e:  # noqa: BLE001
+                print(f"[reddit-archive] {sub} {q}: {e}")
+            time.sleep(1)
+    # Replies are where people name what they use instead ("I just call my society's plumber").
+    busiest = sorted(posts.values(), key=lambda x: -(x[0].get("num_comments") or 0))[:comments_for_top]
+    for d, kind in busiest:
+        try:
+            for c in _arctic("comments/search", {"link_id": d["id"], "limit": 40}):
+                add_comment(c, d.get("subreddit", ""), kind, parent_title=d.get("title"))
+        except Exception as e:  # noqa: BLE001
+            print(f"[reddit-archive] comments {d['id']}: {e}")
+        time.sleep(1)
+    _write("reddit", rows)
+    return rows
+
+
 def reddit(per_query: int = 50, comments_for_top: int = 60) -> list[dict]:
     import os
     if os.environ.get("REDDIT_CLIENT_ID", "paste-here") not in ("", "paste-here"):
@@ -218,9 +302,8 @@ def reddit(per_query: int = 50, comments_for_top: int = 60) -> list[dict]:
             data = _reddit_get(f"https://www.reddit.com/r/{sub}/search.json",
                                {"q": q, "restrict_sr": 1, "sort": "relevance", "t": "all", "limit": per_query})
         except PermissionError:
-            print("[reddit] anonymous access refused (403). Add REDDIT_CLIENT_ID / REDDIT_CLIENT_SECRET "
-                  "to .env to use the official API instead.")
-            return []
+            print("[reddit] anonymous access refused (403); using the Arctic Shift public archive instead.")
+            return reddit_archive()
         except Exception as e:  # noqa: BLE001
             print(f"[reddit] {sub} {q}: {e}")
             continue

@@ -9,6 +9,7 @@ Run after `python -m engine.clean`.
 """
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import pandas as pd
@@ -34,6 +35,24 @@ def run():
         g.sort_values("date", ascending=False)[cols].to_csv(folder / "posts.csv", index=False)
         dr = f"{g.date.min()} to {g.date.max()}" if g.date.notna().any() else "n/a"
         lines.append(f"| {src} | [{folder.name}/]({folder.name}/posts.csv) | {len(g):,} | {dr} |")
+    log_p = ROOT / "data" / "collection_log.json"
+    if log_p.exists():
+        log = json.loads(log_p.read_text())
+        lines += ["", "## Collection runs (before cleaning)", "",
+                  "| Source | Collected at (UTC) | Items | Breakdown |", "|---|---|---|---|"]
+        for src, v in log.items():
+            top = ", ".join(f"{k}: {n}" for k, n in sorted(v["by_where"].items(), key=lambda x: -x[1])[:15])
+            lines.append(f"| {src} | {v['collected_at']} | {v['items']:,} | {top} |")
+    if "reddit" in set(df.source):
+        r = df[df.source == "reddit"]
+        lines += ["", "## Reddit posts after cleaning, by subreddit and type", "",
+                  "| Subreddit | UC mentions | Who do I call? | Total |", "|---|---|---|---|"]
+        ct = pd.crosstab(r["where"], r["kind"])
+        for sub, row in ct.sort_values(by=list(ct.columns), ascending=False).iterrows():
+            lines.append(f"| {sub} | {row.get('uc_mention', 0)} | {row.get('who_do_i_call', 0)} | {row.sum()} |")
+        lines.append("")
+        lines.append("Reddit refuses anonymous requests, so Reddit items come from the public Arctic Shift "
+                     "archive (arctic-shift.photon-reddit.com); each row links to the original Reddit page.")
     lines += ["", "Columns: `id` (stable hash), `source`, `where` (sort order / subreddit / video id / file),",
               "`date`, `rating` (stars, stores only), `kind` (review / uc_mention / who_do_i_call),",
               "`lang` (english / hinglish / hindi / other), `text`, `url`."]
