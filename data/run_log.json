@@ -1,0 +1,139 @@
+{
+  "1_collect": {
+    "status": "done",
+    "at": "2026-11-24T18:55:28+00:00",
+    "stats": {
+      "by_source": {
+        "reddit": 2351,
+        "play_store": 2800,
+        "app_store": 1000,
+        "youtube": 1510
+      },
+      "by_where": {
+        "reddit": {
+          "r/delhi": 144,
+          "r/india": 389,
+          "r/hyderabad": 636,
+          "r/chennai": 51,
+          "r/indiasocial": 134,
+          "r/bangalore": 455,
+          "r/mumbai": 155,
+          "r/pune": 69,
+          "r/gurgaon": 40,
+          "r/Chennai": 278
+        },
+        "play_store": {
+          "newest": 1400,
+          "most_relevant": 1400
+        },
+        "app_store": {
+          "mostrecent": 500,
+          "mosthelpful": 500
+        },
+        "youtube": {
+          "ssi5bRjiqNw": 26,
+          "kCuaaEewDzI": 120,
+          "OIKAZzPiPmw": 120,
+          "MPCycaPFvzw": 120,
+          "kTjBjERqrJ4": 25,
+          "MwDuQ_Xdjys": 18,
+          "VUc6HKJIUAI": 15,
+          "0zeQzEmQX98": 52,
+          "yuGZxi7Hg_U": 8,
+          "SMEQZojl8H0": 120,
+          "MH8H9UlxLYc": 111,
+          "3fbai0sJCfw": 30,
+          "qPF6hbFHCUc": 17,
+          "fDFKu9U0NLY": 2,
+          "QdbeNS-mHlI": 74,
+          "DVyJuwayoRw": 1,
+          "mXePHoT9s0o": 10,
+          "V8pE2HVr_iQ": 18,
+          "QSU_wX6ycBA": 22,
+          "vMRYgKKI3YE": 15,
+          "10yD_dQb5wc": 26,
+          "jqnI0HSonhw": 9,
+          "L1gdupR2fxI": 57,
+          "kHIxJ71AIJU": 11,
+          "ap-RtXiiiQ4": 29,
+          "sbn7gpidVkM": 88,
+          "0Zyf6PKtqs8": 120,
+          "_xxhAGIGF5g": 25,
+          "uDe7fX7f1rY": 20,
+          "vY1Ks-nqzLo": 3,
+          "9n9gHFWk74c": 3,
+          "VRM-yYlA6k4": 43,
+          "sc-akejoCS4": 53,
+          "BLaEq7YdiLk": 99
+        }
+      },
+      "total": 7661
+    },
+    "samples": [],
+    "note": ""
+  },
+  "2_clean": {
+    "status": "done",
+    "at": "2026-11-24T18:58:12+00:00",
+    "stats": {
+      "raw_total": 7661,
+      "raw_by_source": {
+        "play_store": 2800,
+        "reddit": 2351,
+        "youtube": 1510,
+        "app_store": 1000
+      },
+      "masked_pii_posts": 129,
+      "dropped_duplicates": 729,
+      "dropped_spam_or_no_signal": 390,
+      "clean_total": 6428,
+      "clean_by_source": {
+        "play_store": 2201,
+        "reddit": 2158,
+        "youtube": 1092,
+        "app_store": 977
+      },
+      "lang": {
+        "english": 6067,
+        "hinglish": 327,
+        "other": 22,
+        "hindi": 12
+      },
+      "low_info": 762,
+      "for_labelling": 5666
+    },
+    "samples": [
+      {
+        "source": "app_store",
+        "text": "good. good",
+        "note": "dropped: duplicate"
+      },
+      {
+        "source": "app_store",
+        "text": "Good. Good",
+        "note": "dropped: duplicate"
+      },
+      {
+        "source": "play_store",
+        "text": "superrrrr",
+        "note": "dropped: spam / no signal"
+      },
+      {
+        "source": "reddit",
+        "text": "Urban Company",
+        "note": "dropped: spam / no signal"
+      },
+      {
+        "source": "app_store",
+        "text": "Rate kam karo. Log aate hai time pe aur jate hai time pe .",
+        "note": "kept: Hinglish (translated at labelling)"
+      },
+      {
+        "source": "app_store",
+        "text": "Fraud. Mere acc se paisa cut gya sab number band hai cc ke kaise help mang sakte hai there is no booking showed this is very inconvenient",
+        "note": "kept: Hinglish (translated at labelling)"
+      }
+    ],
+    "note": ""
+  }
+}

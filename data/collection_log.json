@@ -1,0 +1,74 @@
+{
+  "reddit": {
+    "collected_at": "2026-11-24T18:10:10+00:00",
+    "items": 2351,
+    "by_where": {
+      "r/delhi": 144,
+      "r/india": 389,
+      "r/hyderabad": 636,
+      "r/chennai": 51,
+      "r/indiasocial": 134,
+      "r/bangalore": 455,
+      "r/mumbai": 155,
+      "r/pune": 69,
+      "r/gurgaon": 40,
+      "r/Chennai": 278
+    }
+  },
+  "play_store": {
+    "collected_at": "2026-11-24T18:12:45+00:00",
+    "items": 2800,
+    "by_where": {
+      "newest": 1400,
+      "most_relevant": 1400
+    }
+  },
+  "app_store": {
+    "collected_at": "2026-11-24T18:13:12+00:00",
+    "items": 1000,
+    "by_where": {
+      "mostrecent": 500,
+      "mosthelpful": 500
+    }
+  },
+  "youtube": {
+    "collected_at": "2026-11-24T18:15:18+00:00",
+    "items": 1510,
+    "by_where": {
+      "ssi5bRjiqNw": 26,
+      "kCuaaEewDzI": 120,
+      "OIKAZzPiPmw": 120,
+      "MPCycaPFvzw": 120,
+      "kTjBjERqrJ4": 25,
+      "MwDuQ_Xdjys": 18,
+      "VUc6HKJIUAI": 15,
+      "0zeQzEmQX98": 52,
+      "yuGZxi7Hg_U": 8,
+      "SMEQZojl8H0": 120,
+      "MH8H9UlxLYc": 111,
+      "3fbai0sJCfw": 30,
+      "qPF6hbFHCUc": 17,
+      "fDFKu9U0NLY": 2,
+      "QdbeNS-mHlI": 74,
+      "DVyJuwayoRw": 1,
+      "mXePHoT9s0o": 10,
+      "V8pE2HVr_iQ": 18,
+      "QSU_wX6ycBA": 22,
+      "vMRYgKKI3YE": 15,
+      "10yD_dQb5wc": 26,
+      "jqnI0HSonhw": 9,
+      "L1gdupR2fxI": 57,
+      "kHIxJ71AIJU": 11,
+      "ap-RtXiiiQ4": 29,
+      "sbn7gpidVkM": 88,
+      "0Zyf6PKtqs8": 120,
+      "_xxhAGIGF5g": 25,
+      "uDe7fX7f1rY": 20,
+      "vY1Ks-nqzLo": 3,
+      "9n9gHFWk74c": 3,
+      "VRM-yYlA6k4": 43,
+      "sc-akejoCS4": 53,
+      "BLaEq7YdiLk": 99
+    }
+  }
+}

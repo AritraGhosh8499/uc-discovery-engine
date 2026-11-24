@@ -1,0 +1,27 @@
+{
+  "raw_total": 7661,
+  "raw_by_source": {
+    "play_store": 2800,
+    "reddit": 2351,
+    "youtube": 1510,
+    "app_store": 1000
+  },
+  "masked_pii_posts": 129,
+  "dropped_duplicates": 729,
+  "dropped_spam_or_no_signal": 390,
+  "clean_total": 6428,
+  "clean_by_source": {
+    "play_store": 2201,
+    "reddit": 2158,
+    "youtube": 1092,
+    "app_store": 977
+  },
+  "lang": {
+    "english": 6067,
+    "hinglish": 327,
+    "other": 22,
+    "hindi": 12
+  },
+  "low_info": 762,
+  "for_labelling": 5666
+}
