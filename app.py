@@ -34,31 +34,12 @@ st.title("What brings Urban Company customers back within 90 days?")
 st.caption("An AI discovery engine over public feedback. Goal metric: share of customers who complete another "
            "core-category booking within 90 days of a completed booking (InstaHelp excluded).")
 
-tabs = st.tabs(["How it works", "Top opportunities", "Three views", "Cuts", "Who do I call?",
+tabs = st.tabs(["How this was built", "Top opportunities", "Three views", "Cuts", "Who do I call?",
                 "Codebook", "Evidence Log", "Try it live"])
 
 with tabs[0]:
-    st.graphviz_chart("""
-    digraph G { rankdir=LR; node [shape=box, style="rounded,filled", fillcolor="#eef2ff", fontname=Helvetica];
-      A [label="1. Collect\\nPlay Store · App Store · Reddit\\nYouTube · investor docs"];
-      B [label="2. Clean\\ndedupe · spam · Hinglish"];
-      C [label="3a. Discover themes\\nBERTopic + LLM\\n(human-reviewed codebook)"];
-      D [label="3b. Label every post\\ntone · who-do-I-call · 13 fields"];
-      E [label="4. Split into 3 views\\nbad experience · no complaint\\nwho do I call?"];
-      F [label="5. Score\\nfrequency x severity x repeat link"];
-      G [label="6. Validate\\ngolden set · BERTopic agreement\\ncorrections log"];
-      A->B->C->D->E->F->G; }""")
-    c1, c2, c3 = st.columns(3)
-    c1.metric("Items collected", f"{clean_log.get('raw_total', 0):,}")
-    c2.metric("After cleaning", f"{clean_log.get('clean_total', 0):,}")
-    c3.metric("Scored with full labels", f"{scores.get('n_scored', 0):,}")
-    if clean_log:
-        src = pd.DataFrame({"raw": clean_log.get("raw_by_source", {}), "clean": clean_log.get("clean_by_source", {})}).fillna(0).astype(int)
-        st.subheader("Sources and volume")
-        st.dataframe(src, width="stretch")
-        st.caption(f"Dropped {clean_log.get('dropped_duplicates', 0)} duplicates and "
-                   f"{clean_log.get('dropped_spam_or_no_signal', 0)} spam / no-signal items. "
-                   f"Language mix: {clean_log.get('lang', {})}")
+    from walkthrough import render as render_walkthrough
+    render_walkthrough()
     st.subheader("Why three views?")
     st.markdown(
         "- **Negativity bias.** Angry people post more, so complaints look bigger than they are. Negative posts are "

@@ -134,6 +134,11 @@ def run():
     }
     (ROOT / "data" / "scores.json").write_text(json.dumps(out, indent=2, default=str, ensure_ascii=False))
     df.to_parquet(ROOT / "data" / "scored.parquet", index=False)
+    from . import runlog
+    runlog.log("7_score", {"scored": out["n_scored"], "view_sizes": out["view_sizes"], "churn_share": churn_share,
+                           "top5": [f"{t['theme_name']} ({t['combined_score']:.3f}, {t['lead_view']})" for t in top]},
+               [{"source": t["theme_name"], "text": t["quotes"][0]["text"] if t["quotes"] else "", "note": t["lead_view"]}
+                for t in top])
     print(json.dumps({k: out[k] for k in ("n_scored", "view_sizes", "churn_share")}, indent=2))
     for t in top:
         print(f"{t['combined_score']:.4f}  {t['theme_name']}  ({t['lead_view']})")

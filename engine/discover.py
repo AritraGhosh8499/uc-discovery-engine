@@ -108,6 +108,8 @@ Always include a catch-all 'other' theme last."""
 
 
 def run():
+    from . import runlog
+    runlog.start("3_discover", "embedding and clustering the sample...")
     df = pd.read_parquet(ROOT / "data" / "clean.parquet")
     s = sample(df)
     tm, topics, _ = cluster(s)
@@ -123,6 +125,8 @@ def run():
         body = f"Keywords: {kw}\n\nPosts ({len(docs)}):\n" + "\n".join(f"- {d[:600]}" for d in docs[:25])
         cards[t] = llm.parse(SYS_CARD, body, ClusterCard, effort="medium").model_dump() | {"size": len(docs)}
         print(t, cards[t]["name"], len(docs))
+        runlog.progress("3_discover", f"naming clusters ({len(cards)} done)", bertopic_clusters=len(set(topics)) - (1 if -1 in topics else 0),
+                        cluster_names={str(k): f"{v['name']} ({v['size']})" for k, v in cards.items()})
     outliers = s[s.bertopic == -1].text.tolist()
 
     payload = json.dumps({"clusters": cards, "unclustered_examples": outliers[:40]}, ensure_ascii=False)
@@ -132,7 +136,33 @@ def run():
            "n_clusters": len(cards), "n_outliers": len(outliers)}
     (ROOT / "data" / "codebook_draft.json").write_text(json.dumps(out, indent=2, ensure_ascii=False))
     write_md(out)
+    from . import runlog
+    runlog.log("3_discover", {"sample_size": len(s), "sample_by_source": s.source.value_counts().to_dict(),
+                              "bertopic_clusters": len(cards), "unclustered": len(outliers),
+                              "cluster_names": {str(k): f"{v['name']} ({v['size']})" for k, v in cards.items()},
+                              "draft_themes": [t["name"] for t in out["codebook"]["themes"]],
+                              "model": llm.label().split(":")[0] + ":" + llm.MODEL_DISCOVERY},
+               [{"source": f"cluster {k}: {v['name']}", "text": v["quote_1"]} for k, v in list(cards.items())[:6]])
     return out
+
+
+def freeze():
+    """After Aritra edits the draft: copy to codebook.json (if not already) and log what changed."""
+    draft = json.loads((ROOT / "data" / "codebook_draft.json").read_text())
+    p = ROOT / "data" / "codebook.json"
+    if not p.exists():
+        p.write_text(json.dumps(draft, indent=2, ensure_ascii=False))
+    final = json.loads(p.read_text())
+    d = {t["id"]: t for t in draft["codebook"]["themes"]}
+    f = {t["id"]: t for t in final["codebook"]["themes"]}
+    changes = ([f"added: {f[i]['name']}" for i in f if i not in d]
+               + [f"removed: {d[i]['name']}" for i in d if i not in f]
+               + [f"renamed: {d[i]['name']} -> {f[i]['name']}" for i in f if i in d and f[i]["name"] != d[i]["name"]]
+               + [f"redefined: {f[i]['name']}" for i in f if i in d and f[i]["definition"] != d[i]["definition"]])
+    from . import runlog
+    runlog.log("4_codebook", {"draft_themes": len(d), "final_themes": len(f), "human_edits": changes,
+                              "themes": [t["name"] for t in final["codebook"]["themes"]]})
+    print(f"codebook frozen: {len(f)} themes, {len(changes)} human edits")
 
 
 def write_md(out: dict):
@@ -150,4 +180,5 @@ def write_md(out: dict):
 
 
 if __name__ == "__main__":
-    run()
+    import sys
+    freeze() if sys.argv[1:] == ["freeze"] else run()

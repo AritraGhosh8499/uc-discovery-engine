@@ -57,6 +57,11 @@ def golden_score():
     (D / "golden_report.json").write_text(json.dumps(rep, indent=2, ensure_ascii=False))
     # Every disagreement is a candidate correction; Aritra keeps the 2-3 that matter in corrections.csv.
     pd.DataFrame(fails).to_csv(D / "golden_disagreements.csv", index=False)
+    from . import runlog
+    old = runlog.read().get("8_validate", {}).get("stats", {})
+    runlog.log("8_validate", dict(old, golden_items=len(hu), golden_overall=overall, golden_per_field=rows,
+                                  corrections=int(len(pd.read_csv(D / "corrections.csv")))),
+               [{"source": f["field"], "text": f["text"], "note": f"AI: {f['ai']} · human: {f['human']}"} for f in fails[:4]])
     print(json.dumps({k: rep[k] for k in ("per_field_agreement", "overall")}, indent=2))
 
 
@@ -79,6 +84,10 @@ def bertopic_agreement():
            "nmi": round(float(normalized_mutual_info_score(s.bertopic, s.theme)), 3),
            "crosstab": pd.crosstab(s.bertopic, s.theme).to_dict()}
     (D / "bertopic_agreement.json").write_text(json.dumps(rep, indent=2, default=str))
+    from . import runlog
+    cur = runlog.read().get("8_validate", {})
+    runlog.log("8_validate", dict(cur.get("stats", {}), bertopic_agreement=rep["cluster_theme_agreement"],
+                                  adjusted_rand=rep["adjusted_rand"]), cur.get("samples"))
     print({k: rep[k] for k in ("n", "cluster_theme_agreement", "adjusted_rand", "nmi")})
 
 

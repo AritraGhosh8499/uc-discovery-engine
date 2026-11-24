@@ -58,6 +58,8 @@ def lang(t: str) -> str:
 
 
 def run() -> pd.DataFrame:
+    from . import runlog
+    runlog.start("2_clean", "de-duplicating and removing spam...")
     frames = [pd.read_json(p, lines=True) for p in sorted(RAW.glob("*.jsonl")) if p.stat().st_size]
     df = pd.concat(frames, ignore_index=True)
     log = {"raw_total": len(df), "raw_by_source": df.source.value_counts().to_dict()}
@@ -67,6 +69,7 @@ def run() -> pd.DataFrame:
     df = df[df.key.str.len() > 0]
 
     before = len(df)
+    dup_examples = df[df.duplicated("key", keep="first")].head(3)
     df = df.drop_duplicates("id").drop_duplicates("key")
     log["dropped_duplicates"] = before - len(df)
 
@@ -78,6 +81,7 @@ def run() -> pd.DataFrame:
         | (df.key.str.split().map(lambda w: len(set(w)) / max(len(w), 1)) < 0.3) & (n_words > 5)
     )
     log["dropped_spam_or_no_signal"] = int(spam.sum())
+    spam_examples = df[spam].head(3)
     df = df[~spam].copy()
 
     df["lang"] = df.text.map(lang)
@@ -93,6 +97,12 @@ def run() -> pd.DataFrame:
                for_labelling=int((~df.low_info).sum()))
     df.drop(columns=["key"]).to_parquet(ROOT / "data" / "clean.parquet", index=False)
     (ROOT / "data" / "clean_log.json").write_text(json.dumps(log, indent=2, default=str))
+    from . import runlog
+    hing = df[df.lang == "hinglish"].head(2)
+    runlog.log("2_clean", log,
+               [dict(x, note="dropped: duplicate") for x in runlog.sample_rows(dup_examples, 2)]
+               + [dict(x, note="dropped: spam / no signal") for x in runlog.sample_rows(spam_examples, 2)]
+               + [dict(x, note="kept: Hinglish (translated at labelling)") for x in runlog.sample_rows(hing, 2)])
     print(json.dumps(log, indent=2, default=str))
     return df
 

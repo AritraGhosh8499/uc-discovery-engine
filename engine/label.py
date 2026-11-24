@@ -84,8 +84,10 @@ def llm_label_all(df: pd.DataFrame, workers: int | None = None) -> dict[str, dic
                 done[pid] = lab
                 f.write(json.dumps({"id": pid, "model": llm.label(), "label": lab}, ensure_ascii=False) + "\n")
             f.flush()
-            if i % 20 == 0:
+            if i % 5 == 0:
                 print(f"  {i}/{len(groups)} requests")
+                from . import runlog
+                runlog.progress("6_label", f"labelling with {llm.label()}", labelled=len(done), target=len(df))
     print(f"labels: {len(done)}/{len(df)}  failures this run: {fails}")
     return done
 
@@ -120,12 +122,19 @@ def label_one(text: str, source: str = "pasted") -> dict:
 
 
 def run():
+    from . import runlog
+    runlog.start("5_tone_wdic", "running tone and who-do-I-call models...")
     df = pd.read_parquet(ROOT / "data" / "clean.parquet")
     texts = df.text.tolist()
     t = pd.DataFrame(tone(texts), index=df.index)
     w = pd.DataFrame(who_do_i_call(texts), index=df.index)
     df = pd.concat([df, t, w], axis=1)
     df.to_parquet(ROOT / "data" / "labelled_partial.parquet", index=False)
+    from . import runlog
+    runlog.log("5_tone_wdic", {"posts": len(df), "tone": df.tone.value_counts().to_dict(),
+                               "who_do_i_call": int(df.wdic.sum()), "tone_model": TONE_MODEL, "wdic_model": NLI_MODEL},
+               [dict(x, note="flagged: who do I call?") for x in runlog.sample_rows(df[df.wdic].sort_values("wdic_score", ascending=False), 3)]
+               + [dict(x, note="tone: negative") for x in runlog.sample_rows(df[df.tone == "negative"], 2)])
 
     todo = df[~df.low_info]
     cap = int(os.environ.get("UC_LABEL_MAX", "0"))  # e.g. 1000 -> balanced ~1/3 per view
@@ -142,6 +151,16 @@ def run():
     L.index.name = "id"
     df = df.merge(L.reset_index(), on="id", how="left")
     df.to_parquet(ROOT / "data" / "labelled.parquet", index=False)
+    lab_df = df[df.theme.notna()]
+    runlog.log("6_label", {"eligible": int((~df.low_info).sum()), "labelled": len(lab_df), "model": llm.label(),
+                           "batch_size": int(os.environ.get("UC_LABEL_BATCH", "1")),
+                           "theme": lab_df.theme.value_counts().to_dict(),
+                           "repeat_signal": lab_df.repeat_signal.value_counts().to_dict(),
+                           "alternative_used": lab_df.alternative_used.value_counts().to_dict(),
+                           "metric_step": lab_df.metric_step.value_counts().to_dict()},
+               [{"source": r.source, "text": r.text[:300],
+                 "note": f"theme={r.theme} · repeat={r.repeat_signal} · alt={r.alternative_used} · step={r.metric_step}"}
+                for r in lab_df.sample(min(5, len(lab_df)), random_state=1).itertuples()])
     print(df[["tone", "wdic", "theme", "repeat_signal"]].describe(include="all"))
 
 

@@ -79,6 +79,9 @@ def _write(source: str, rows: list[dict]) -> None:
     log[source] = {"collected_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                    "items": len(rows), "by_where": by_where}
     log_p.write_text(json.dumps(log, indent=2))
+    from . import runlog
+    runlog.progress("1_collect", f"finished {source}", by_source={k: v["items"] for k, v in log.items()},
+                    by_where={k: v["by_where"] for k, v in log.items()}, total=sum(v["items"] for v in log.values()))
 
 
 def _row(source, detail, text, rating=None, date=None, url=None, **meta):
@@ -426,7 +429,9 @@ def main():
     ap.add_argument("--investor-urls", default=str(ROOT / "config" / "investor_urls.txt"))
     a = ap.parse_args()
     todo = ["play", "app_store", "reddit", "youtube", "trustpilot", "investor"] if a.all else a.only
+    from . import runlog
     for name in todo:
+        runlog.progress("1_collect", f"collecting {name}...")
         try:
             if name == "investor":
                 p = Path(a.investor_urls)
@@ -437,6 +442,8 @@ def main():
                 globals()[name]()
         except Exception as e:  # noqa: BLE001
             print(f"[{name}] FAILED: {e}")
+    cur = runlog.read().get("1_collect", {})
+    runlog.log("1_collect", cur.get("stats", {}), cur.get("samples"))
 
 
 if __name__ == "__main__":
