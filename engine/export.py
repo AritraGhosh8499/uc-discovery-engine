@@ -37,7 +37,7 @@ def run():
         lines.append(f"| {src} | [{folder.name}/]({folder.name}/posts.csv) | {len(g):,} | {dr} |")
     log_p = ROOT / "data" / "collection_log.json"
     if log_p.exists():
-        log = json.loads(log_p.read_text())
+        log = json.loads(log_p.read_text(encoding="utf-8"))
         lines += ["", "## Collection runs (before cleaning)", "",
                   "| Source | Collected at (UTC) | Items | Breakdown |", "|---|---|---|---|"]
         for src, v in log.items():

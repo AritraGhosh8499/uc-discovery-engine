@@ -22,7 +22,7 @@ def codebook() -> list[dict]:
     p = ROOT / "data" / "codebook.json"
     if not p.exists():
         p = ROOT / "data" / "codebook_draft.json"
-    d = json.loads(p.read_text())
+    d = json.loads(p.read_text(encoding="utf-8"))
     return d["codebook"]["themes"] if "codebook" in d else d["themes"]
 
 

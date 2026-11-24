@@ -136,7 +136,7 @@ def run():
         "cuts": cuts,
         "alternatives": df[df.view == "C_who_do_i_call"].alternative_used.value_counts().to_dict(),
     }
-    (ROOT / "data" / "scores.json").write_text(json.dumps(out, indent=2, default=str, ensure_ascii=False))
+    (ROOT / "data" / "scores.json").write_text(json.dumps(out, indent=2, default=str, ensure_ascii=False), encoding="utf-8")
     df.to_parquet(ROOT / "data" / "scored.parquet", index=False)
     from . import runlog
     runlog.log("7_score", {"scored": out["n_scored"], "view_sizes": out["view_sizes"], "churn_share": churn_share,

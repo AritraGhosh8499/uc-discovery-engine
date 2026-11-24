@@ -59,7 +59,7 @@ def llm_label_all(df: pd.DataFrame, workers: int | None = None) -> dict[str, dic
     cache = ROOT / "data" / "llm_labels.jsonl"
     done: dict[str, dict] = {}
     if cache.exists():
-        for line in cache.read_text().splitlines():
+        for line in cache.read_text(encoding="utf-8").splitlines():
             r = json.loads(line)
             done[r["id"]] = r["label"]
     todo = [r for r in df.itertuples() if r.id not in done]
@@ -68,7 +68,7 @@ def llm_label_all(df: pd.DataFrame, workers: int | None = None) -> dict[str, dic
     k = max(1, int(os.environ.get("UC_LABEL_BATCH", "1")))  # posts per request; 10 saves ~70% tokens
     groups = [todo[i:i + k] for i in range(0, len(todo), k)]
     fails = 0
-    with cache.open("a") as f, ThreadPoolExecutor(workers) as ex:
+    with cache.open("a", encoding="utf-8") as f, ThreadPoolExecutor(workers) as ex:
         futs = {ex.submit(_label_group, sys_p, js, g): g for g in groups}
         for i, fu in enumerate(as_completed(futs), 1):
             try:

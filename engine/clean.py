@@ -115,7 +115,7 @@ def run() -> pd.DataFrame:
                lang=df.lang.value_counts().to_dict(), low_info=int(df.low_info.sum()),
                for_labelling=int((~df.low_info).sum()))
     df.drop(columns=["key"]).to_parquet(ROOT / "data" / "clean.parquet", index=False)
-    (ROOT / "data" / "clean_log.json").write_text(json.dumps(log, indent=2, default=str))
+    (ROOT / "data" / "clean_log.json").write_text(json.dumps(log, indent=2, default=str), encoding="utf-8")
     from . import runlog
     hing = df[df.lang == "hinglish"].head(2)
     runlog.log("2_clean", log,

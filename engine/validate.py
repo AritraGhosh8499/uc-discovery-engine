@@ -54,7 +54,7 @@ def golden_score():
     theme_agree = rows["theme"]
     rep = {"per_field_agreement": rows, "overall": overall, "theme_agreement": theme_agree,
            "n_items": len(hu), "failures": fails}
-    (D / "golden_report.json").write_text(json.dumps(rep, indent=2, ensure_ascii=False))
+    (D / "golden_report.json").write_text(json.dumps(rep, indent=2, ensure_ascii=False), encoding="utf-8")
     # Every disagreement is a candidate correction; Aritra keeps the 2-3 that matter in corrections.csv.
     pd.DataFrame(fails).to_csv(D / "golden_disagreements.csv", index=False)
     from . import runlog
@@ -83,7 +83,7 @@ def bertopic_agreement():
            "adjusted_rand": round(float(adjusted_rand_score(s.bertopic, s.theme)), 3),
            "nmi": round(float(normalized_mutual_info_score(s.bertopic, s.theme)), 3),
            "crosstab": pd.crosstab(s.bertopic, s.theme).to_dict()}
-    (D / "bertopic_agreement.json").write_text(json.dumps(rep, indent=2, default=str))
+    (D / "bertopic_agreement.json").write_text(json.dumps(rep, indent=2, default=str), encoding="utf-8")
     from . import runlog
     cur = runlog.read().get("8_validate", {})
     runlog.log("8_validate", dict(cur.get("stats", {}), bertopic_agreement=rep["cluster_theme_agreement"],

@@ -134,7 +134,7 @@ def run():
 
     out = {"clusters": cards, "codebook": book.model_dump(), "sample_size": len(s),
            "n_clusters": len(cards), "n_outliers": len(outliers)}
-    (ROOT / "data" / "codebook_draft.json").write_text(json.dumps(out, indent=2, ensure_ascii=False))
+    (ROOT / "data" / "codebook_draft.json").write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
     write_md(out)
     from . import runlog
     runlog.log("3_discover", {"sample_size": len(s), "sample_by_source": s.source.value_counts().to_dict(),
@@ -148,11 +148,11 @@ def run():
 
 def freeze():
     """After Aritra edits the draft: copy to codebook.json (if not already) and log what changed."""
-    draft = json.loads((ROOT / "data" / "codebook_draft.json").read_text())
+    draft = json.loads((ROOT / "data" / "codebook_draft.json").read_text(encoding="utf-8"))
     p = ROOT / "data" / "codebook.json"
     if not p.exists():
-        p.write_text(json.dumps(draft, indent=2, ensure_ascii=False))
-    final = json.loads(p.read_text())
+        p.write_text(json.dumps(draft, indent=2, ensure_ascii=False), encoding="utf-8")
+    final = json.loads(p.read_text(encoding="utf-8"))
     d = {t["id"]: t for t in draft["codebook"]["themes"]}
     f = {t["id"]: t for t in final["codebook"]["themes"]}
     changes = ([f"added: {f[i]['name']}" for i in f if i not in d]
@@ -176,7 +176,7 @@ def write_md(out: dict):
     for t in out["codebook"]["themes"]:
         L += [f"**{t['name']}**", f"> {t['quote_1']}", ">", f"> {t['quote_2']}", ""]
     L += ["## Notes from the model", "", out["codebook"]["notes"]]
-    (ROOT / "data" / "codebook_draft.md").write_text("\n".join(L))
+    (ROOT / "data" / "codebook_draft.md").write_text("\n".join(L), encoding="utf-8")
 
 
 if __name__ == "__main__":

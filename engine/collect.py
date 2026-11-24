@@ -75,10 +75,10 @@ def _write(source: str, rows: list[dict]) -> None:
     for w, n in sorted(by_where.items(), key=lambda x: -x[1]):
         print(f"    {w}: {n}")
     log_p = ROOT / "data" / "collection_log.json"
-    log = json.loads(log_p.read_text()) if log_p.exists() else {}
+    log = json.loads(log_p.read_text(encoding="utf-8")) if log_p.exists() else {}
     log[source] = {"collected_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                    "items": len(rows), "by_where": by_where}
-    log_p.write_text(json.dumps(log, indent=2))
+    log_p.write_text(json.dumps(log, indent=2), encoding="utf-8")
     from . import runlog
     runlog.progress("1_collect", f"finished {source}", by_source={k: v["items"] for k, v in log.items()},
                     by_where={k: v["by_where"] for k, v in log.items()}, total=sum(v["items"] for v in log.values()))
@@ -446,7 +446,7 @@ def main():
         try:
             if name == "investor":
                 p = Path(a.investor_urls)
-                urls = [l.strip() for l in p.read_text().splitlines() if l.strip() and not l.startswith("#")] \
+                urls = [l.strip() for l in p.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")] \
                     if p.exists() else []
                 investor_docs(urls)
             else:
