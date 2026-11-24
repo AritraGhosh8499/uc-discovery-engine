@@ -90,7 +90,7 @@ def _stepper(log: dict) -> str:
         big, cap = _num(k, e.get("stats", {}))
         if state == "running" and big == "—":
             big, cap = "…", "working on it"
-        cells.append(f'<div class="uc-step {state}"><div class="uc-dot">{icon}</div><div class="n">Step {i}</div>'
+        cells.append(f'<div class="uc-step {state}"><div class="uc-dot">{i}</div><div class="n">Step {i}</div>'
                      f'<div class="t">{ui.esc(title)}</div><div class="big">{ui.esc(big)}</div>'
                      f'<div class="s">{ui.esc(cap)}</div></div>')
     return f'<div class="uc-steps">{"".join(cells)}</div>'

@@ -52,7 +52,7 @@ top5 = scores.get("top5") or [
 
 
 def plot_style(fig, h=320):
-    fig.update_layout(height=h, margin=dict(l=0, r=0, t=6, b=0), plot_bgcolor="white", paper_bgcolor="white",
+    fig.update_layout(height=h, margin=dict(l=0, r=0, t=6, b=0), plot_bgcolor=ui.PAPER, paper_bgcolor=ui.PAPER,
                       font=dict(family="Inter", color=ui.INK, size=14), showlegend=False)
     fig.update_xaxes(showgrid=False, title=None, visible=False)
     fig.update_yaxes(showgrid=False, title=None)
@@ -84,7 +84,7 @@ st.markdown(
     + f'<div class="uc-lead">{ui.esc(t1["theme_name"])}</div>'
     + f'<div class="uc-sub">of people who said they stopped using Urban Company pointed to this. We found it by reading '
       f'{ui.esc(n_posts)} public reviews and posts about home services in India.</div>'
-    + f'<div class="uc-pull">“{ui.esc(q1.get("text", "")[:240])}”<small>{ui.esc(NICE_SRC.get(q1.get("source"), q1.get("source", "")))}</small></div>'
+    + f'<div class="uc-pull">{ui.esc(q1.get("text", "")[:240])}<small>{ui.esc(NICE_SRC.get(q1.get("source"), q1.get("source", "")))}</small></div>'
     + '<a class="uc-cue" href="#findings">See what else we found ↓</a>',
     unsafe_allow_html=True)
 
@@ -99,7 +99,7 @@ for i, t in enumerate(top5[:5], 1):
     q = (t.get("quotes") or [{}])[0]
     num = pct(t.get("share_of_lead_view")) if REAL else "—%"
     lens = VIEW.get(t.get("lead_view"), t.get("lead_view", ""))
-    rows.append(f'<div class="uc-find"><div class="num">{num}<small>of posts where<br>“{ui.esc(lens.lower())}”</small></div>'
+    rows.append(f'<div class="uc-find{" first" if i == 1 else ""}"><div class="num">{num}<small>of posts where<br>“{ui.esc(lens.lower())}”</small></div>'
                 f'<div><h3>{i}. {ui.esc(t["theme_name"])}</h3>'
                 f'<p>{t.get("posts", 0):,} posts · most often about {ui.esc(str(t.get("top_category", "—")).replace("_", " "))}</p>'
                 f'<div class="q">“{ui.esc(q.get("text", "")[:200])}”</div></div></div>')
@@ -115,12 +115,14 @@ section("The silent leavers", "When a need comes up, who do people call instead?
 alt = pd.Series(scores.get("alternatives", {})).drop(["unknown", "none"], errors="ignore")
 if len(alt):
     tot = alt.sum()
-    bars = "".join(f'<div class="uc-barrow"><span>{ui.esc(k.replace("_", " ").capitalize())}</span><span>{v / tot:.0%}</span></div>'
-                   f'<div class="uc-bar"><div style="width:{v / alt.max() * 100:.0f}%"></div></div>'
-                   for k, v in alt.sort_values(ascending=False).head(6).items())
+    bars = "".join(f'<div class="uc-barrow"><span>{ui.esc(k.replace("_", " ").capitalize())}</span><b>{v / tot:.0%}</b></div>'
+                   f'<div class="uc-bar{" top" if i == 0 else ""}"><div style="width:{v / alt.max() * 100:.0f}%"></div></div>'
+                   + ('<div class="uc-note">← the big one</div>' if i == 0 else "")
+                   for i, (k, v) in enumerate(alt.sort_values(ascending=False).head(6).items()))
     st.markdown(bars, unsafe_allow_html=True)
 else:
-    st.markdown(SAMPLE_TAG + "".join(f'<div class="uc-barrow"><span>{k}</span><span>—</span></div><div class="uc-bar"><div style="width:{w}%;background:#D9D9D9"></div></div>'
+    st.markdown(SAMPLE_TAG + "".join(f'<div class="uc-barrow"><span>{k}</span><b>—</b></div><div class="uc-bar"><div style="width:{w}%;background:#D8CDBB"></div></div>'
+                                     + ('<div class="uc-note">← the big one will be marked here</div>' if w == 80 else "")
                                      for k, w in (("Local provider", 80), ("Neighbour’s recommendation", 60),
                                                   ("Society WhatsApp group", 45), ("Same professional, directly", 30))),
                 unsafe_allow_html=True)
@@ -199,7 +201,7 @@ with tabs[1]:
         if len(df):
             df = df[~df.out_of_scope].head(8).iloc[::-1]
             st.plotly_chart(plot_style(px.bar(df, x="score", y="theme_name", orientation="h", text_auto=".2f",
-                                              color_discrete_sequence=[ui.INK]), 340), width="stretch")
+                                              color_discrete_sequence=[ui.ACCENT2]), 340), width="stretch")
     else:
         st.info("Fills in once the posts have been ranked.")
 

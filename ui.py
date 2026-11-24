@@ -1,105 +1,133 @@
-"""Look and feel: clean black-and-white, lots of space, rounded cards, one accent colour."""
+"""Look and feel: a warm, editorial 'magazine story' (cream paper, serif headlines, terracotta + deep green)."""
 from __future__ import annotations
 
 import html
 
 import streamlit as st
 
-ACCENT = "#6E42E5"
-INK = "#0F0F0F"
-MUTED = "#6B6B6B"
-LINE = "#ECECEC"
-SOFT = "#F7F7F8"
+PAPER = "#FAF6EF"
+INK = "#1F1B16"
+MUTED = "#6E655A"
+LINE = "#E6DDCF"
+SOFT = "#F3ECE0"
+ACCENT = "#C4532E"      # terracotta
+ACCENT2 = "#2F5D50"     # deep green
+SERIF = "'Fraunces', Georgia, serif"
+SANS = "'Inter', system-ui, sans-serif"
 
 CSS = f"""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-html, body, [class*="css"], .stMarkdown, .stText, button, input, textarea {{ font-family: 'Inter', sans-serif !important; }}
-.stApp {{ background: #FFFFFF; }}
-.block-container {{ padding-top: 0.6rem; padding-bottom: 5rem; max-width: 900px; }}
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap');
+html, body, .stMarkdown, .stText, button, input, p, li {{ font-family: {SANS}; }}
+.stApp {{ background: {PAPER}; color: {INK}; }}
+.block-container {{ padding-top: 0.6rem; padding-bottom: 5rem; max-width: 760px; }}
 header[data-testid="stHeader"], #MainMenu, footer, [data-testid="stToolbar"], [data-testid="stDecoration"],
 [data-testid="stStatusWidget"], .stDeployButton {{ display: none !important; }}
-h1, h2, h3 {{ color: {INK}; letter-spacing: -0.02em; }}
-h2 {{ font-weight: 700; }}
+h1, h2, h3, h4 {{ font-family: {SERIF} !important; color: {INK}; letter-spacing: -0.01em; font-weight: 600; }}
 
-.uc-topbar {{ display:flex; align-items:center; justify-content:space-between; padding: 14px 0 18px;
-  border-bottom: 1px solid {LINE}; margin-bottom: 28px; }}
-.uc-brand {{ font-weight: 800; font-size: 18px; color: {INK}; letter-spacing:-0.01em; }}
-.uc-brand span {{ color: {MUTED}; font-weight: 500; }}
-.uc-pill {{ font-size: 12px; font-weight:600; color:{ACCENT}; background: #F1ECFD; padding: 6px 12px; border-radius: 999px; }}
+/* masthead */
+.uc-topbar {{ display:flex; align-items:baseline; justify-content:space-between; padding: 18px 0 14px;
+  border-bottom: 1px solid {INK}; margin-bottom: 6px; }}
+.uc-brand {{ font-family: {SERIF}; font-weight: 600; font-size: 19px; color: {INK}; }}
+.uc-brand span {{ font-family: {SERIF}; font-style: italic; font-weight: 400; color: {MUTED}; }}
+.uc-pill {{ font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: {MUTED}; }}
+.uc-rule2 {{ border-bottom: 1px solid {LINE}; margin-bottom: 44px; height: 4px; }}
 
-.uc-hero h1 {{ font-size: 44px; line-height: 1.08; font-weight: 800; margin: 0 0 12px; }}
-.uc-hero p {{ font-size: 18px; color: {MUTED}; max-width: 760px; margin: 0 0 26px; }}
+/* hero */
+.uc-eyebrow {{ font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: {ACCENT}; margin-bottom: 18px; }}
+.uc-big {{ font-family: {SERIF}; font-size: 128px; font-weight: 800; line-height: .9; letter-spacing: -0.04em; color: {ACCENT}; }}
+.uc-lead {{ font-family: {SERIF}; font-size: 46px; font-weight: 600; line-height: 1.08; letter-spacing: -0.02em; color: {INK}; margin: 14px 0 18px; }}
+.uc-sub {{ font-size: 19px; line-height: 1.6; color: {MUTED}; margin-bottom: 8px; }}
+.uc-pull {{ position: relative; font-family: {SERIF}; font-style: italic; font-size: 27px; line-height: 1.4; color: {INK};
+  margin: 40px 0 10px; padding: 0 0 0 58px; }}
+.uc-pull::before {{ content: "“"; position: absolute; left: -6px; top: -34px; font-size: 120px; line-height: 1;
+  color: {ACCENT}; font-style: normal; font-family: {SERIF}; }}
+.uc-pull small {{ display:block; font-family: {SANS}; font-style: normal; font-size: 13px; color:{MUTED}; margin-top: 12px;
+  letter-spacing: .04em; }}
+.uc-cue {{ display:inline-block; margin-top: 36px; font-weight: 600; color: {INK} !important; text-decoration: none !important;
+  border-bottom: 1px solid {INK}; padding-bottom: 2px; font-size: 15px; }}
 
-.uc-kpis {{ display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; margin: 6px 0 34px; }}
-.uc-kpi {{ background:{SOFT}; border-radius: 18px; padding: 18px 20px; }}
-.uc-kpi .v {{ font-size: 30px; font-weight: 800; color:{INK}; line-height:1.1; }}
-.uc-kpi .l {{ font-size: 13px; color:{MUTED}; margin-top: 6px; }}
+/* sections */
+.uc-section {{ padding: 64px 0 6px; margin-top: 56px; text-align: left; position: relative; }}
+.uc-section::before {{ content: "❦"; position: absolute; top: 0; left: 50%; transform: translateX(-50%); color: {ACCENT};
+  font-size: 20px; }}
+.uc-section h2, .uc-find h3 {{ font-family: {SERIF} !important; }}
+.uc-section h2 {{ font-size: 38px; line-height: 1.12; margin: 0 0 12px; font-weight: 600; }}
+.uc-takeaway {{ font-size: 19px; color: {MUTED}; margin: 0 0 26px; line-height: 1.55; }}
+.uc-takeaway b {{ color: {INK}; }}
 
-.uc-steps {{ display:flex; gap: 0; overflow-x:auto; padding: 4px 2px 18px; scroll-snap-type: x mandatory; }}
-.uc-step {{ flex: 1 1 0; min-width: 104px; scroll-snap-align: start; position: relative; padding-right: 12px; }}
-.uc-step:not(:last-child)::after {{ content:""; position:absolute; top: 23px; left: 54px; right: 0; height: 2px; background:{LINE}; }}
-.uc-step.done:not(:last-child)::after {{ background: {INK}; }}
-.uc-dot {{ width: 48px; height: 48px; border-radius: 50%; display:flex; align-items:center; justify-content:center;
-  font-size: 20px; background:#fff; border: 2px solid {LINE}; position:relative; z-index:1; }}
-.uc-step.done .uc-dot {{ border-color:{INK}; }}
-.uc-step.running .uc-dot {{ border-color:{ACCENT}; box-shadow: 0 0 0 6px #EFE9FD; animation: ucpulse 1.4s infinite; }}
-@keyframes ucpulse {{ 0% {{ box-shadow: 0 0 0 0 #E2D8FC; }} 100% {{ box-shadow: 0 0 0 12px rgba(110,66,229,0); }} }}
-.uc-step .n {{ font-size: 11px; font-weight:700; color:{MUTED}; text-transform: uppercase; letter-spacing: .06em; margin-top: 12px; }}
-.uc-step .t {{ font-size: 15px; font-weight: 700; color:{INK}; margin-top: 2px; }}
-.uc-step .big {{ font-size: 22px; font-weight: 800; color:{INK}; margin-top: 8px; line-height:1.1; }}
+/* findings */
+.uc-find {{ display:grid; grid-template-columns: 128px 1fr; gap: 24px; padding: 28px 0; border-top: 1px solid {LINE}; }}
+.uc-find:last-child {{ border-bottom: 1px solid {LINE}; }}
+.uc-find .num {{ font-family: {SERIF}; font-size: 52px; font-weight: 800; color: {ACCENT}; line-height: 1; letter-spacing: -0.03em; }}
+.uc-find .num small {{ display:block; font-family: {SANS}; font-size: 12px; font-weight: 500; color:{MUTED}; letter-spacing: 0;
+  margin-top: 10px; line-height: 1.4; }}
+.uc-find h3 {{ font-size: 25px; font-weight: 600; margin: 0 0 6px; }}
+.uc-find p {{ color: {MUTED}; margin: 0 0 12px; font-size: 15px; }}
+.uc-pull, .uc-quote, .uc-find .q, .uc-note, .uc-foot, .uc-big, .uc-lead, .uc-find .num, .uc-step .t, .uc-step .big, .uc-dot, .uc-barrow b {{ font-family: {SERIF} !important; }}
+.uc-find .q {{ font-family: {SERIF}; font-style: italic; font-size: 18px; color: {INK}; line-height: 1.5; }}
+.uc-find.first .num {{ font-size: 60px; }}
+
+/* bars, editorial */
+.uc-barrow {{ display:flex; justify-content: space-between; align-items: baseline; font-size: 16px; margin-top: 16px; }}
+.uc-barrow b {{ font-family: {SERIF}; font-size: 22px; font-weight: 600; }}
+.uc-bar {{ height: 14px; background: transparent; border-bottom: 1px solid {LINE}; margin: 6px 0 4px; position: relative; }}
+.uc-bar > div {{ height: 14px; background: {ACCENT2}; opacity: .85; }}
+.uc-bar.top > div {{ background: {ACCENT}; opacity: 1; }}
+.uc-note {{ font-family: {SERIF}; font-style: italic; color: {ACCENT}; font-size: 16px; margin: 2px 0 6px; }}
+
+/* sample tag */
+.uc-sample {{ display:inline-block; font-size: 12px; font-weight: 600; color: #7A5A12; background: #F6E7BF;
+  border-radius: 3px; padding: 5px 10px; margin-bottom: 20px; letter-spacing: .02em; }}
+
+/* timeline stepper */
+.uc-steps {{ display:flex; gap: 0; overflow-x:auto; padding: 8px 2px 18px; }}
+.uc-step {{ flex: 1 1 0; min-width: 92px; position: relative; padding-right: 10px; }}
+.uc-step:not(:last-child)::after {{ content:""; position:absolute; top: 21px; left: 50px; right: 4px;
+  border-top: 2px dashed {LINE}; }}
+.uc-step.done:not(:last-child)::after {{ border-top: 2px solid {INK}; }}
+.uc-dot {{ width: 42px; height: 42px; border-radius: 50%; display:flex; align-items:center; justify-content:center;
+  font-family: {SERIF}; font-size: 20px; font-weight: 600; color: {MUTED}; background:{PAPER};
+  border: 1.5px solid {LINE}; position:relative; z-index:1; transform: rotate(-3deg); }}
+.uc-step.done .uc-dot {{ background: {INK}; border-color:{INK}; color: {PAPER}; }}
+.uc-step.running .uc-dot {{ background: {ACCENT}; border-color: {ACCENT}; color: #fff; animation: ucpulse 1.6s infinite; }}
+@keyframes ucpulse {{ 0% {{ box-shadow: 0 0 0 0 rgba(196,83,46,.35); }} 100% {{ box-shadow: 0 0 0 14px rgba(196,83,46,0); }} }}
+.uc-step .n {{ display:none; }}
+.uc-step .t {{ font-family: {SERIF}; font-size: 16px; font-weight: 600; color:{INK}; margin-top: 12px; line-height: 1.2; }}
+.uc-step .big {{ font-family: {SERIF}; font-size: 22px; font-weight: 800; color:{INK}; margin-top: 6px; line-height:1.1; }}
 .uc-step.running .big {{ color:{ACCENT}; }}
 .uc-step .s {{ font-size: 12px; color:{MUTED}; margin-top: 2px; line-height:1.35; }}
-.uc-step.todo .t, .uc-step.todo .big {{ color: #B5B5B5; }}
+.uc-step.todo .t, .uc-step.todo .big {{ color: #B9AE9F; }}
 
-.uc-card {{ border: 1px solid {LINE}; border-radius: 20px; padding: 22px 24px; background:#fff; margin-bottom: 14px; }}
-.uc-quote {{ border-left: 3px solid {ACCENT}; padding: 4px 0 4px 14px; margin: 10px 0; color:{INK}; font-size: 15px; }}
-.uc-quote small {{ display:block; color:{MUTED}; font-size: 12px; margin-top: 4px; }}
-.uc-badge {{ display:inline-block; font-size:11px; font-weight:700; padding:3px 9px; border-radius:999px;
-  background:{SOFT}; color:{INK}; margin-right:6px; }}
-.uc-badge.accent {{ background:#F1ECFD; color:{ACCENT}; }}
+.uc-quote {{ font-family: {SERIF}; font-style: italic; border-left: 2px solid {ACCENT}; padding: 2px 0 2px 16px;
+  margin: 12px 0; color:{INK}; font-size: 17px; line-height: 1.5; }}
+.uc-quote small {{ display:block; font-family:{SANS}; font-style: normal; color:{MUTED}; font-size: 12px; margin-top: 4px; }}
+.uc-badge {{ display:inline-block; font-size:12px; font-weight:500; padding:3px 10px; border-radius:999px;
+  background:{SOFT}; color:{INK}; margin: 0 6px 6px 0; border: 1px solid {LINE}; }}
+.uc-foot {{ color:{MUTED}; font-size: 13px; text-align:center; padding: 64px 0 0; border-top: 1px solid {LINE}; margin-top: 64px;
+  font-family: {SERIF}; font-style: italic; }}
 
-div[data-testid="stExpander"] {{ border: 1px solid {LINE}; border-radius: 16px; }}
-div[data-testid="stExpander"] details summary p {{ font-weight: 600; font-size: 15px; }}
-div[data-testid="stMetric"] {{ background:{SOFT}; border-radius: 16px; padding: 14px 16px; }}
-div[data-testid="stMetricValue"] {{ font-weight: 800; }}
-.stTabs [data-baseweb="tab-list"] {{ gap: 6px; border-bottom: 1px solid {LINE}; }}
-.stTabs [data-baseweb="tab"] {{ height: 44px; padding: 0 14px; border-radius: 10px 10px 0 0; font-weight: 600; }}
-.stTabs [aria-selected="true"] {{ color: {INK} !important; }}
-.stTabs [data-baseweb="tab-highlight"] {{ background-color: {INK}; }}
-.stButton > button[kind="primary"] {{ background: {INK}; border: 0; border-radius: 12px; padding: 10px 22px; font-weight: 700; }}
+/* streamlit widgets, calmed down */
+div[data-testid="stExpander"] {{ border: 0; border-top: 1px solid {LINE}; border-radius: 0; background: transparent; }}
+div[data-testid="stExpander"] details {{ border: 0 !important; }}
+div[data-testid="stExpander"] details summary p {{ font-family: {SERIF}; font-weight: 600; font-size: 17px; }}
+div[data-testid="stMetric"] {{ background: transparent; border-top: 2px solid {INK}; border-radius: 0; padding: 12px 0 0; }}
+div[data-testid="stMetricValue"] {{ font-family: {SERIF}; font-weight: 800; color: {ACCENT}; }}
+div[data-testid="stMetricLabel"] p {{ font-size: 13px; color: {MUTED}; }}
+.stTabs [data-baseweb="tab-list"] {{ gap: 18px; border-bottom: 1px solid {LINE}; }}
+.stTabs [data-baseweb="tab"] {{ height: 44px; padding: 0; font-family: {SERIF}; font-size: 17px; background: transparent; }}
+.stTabs [data-baseweb="tab-highlight"] {{ background-color: {ACCENT}; }}
+.stButton > button[kind="primary"] {{ background: {INK}; color: {PAPER}; border: 0; border-radius: 2px; padding: 10px 24px; font-weight: 600; }}
 .stButton > button[kind="primary"]:hover {{ background: {ACCENT}; }}
-textarea {{ border-radius: 14px !important; }}
+textarea {{ border-radius: 2px !important; background: #FFFDF8 !important; font-family: {SERIF} !important; font-size: 17px !important; }}
+button[data-testid="stPopoverButton"] {{ background: transparent; border: 0; color: {MUTED}; text-decoration: underline; padding-left: 0; }}
 
-.uc-eyebrow {{ font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: {ACCENT}; margin-bottom: 14px; }}
-.uc-big {{ font-size: 96px; font-weight: 800; line-height: .95; letter-spacing: -0.04em; color: {INK}; }}
-.uc-lead {{ font-size: 40px; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; color: {INK}; margin: 10px 0 16px; }}
-.uc-sub {{ font-size: 19px; line-height: 1.55; color: {MUTED}; margin-bottom: 28px; }}
-.uc-pull {{ font-size: 24px; line-height: 1.4; font-weight: 500; color: {INK}; border-left: 4px solid {ACCENT};
-  padding: 4px 0 4px 22px; margin: 26px 0 10px; }}
-.uc-pull small {{ display:block; font-size: 13px; color:{MUTED}; font-weight: 500; margin-top: 10px; }}
-.uc-cue {{ display:inline-block; margin-top: 30px; font-weight: 700; color: {INK} !important; text-decoration: none !important;
-  border-bottom: 2px solid {INK}; padding-bottom: 2px; }}
-.uc-section {{ padding: 72px 0 8px; border-top: 1px solid {LINE}; margin-top: 64px; }}
-.uc-section h2 {{ font-size: 32px; font-weight: 800; margin: 0 0 8px; }}
-.uc-takeaway {{ font-size: 19px; font-weight: 600; color: {INK}; margin: 0 0 24px; line-height: 1.45; }}
-.uc-find {{ display:grid; grid-template-columns: 150px 1fr; gap: 22px; padding: 26px 0; border-bottom: 1px solid {LINE}; }}
-.uc-find .num {{ font-size: 48px; font-weight: 800; letter-spacing: -0.03em; color: {INK}; line-height: 1; }}
-.uc-find .num small {{ display:block; font-size: 12px; font-weight: 600; color:{MUTED}; letter-spacing: 0; margin-top: 8px; line-height: 1.35; }}
-.uc-find h3 {{ font-size: 22px; font-weight: 800; margin: 0 0 6px; }}
-.uc-find p {{ color: {MUTED}; margin: 0 0 10px; font-size: 16px; }}
-.uc-find .q {{ font-size: 16px; color: {INK}; font-style: italic; }}
-.uc-sample {{ display:inline-block; font-size: 12px; font-weight: 700; color: #9A6700; background: #FFF6DB;
-  border-radius: 8px; padding: 6px 10px; margin-bottom: 18px; }}
-.uc-trust {{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }}
-.uc-bar {{ height: 10px; background: {SOFT}; border-radius: 999px; overflow: hidden; margin: 6px 0 14px; }}
-.uc-bar > div {{ height: 100%; background: {INK}; border-radius: 999px; }}
-.uc-barrow {{ display:flex; justify-content: space-between; font-size: 15px; font-weight: 600; }}
-.uc-foot {{ color:{MUTED}; font-size: 13px; text-align:center; padding: 60px 0 0; }}
+div[data-testid="stAlert"] > div {{ background: {SOFT} !important; color: {INK} !important; border-radius: 2px;
+  border-left: 3px solid {ACCENT}; font-family: {SERIF}; font-style: italic; }}
 @media (max-width: 760px) {{
-  .uc-big {{ font-size: 64px; }} .uc-lead {{ font-size: 28px; }} .uc-find {{ grid-template-columns: 1fr; gap: 8px; }}
-  .uc-trust {{ grid-template-columns: 1fr; }}
-  .uc-kpis {{ grid-template-columns: repeat(2, minmax(0,1fr)); }}
+  .uc-big {{ font-size: 84px; }} .uc-lead {{ font-size: 32px; }} .uc-pull {{ font-size: 21px; padding-left: 40px; }}
+  .uc-pull::before {{ font-size: 84px; top: -22px; }}
+  .uc-find {{ grid-template-columns: 1fr; gap: 6px; }} .uc-section h2 {{ font-size: 30px; }}
 }}
 </style>
 """
@@ -110,19 +138,9 @@ def inject():
 
 
 def topbar(pill: str = "PM case study"):
-    st.markdown(f'<div class="uc-topbar"><div class="uc-brand">Urban Company <span>· Repeat Booking Discovery</span></div>'
-                f'<div class="uc-pill">{html.escape(pill)}</div></div>', unsafe_allow_html=True)
-
-
-def hero(title: str, sub: str):
-    st.markdown(f'<div class="uc-hero"><h1>{html.escape(title)}</h1><p>{html.escape(sub)}</p></div>',
+    st.markdown(f'<div class="uc-topbar"><div class="uc-brand">Urban Company <span>· a repeat-booking story</span></div>'
+                f'<div class="uc-pill">{html.escape(pill)}</div></div><div class="uc-rule2"></div>',
                 unsafe_allow_html=True)
-
-
-def kpis(items: list[tuple[str, str]]):
-    cells = "".join(f'<div class="uc-kpi"><div class="v">{html.escape(v)}</div><div class="l">{html.escape(l)}</div></div>'
-                    for v, l in items)
-    st.markdown(f'<div class="uc-kpis">{cells}</div>', unsafe_allow_html=True)
 
 
 def quote(text: str, meta: str = ""):
