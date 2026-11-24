@@ -223,14 +223,25 @@ ARCTIC = "https://arctic-shift.photon-reddit.com/api"
 
 
 def _arctic(path: str, params: dict) -> list[dict]:
-    for attempt in range(4):
-        r = S.get(f"{ARCTIC}/{path}", params=params, timeout=60)
-        if r.status_code in (429, 500, 502, 503, 504):
-            time.sleep(5 * (attempt + 1))
+    # Arctic Shift answers 422 {"error": "Timeout. Maybe slow down a bit"} when it is
+    # overloaded or we go too fast; treat that like 429 and back off, not as a bad request.
+    last = None
+    for attempt in range(6):
+        try:
+            r = S.get(f"{ARCTIC}/{path}", params=params, timeout=90)
+        except requests.RequestException as e:
+            last = e
+            time.sleep(10 * (attempt + 1))
+            continue
+        retryable = r.status_code in (429, 500, 502, 503, 504) or (
+            r.status_code == 422 and "slow down" in r.text.lower())
+        if retryable:
+            last = f"{r.status_code} {r.text[:80]}"
+            time.sleep(10 * (attempt + 1))
             continue
         r.raise_for_status()
         return r.json().get("data") or []
-    return []
+    raise RuntimeError(f"gave up after retries: {last}")
 
 
 def reddit_archive(per_query: int = 100, comments_for_top: int = 80) -> list[dict]:
@@ -271,7 +282,7 @@ def reddit_archive(per_query: int = 100, comments_for_top: int = 80) -> list[dic
                     add_comment(c, sub, "uc_mention", q=q)
             except Exception as e:  # noqa: BLE001
                 print(f"[reddit-archive] {sub} {q}: {e}")
-            time.sleep(1)
+            time.sleep(3)  # be gentle: the archive rate-limits
     for sub in REDDIT_SUBS[:8]:
         for q in NEED_QUERIES:
             try:
@@ -279,7 +290,7 @@ def reddit_archive(per_query: int = 100, comments_for_top: int = 80) -> list[dic
                     add_post(d, sub, q, "who_do_i_call")
             except Exception as e:  # noqa: BLE001
                 print(f"[reddit-archive] {sub} {q}: {e}")
-            time.sleep(1)
+            time.sleep(3)  # be gentle: the archive rate-limits
     # Replies are where people name what they use instead ("I just call my society's plumber").
     busiest = sorted(posts.values(), key=lambda x: -(x[0].get("num_comments") or 0))[:comments_for_top]
     for d, kind in busiest:
@@ -288,7 +299,7 @@ def reddit_archive(per_query: int = 100, comments_for_top: int = 80) -> list[dic
                 add_comment(c, d.get("subreddit", ""), kind, parent_title=d.get("title"))
         except Exception as e:  # noqa: BLE001
             print(f"[reddit-archive] comments {d['id']}: {e}")
-        time.sleep(1)
+        time.sleep(3)  # be gentle: the archive rate-limits
     _write("reddit", rows)
     return rows
 
