@@ -143,7 +143,7 @@
         "id": "pricing_and_hidden_fees",
         "name": "Pricing concerns & hidden fees",
         "definition": "Customers mention that the price is high, unexpected tips or cancellation fees are added, or they feel overcharged for parts/services.",
-        "not_this": "Not \"perceived fraud\" – this theme is about price level and undisclosed charges, not about deliberate deception on service scope.",
+        "not_this": "Not 'Trust broken' – this theme is about price level and undisclosed charges, not deliberate deception, failed warranties or theft.",
         "driver_type": "bad_experience",
         "severity_hint": 2,
         "quote_1": "The cost is a little higher compared to other cleaning services, so it can be difficult for middle‑class families to afford it frequently.",
@@ -183,42 +183,23 @@
         "evidence": "seen_in_sample"
       },
       {
-        "id": "perceived_fraud_and_overcharging",
-        "name": "Perceived fraud / overcharging",
-        "definition": "Posts where customers feel they were misled, charged for unnecessary parts, or experienced dishonest behaviour from the professional or UC.",
-        "not_this": "Not \"pricing concerns\" – this theme involves intentional deception or unjustified extra charges, beyond just high price levels.",
+        "id": "trust_broken",
+        "name": "Trust broken: cheating, failed repairs, theft",
+        "definition": "The customer feels UC or the professional broke their trust: charged for parts or work that wasn't needed or was deliberately misleading, a repair failed and the warranty or follow-up was refused or ignored, or the professional stole or damaged personal belongings.",
+        "not_this": "Not 'Pricing concerns & hidden fees' (price level alone, no deception) and not 'Poor service quality' (low workmanship without dishonesty, a broken warranty promise, or theft).",
         "driver_type": "bad_experience",
         "severity_hint": 3,
-        "quote_1": "He took 350 rupees as visiting charge without doing anything and lied about needing a 6500 compressor replacement.",
-        "quote_2": "For angle Valve which typically costs between AED 7.50 and AED 15.00 they charged me 50 AED. Spare parts are extremely overpriced.",
+        "quote_1": "For angle Valve which typically costs between AED 7.50 and AED 15.00 in the UAE, they charged me 50 AED. Spare parts are extremely overpriced especially if you are not aware of it.",
+        "quote_2": "Urban company lady stole my earrings",
         "source_clusters": [
           11
         ],
-        "evidence": "seen_in_sample"
-      },
-      {
-        "id": "after_service_warranty_and_followup",
-        "name": "After‑service warranty & follow‑up problems",
-        "definition": "Customers report delayed or denied warranty claims, repeated repairs for the same issue, and lack of follow‑up after a service visit.",
-        "not_this": "Not \"poor_service_quality\" – the initial service may have been acceptable; the problem is the post‑service handling and warranty enforcement.",
-        "driver_type": "bad_experience",
-        "severity_hint": 2,
-        "quote_1": "The technician confirmed a part was replaced, but Urban Company later said they had no record of it and refused to investigate.",
-        "quote_2": "After changing part of washing machine gear box they gave 6 months warranty, but after 2 months the part stopped working and no one came to replace it.",
-        "source_clusters": [],
-        "evidence": "seen_in_sample"
-      },
-      {
-        "id": "safety_and_theft_concerns",
-        "name": "Safety / theft concerns with professionals",
-        "definition": "Posts where customers allege that a professional stole or damaged personal belongings, creating trust issues.",
-        "not_this": "Not \"poor_service_quality\" – the issue is theft or safety, not merely low workmanship.",
-        "driver_type": "bad_experience",
-        "severity_hint": 3,
-        "quote_1": "Urban company lady stole my earrings. I escalated this issue and they told me to file a police complaint.",
-        "quote_2": "Urban Company cleaning guy ruined my laptop; he removed the entire socket from motherboard and now the device is unusable.",
-        "source_clusters": [],
-        "evidence": "seen_in_sample"
+        "evidence": "seen_in_sample",
+        "merged_from": [
+          "perceived_fraud_and_overcharging",
+          "after_service_warranty_and_followup",
+          "safety_and_theft_concerns"
+        ]
       },
       {
         "id": "infrequent_need",
@@ -275,8 +256,8 @@
         "not_this": "Not \"no_complaint_drift\" – this theme actively explains why a repeat booking is likely, not a neutral absence of complaint.",
         "driver_type": "positive",
         "severity_hint": 1,
-        "quote_1": "Excellent Service by Satish @ Chennai. I will contact only UC for any future requirement.",
-        "quote_2": "Urban Company works from door to door and does a very good job. The partners are very good at any company.",
+        "quote_1": "Urban Company works from door to door and does a very good job. The partners are very good at any company.",
+        "quote_2": "",
         "source_clusters": [
           10
         ],
@@ -308,6 +289,6 @@
   "review": {
     "reviewed_by": "Aritra",
     "date": "2026-11-24",
-    "note": "Approved with fixes: themes 9-12 kept as hypotheses (AI-invented quotes removed), pricing re-typed as bad_experience and marked out of scope for solutions, positive/other re-typed. Unnamed 39-post cluster checked: off-topic noise."
+    "note": "Reviewed the 14-theme table and approved: themes 9-12 kept as untested hypotheses (AI-invented quotes removed); themes 6, 7, 8 merged into 'Trust broken' (few posts each); pricing kept but out of scope for solutions; positive/other re-typed. Unnamed 39-post cluster checked: off-topic noise. Final: 12 themes."
   }
 }
