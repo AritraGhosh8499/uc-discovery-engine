@@ -35,6 +35,18 @@ REFERRAL = re.compile(r"\b(?:referral|refer code|use my code|promo code|coupon c
 REPEAT = re.compile(r"(?:(.)\1{4,})")
 
 
+EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
+PHONE = re.compile(r"(?<![\w])(?:\+?91[\s-]?)?(?:[6-9]\d{2}[\s-]?\d{3}[\s-]?\d{4}|[6-9]\d{4}[\s-]\d{5})(?![\w])|(?<![\w])0\d{2,4}[\s-]?\d{6,8}(?![\w])")
+HANDLE = re.compile(r"(?<![\w/])(?:@[\w.\-]{2,}|u/[\w-]{3,})")
+
+
+def mask_pii(t: str) -> str:
+    """Posts are published in the repo and quoted in the app, so contact details and handles are masked."""
+    t = EMAIL.sub("[email]", t)
+    t = PHONE.sub("[phone]", t)
+    return HANDLE.sub("@user", t)
+
+
 def norm(t: str) -> str:
     t = URL.sub(" ", str(t))
     t = EMOJI.sub(" ", t)
@@ -65,6 +77,13 @@ def run() -> pd.DataFrame:
     log = {"raw_total": len(df), "raw_by_source": df.source.value_counts().to_dict()}
 
     df["text"] = df["text"].map(norm)
+    pii = df["text"].map(lambda t: mask_pii(t) != t)
+    log["masked_pii_posts"] = int(pii.sum())
+    df["text"] = df["text"].map(mask_pii)
+    # Reddit URLs carry the post title as a slug (which can hold a phone number); keep only the id.
+    df["url"] = df["url"].astype("string").str.replace(r"(/comments/\w+)/[^/]+/", r"\1/_/", regex=True)
+    if "source_detail" in df:
+        df["source_detail"] = df["source_detail"].astype(str).str.replace(r"^r/(\w+)$", lambda m: "r/" + m.group(1).lower(), regex=True)
     df["key"] = df["text"].map(key)
     df = df[df.key.str.len() > 0]
 
