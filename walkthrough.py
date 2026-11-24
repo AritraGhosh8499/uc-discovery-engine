@@ -1,7 +1,6 @@
-"""'How this was built': a step-by-step view of the real pipeline run, read from data/run_log.json.
+"""The landing page: the pipeline as a step-by-step journey, read from data/run_log.json.
 
-While the pipeline is running, the section refreshes itself every few seconds, so you can
-watch counts fill in. Once every step is done it stops refreshing.
+While something is running the page refreshes every few seconds, so counts fill in live.
 """
 from __future__ import annotations
 
@@ -11,28 +10,43 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
+import ui
+
 LOG = Path(__file__).resolve().parent / "data" / "run_log.json"
 
+# key, icon, short title, one plain sentence, technical note (shown only on request)
 STEPS = [
-    ("1_collect", "Collect public posts",
-     "Play Store and App Store reviews, Reddit posts and comments (public archive), YouTube comments on "
-     "home-service videos, Trustpilot. No logins, no usernames."),
-    ("2_clean", "Clean",
-     "Drop duplicates, referral spam and no-signal posts; tag English / Hinglish / Hindi."),
-    ("3_discover", "Discover themes",
-     "Sentence embeddings + BERTopic cluster a ~300-post sample; the LLM names each cluster and drafts a codebook."),
-    ("4_codebook", "Human review of the codebook",
-     "Aritra edits the draft themes; the final codebook is frozen and every edit is recorded."),
-    ("5_tone_wdic", "Tone and 'who do I call?'",
-     "XLM-RoBERTa scores tone for every post; BART-MNLI flags recommendation-seeking posts (silent-churn proxy)."),
-    ("6_label", "Label with the LLM",
-     "Each post gets a theme plus 13 fields: category, repeat signal, alternative used, metric step, severity..."),
-    ("7_score", "Split into 3 views and score",
-     "Bad experience / no complaint / who do I call?  Score = frequency x severity x repeat link."),
-    ("8_validate", "Validate",
+    ("1_collect", "📥", "Gather",
+     "We collected public reviews and posts where people talk about home services.",
+     "Google Play and App Store reviews (India), Reddit posts and comments from Indian city subreddits "
+     "(via the public Arctic Shift archive), YouTube comments on home-service videos. Trustpilot was skipped "
+     "because its robots.txt disallows it. No logins and no usernames."),
+    ("2_clean", "🧹", "Tidy up",
+     "We removed copies, spam and posts with nothing to say.",
+     "pandas: exact and near-duplicate removal, referral-code and repeated-character spam filters, "
+     "language tagging (English / Hinglish / Hindi). Very short reviews are kept for mood counts only."),
+    ("3_discover", "🧩", "Find patterns",
+     "We grouped similar posts together to spot the common themes.",
+     "Multilingual sentence embeddings + BERTopic clustering on a ~300-post sample; an LLM names each "
+     "cluster, writes a definition and picks two quotes, then merges them into a draft codebook."),
+    ("4_codebook", "✍️", "Human check",
+     "Aritra read the draft themes and fixed them before anything was counted.",
+     "Draft codebook reviewed by hand; every rename, merge or new theme is recorded."),
+    ("5_tone_wdic", "🎭", "Read the mood",
+     "We marked every post as negative, neutral or positive, and spotted people asking “who should I call?”.",
+     "Tone: cardiffnlp/twitter-xlm-roberta-base-sentiment. ‘Who do I call?’: facebook/bart-large-mnli zero-shot."),
+    ("6_label", "🏷️", "Tag each post",
+     "AI tagged each post with its theme, the service, and whether the person came back or went elsewhere.",
+     "LLM structured output with 13 fields (category, expectation, trigger, repeat signal, alternative used, "
+     "city, household, how they found UC, journey step, severity)."),
+    ("7_score", "📊", "Rank what matters",
+     "We ranked themes by how common they are, how serious, and how often they come with not coming back.",
+     "Three views (bad experience / no complaint / who do I call?). Score = source-weighted frequency × "
+     "severity (1–3) × repeat link (didn’t-return vs returned ratio)."),
+    ("8_validate", "✅", "Check the AI",
+     "We compared the AI’s tags with tags done by hand, and logged every correction.",
      "Golden set of 20 hand-labelled posts, BERTopic-vs-LLM agreement, corrections log."),
 ]
-ICON = {"done": "✅", "running": "⏳", None: "⚪"}
 
 
 def _read() -> dict:
@@ -42,119 +56,138 @@ def _read() -> dict:
         return {}
 
 
-def _headline(key: str, s: dict) -> str:
+def _num(key: str, s: dict) -> tuple[str, str]:
+    """Big number + small caption for a step."""
     g = s.get
     try:
-        if key == "1_collect":
-            return f"{g('total', 0):,} items"
-        if key == "2_clean":
-            return f"{g('clean_total', 0):,} kept of {g('raw_total', 0):,}"
-        if key == "3_discover":
-            return f"{g('bertopic_clusters', 0)} clusters → {len(g('draft_themes', []))} draft themes"
-        if key == "4_codebook":
-            return f"{g('final_themes', 0)} themes, {len(g('human_edits', []))} human edits"
-        if key == "5_tone_wdic":
-            return f"{g('who_do_i_call', 0):,} 'who do I call?' posts"
-        if key == "6_label":
-            return f"{g('labelled', 0):,} labelled" + (f" of {g('target'):,}" if g("target") else "")
-        if key == "7_score":
-            return f"{g('scored', 0):,} posts scored"
-        if key == "8_validate":
-            return f"golden agreement {g('golden_overall', 0):.0%}" if "golden_overall" in s else "in progress"
+        if key == "1_collect" and g("total"):
+            return f"{g('total'):,}", f"posts from {len(g('by_source', {}))} sources"
+        if key == "2_clean" and g("clean_total"):
+            return f"{g('clean_total'):,}", f"kept of {g('raw_total', 0):,}"
+        if key == "3_discover" and (g("draft_themes") or g("bertopic_clusters")):
+            return (f"{len(g('draft_themes'))}", "themes found") if g("draft_themes") else \
+                (f"{g('bertopic_clusters')}", "groups so far")
+        if key == "4_codebook" and g("final_themes"):
+            return f"{g('final_themes')}", f"themes · {len(g('human_edits', []))} edits"
+        if key == "5_tone_wdic" and g("tone"):
+            return f"{g('who_do_i_call', 0):,}", "asking “who do I call?”"
+        if key == "6_label" and g("labelled"):
+            return f"{g('labelled'):,}", f"tagged" + (f" of {g('target'):,}" if g("target") else "")
+        if key == "7_score" and g("top5"):
+            return "Top 5", "opportunities ranked"
+        if key == "8_validate" and "golden_overall" in s:
+            return f"{g('golden_overall'):.0%}", "agreement with hand tags"
     except Exception:  # noqa: BLE001
         pass
-    return ""
+    return "—", ""
 
 
-def _flow(log: dict) -> str:
-    nodes = []
-    for i, (k, title, _) in enumerate(STEPS):
+def _stepper(log: dict) -> str:
+    cells = []
+    for i, (k, icon, title, _, _) in enumerate(STEPS, 1):
         e = log.get(k, {})
-        st_ = e.get("status")
-        color = {"done": "#d1fae5", "running": "#fef3c7"}.get(st_, "#f3f4f6")
-        head = _headline(k, e.get("stats", {})) if e else "not started"
-        nodes.append(f'n{i} [label="{i + 1}. {title}\\n{head}", fillcolor="{color}"];')
-    edges = " -> ".join(f"n{i}" for i in range(len(STEPS)))
-    return ('digraph G { rankdir=LR; node [shape=box, style="rounded,filled", fontname=Helvetica, fontsize=11];'
-            + " ".join(nodes) + edges + "; }")
+        state = {"done": "done", "running": "running"}.get(e.get("status"), "todo")
+        big, cap = _num(k, e.get("stats", {}))
+        if state == "running" and big == "—":
+            big, cap = "…", "working on it"
+        cells.append(f'<div class="uc-step {state}"><div class="uc-dot">{icon}</div><div class="n">Step {i}</div>'
+                     f'<div class="t">{ui.esc(title)}</div><div class="big">{ui.esc(big)}</div>'
+                     f'<div class="s">{ui.esc(cap)}</div></div>')
+    return f'<div class="uc-steps">{"".join(cells)}</div>'
+
+
+NICE = {"play_store": "Google Play", "app_store": "App Store", "reddit": "Reddit", "youtube": "YouTube",
+        "trustpilot": "Trustpilot", "investor_docs": "UC investor documents"}
 
 
 def _details(key: str, s: dict):
     if key == "1_collect" and s.get("by_source"):
-        st.bar_chart(pd.Series(s["by_source"], name="items"), horizontal=True)
+        ser = pd.Series({NICE.get(k, k): v for k, v in s["by_source"].items()}, name="posts").sort_values()
+        st.bar_chart(ser, horizontal=True, color=ui.INK, height=220)
         rd = s.get("by_where", {}).get("reddit")
         if rd:
-            st.caption("Reddit by subreddit")
-            st.dataframe(pd.Series(rd, name="items").sort_values(ascending=False), width="stretch")
+            st.caption("Reddit, by community")
+            st.dataframe(pd.Series(rd, name="posts").sort_values(ascending=False).rename_axis("community"),
+                         width="stretch", height=240)
     elif key == "2_clean" and s.get("raw_total"):
         c = st.columns(4)
         c[0].metric("Collected", f"{s['raw_total']:,}")
-        c[1].metric("Duplicates dropped", f"{s.get('dropped_duplicates', 0):,}")
-        c[2].metric("Spam / no signal", f"{s.get('dropped_spam_or_no_signal', 0):,}")
+        c[1].metric("Copies removed", f"{s.get('dropped_duplicates', 0):,}")
+        c[2].metric("Spam removed", f"{s.get('dropped_spam_or_no_signal', 0):,}")
         c[3].metric("Kept", f"{s.get('clean_total', 0):,}")
-        st.caption(f"Language mix: {s.get('lang', {})} · short posts kept for tone only: {s.get('low_info', 0):,}")
+        lang = s.get("lang", {})
+        if lang:
+            st.caption("Languages: " + " · ".join(f"{k.title()} {v:,}" for k, v in lang.items()))
     elif key == "3_discover":
-        if s.get("cluster_names"):
-            st.write("**Clusters found by BERTopic, named by the LLM**")
-            st.write(", ".join(s["cluster_names"].values()))
         if s.get("draft_themes"):
-            st.write("**Draft codebook**: " + " · ".join(s["draft_themes"]))
+            st.markdown(" ".join(f'<span class="uc-badge">{ui.esc(t)}</span>' for t in s["draft_themes"]),
+                        unsafe_allow_html=True)
+        elif s.get("cluster_names"):
+            st.write(", ".join(s["cluster_names"].values()))
     elif key == "4_codebook":
-        for e in s.get("human_edits", []) or ["(no edits)"]:
+        for e in s.get("human_edits", []) or ["No changes needed."]:
             st.write("• " + e)
     elif key == "5_tone_wdic" and s.get("tone"):
-        st.bar_chart(pd.Series(s["tone"], name="posts"))
+        t = s["tone"]
+        c = st.columns(4)
+        c[0].metric("Negative", f"{t.get('negative', 0):,}")
+        c[1].metric("Neutral", f"{t.get('neutral', 0):,}")
+        c[2].metric("Positive", f"{t.get('positive', 0):,}")
+        c[3].metric("“Who do I call?”", f"{s.get('who_do_i_call', 0):,}")
     elif key == "6_label":
-        for f in ("repeat_signal", "alternative_used", "metric_step"):
-            if s.get(f):
-                st.caption(f.replace("_", " "))
-                st.bar_chart(pd.Series(s[f], name="posts"), horizontal=True)
-    elif key == "7_score" and s.get("view_sizes"):
-        st.write("**Posts per view:** " + ", ".join(f"{k.split('_', 1)[1].replace('_', ' ')}: {v}" for k, v in s["view_sizes"].items()))
-        st.write("**Share of churn signal:** " + ", ".join(f"{k.split('_', 1)[1].replace('_', ' ')}: {v:.0%}" for k, v in s.get("churn_share", {}).items()))
-        for i, t in enumerate(s.get("top5", []), 1):
-            st.write(f"{i}. {t}")
+        nice = {"returned": "Came back", "didnt_return": "Didn’t come back", "unknown": "Not said"}
+        if s.get("repeat_signal"):
+            st.caption("Did they book again?")
+            st.bar_chart(pd.Series({nice.get(k, k): v for k, v in s["repeat_signal"].items()}, name="posts"),
+                         horizontal=True, color=ui.ACCENT, height=160)
+        if s.get("alternative_used"):
+            alt = {k.replace("_", " ").capitalize(): v for k, v in s["alternative_used"].items() if k not in ("unknown", "none")}
+            if alt:
+                st.caption("What they used instead")
+                st.bar_chart(pd.Series(alt, name="posts").sort_values(), horizontal=True, color=ui.INK, height=220)
+    elif key == "7_score" and s.get("top5"):
+        for i, t in enumerate(s["top5"], 1):
+            st.markdown(f"**{i}.** {t.split(' (')[0]}")
     elif key == "8_validate" and s:
         c = st.columns(3)
         if "golden_overall" in s:
-            c[0].metric("Golden-set agreement", f"{s['golden_overall']:.0%}")
+            c[0].metric("AI matches hand tags", f"{s['golden_overall']:.0%}")
         if "bertopic_agreement" in s:
-            c[1].metric("BERTopic vs LLM", f"{s['bertopic_agreement']:.0%}")
+            c[1].metric("Two methods agree", f"{s['bertopic_agreement']:.0%}")
         c[2].metric("Corrections logged", s.get("corrections", 0))
 
 
 def _body():
     log = _read()
-    running = any(e.get("status") == "running" for e in log.values())
+    running = [k for k, *_ in STEPS if log.get(k, {}).get("status") == "running"]
     done = sum(1 for k, *_ in STEPS if log.get(k, {}).get("status") == "done")
-    st.progress(done / len(STEPS), text=f"{done} of {len(STEPS)} steps done" + (" · running now, refreshing every 5 s" if running else ""))
-    st.graphviz_chart(_flow(log))
-    for i, (k, title, desc) in enumerate(STEPS, 1):
+    st.markdown(_stepper(log), unsafe_allow_html=True)
+    st.caption(f"{done} of {len(STEPS)} steps complete" + (" · live, updating every 5 seconds" if running else ""))
+    for i, (k, icon, title, plain, tech) in enumerate(STEPS, 1):
         e = log.get(k, {})
-        icon = ICON.get(e.get("status"))
-        head = _headline(k, e.get("stats", {})) if e else ""
-        with st.expander(f"{icon}  Step {i}. {title}" + (f"  —  {head}" if head else ""), expanded=e.get("status") == "running"):
-            st.caption(desc)
+        big, cap = _num(k, e.get("stats", {}))
+        label = f"{icon}  Step {i} · {title}" + (f"  —  {big} {cap}" if big != "—" else "")
+        with st.expander(label, expanded=bool(e) and e.get("status") == "running"):
+            st.markdown(f"<p style='font-size:16px;margin:0 0 12px'>{ui.esc(plain)}</p>", unsafe_allow_html=True)
             if e.get("note"):
                 st.info(e["note"])
+            if not e:
+                st.caption("Not run yet.")
             _details(k, e.get("stats", {}))
-            if e.get("samples"):
-                st.write("**Examples**")
-                for smp in e["samples"]:
-                    st.markdown(f"> {smp.get('text', '')}  \n<small>{smp.get('source', '')}"
-                                + (f" · {smp['note']}" if smp.get("note") else "") + "</small>", unsafe_allow_html=True)
-            if e.get("at"):
-                st.caption(f"Last updated {e['at']} UTC")
-    return running
+            for smp in e.get("samples", [])[:4]:
+                meta = " · ".join(x for x in (NICE.get(smp.get("source"), smp.get("source") or ""), smp.get("note") or "") if x)
+                ui.quote(smp.get("text", "")[:280], meta)
+            with st.popover("How it works"):
+                st.caption(tech)
 
 
 def render():
-    st.subheader("How this was built")
-    st.caption("Every number below is written by the pipeline itself as it runs (data/run_log.json).")
     import os
     log = _read()
     live_default = any(e.get("status") == "running" for e in log.values()) or os.environ.get("UC_LIVE") == "1"
-    live = st.toggle("Live refresh (every 5 s)", value=live_default)
+    left, right = st.columns([5, 1])
+    left.markdown("## How we got here")
+    live = right.toggle("Live", value=live_default, help="Refresh every 5 seconds while the pipeline runs")
     if live:
         st.fragment(run_every=5)(_body)()
     else:

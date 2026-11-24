@@ -1,4 +1,10 @@
 [browser]
 gatherUsageStats = false
+
 [theme]
 base = "light"
+primaryColor = "#6E42E5"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F7F7F8"
+textColor = "#0F0F0F"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
