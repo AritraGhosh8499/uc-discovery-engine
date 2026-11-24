@@ -185,9 +185,7 @@ def render():
     import os
     log = _read()
     live_default = any(e.get("status") == "running" for e in log.values()) or os.environ.get("UC_LIVE") == "1"
-    left, right = st.columns([5, 1])
-    left.markdown("## How we got here")
-    live = right.toggle("Live", value=live_default, help="Refresh every 5 seconds while the pipeline runs")
+    live = st.toggle("Live", value=live_default, help="Refresh every 5 seconds while the pipeline runs")
     if live:
         st.fragment(run_every=5)(_body)()
     else:

@@ -16,8 +16,9 @@ CSS = f"""
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 html, body, [class*="css"], .stMarkdown, .stText, button, input, textarea {{ font-family: 'Inter', sans-serif !important; }}
 .stApp {{ background: #FFFFFF; }}
-.block-container {{ padding-top: 1.2rem; max-width: 1180px; }}
-header[data-testid="stHeader"] {{ background: transparent; }}
+.block-container {{ padding-top: 0.6rem; padding-bottom: 5rem; max-width: 900px; }}
+header[data-testid="stHeader"], #MainMenu, footer, [data-testid="stToolbar"], [data-testid="stDecoration"],
+[data-testid="stStatusWidget"], .stDeployButton {{ display: none !important; }}
 h1, h2, h3 {{ color: {INK}; letter-spacing: -0.02em; }}
 h2 {{ font-weight: 700; }}
 
@@ -36,11 +37,11 @@ h2 {{ font-weight: 700; }}
 .uc-kpi .l {{ font-size: 13px; color:{MUTED}; margin-top: 6px; }}
 
 .uc-steps {{ display:flex; gap: 0; overflow-x:auto; padding: 4px 2px 18px; scroll-snap-type: x mandatory; }}
-.uc-step {{ flex: 1 1 0; min-width: 128px; scroll-snap-align: start; position: relative; padding-right: 12px; }}
-.uc-step:not(:last-child)::after {{ content:""; position:absolute; top: 27px; left: 62px; right: 0; height: 2px; background:{LINE}; }}
+.uc-step {{ flex: 1 1 0; min-width: 104px; scroll-snap-align: start; position: relative; padding-right: 12px; }}
+.uc-step:not(:last-child)::after {{ content:""; position:absolute; top: 23px; left: 54px; right: 0; height: 2px; background:{LINE}; }}
 .uc-step.done:not(:last-child)::after {{ background: {INK}; }}
-.uc-dot {{ width: 56px; height: 56px; border-radius: 50%; display:flex; align-items:center; justify-content:center;
-  font-size: 24px; background:#fff; border: 2px solid {LINE}; position:relative; z-index:1; }}
+.uc-dot {{ width: 48px; height: 48px; border-radius: 50%; display:flex; align-items:center; justify-content:center;
+  font-size: 20px; background:#fff; border: 2px solid {LINE}; position:relative; z-index:1; }}
 .uc-step.done .uc-dot {{ border-color:{INK}; }}
 .uc-step.running .uc-dot {{ border-color:{ACCENT}; box-shadow: 0 0 0 6px #EFE9FD; animation: ucpulse 1.4s infinite; }}
 @keyframes ucpulse {{ 0% {{ box-shadow: 0 0 0 0 #E2D8FC; }} 100% {{ box-shadow: 0 0 0 12px rgba(110,66,229,0); }} }}
@@ -69,8 +70,36 @@ div[data-testid="stMetricValue"] {{ font-weight: 800; }}
 .stButton > button[kind="primary"] {{ background: {INK}; border: 0; border-radius: 12px; padding: 10px 22px; font-weight: 700; }}
 .stButton > button[kind="primary"]:hover {{ background: {ACCENT}; }}
 textarea {{ border-radius: 14px !important; }}
+
+.uc-eyebrow {{ font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: {ACCENT}; margin-bottom: 14px; }}
+.uc-big {{ font-size: 96px; font-weight: 800; line-height: .95; letter-spacing: -0.04em; color: {INK}; }}
+.uc-lead {{ font-size: 40px; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; color: {INK}; margin: 10px 0 16px; }}
+.uc-sub {{ font-size: 19px; line-height: 1.55; color: {MUTED}; margin-bottom: 28px; }}
+.uc-pull {{ font-size: 24px; line-height: 1.4; font-weight: 500; color: {INK}; border-left: 4px solid {ACCENT};
+  padding: 4px 0 4px 22px; margin: 26px 0 10px; }}
+.uc-pull small {{ display:block; font-size: 13px; color:{MUTED}; font-weight: 500; margin-top: 10px; }}
+.uc-cue {{ display:inline-block; margin-top: 30px; font-weight: 700; color: {INK} !important; text-decoration: none !important;
+  border-bottom: 2px solid {INK}; padding-bottom: 2px; }}
+.uc-section {{ padding: 72px 0 8px; border-top: 1px solid {LINE}; margin-top: 64px; }}
+.uc-section h2 {{ font-size: 32px; font-weight: 800; margin: 0 0 8px; }}
+.uc-takeaway {{ font-size: 19px; font-weight: 600; color: {INK}; margin: 0 0 24px; line-height: 1.45; }}
+.uc-find {{ display:grid; grid-template-columns: 150px 1fr; gap: 22px; padding: 26px 0; border-bottom: 1px solid {LINE}; }}
+.uc-find .num {{ font-size: 48px; font-weight: 800; letter-spacing: -0.03em; color: {INK}; line-height: 1; }}
+.uc-find .num small {{ display:block; font-size: 12px; font-weight: 600; color:{MUTED}; letter-spacing: 0; margin-top: 8px; line-height: 1.35; }}
+.uc-find h3 {{ font-size: 22px; font-weight: 800; margin: 0 0 6px; }}
+.uc-find p {{ color: {MUTED}; margin: 0 0 10px; font-size: 16px; }}
+.uc-find .q {{ font-size: 16px; color: {INK}; font-style: italic; }}
+.uc-sample {{ display:inline-block; font-size: 12px; font-weight: 700; color: #9A6700; background: #FFF6DB;
+  border-radius: 8px; padding: 6px 10px; margin-bottom: 18px; }}
+.uc-trust {{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }}
+.uc-bar {{ height: 10px; background: {SOFT}; border-radius: 999px; overflow: hidden; margin: 6px 0 14px; }}
+.uc-bar > div {{ height: 100%; background: {INK}; border-radius: 999px; }}
+.uc-barrow {{ display:flex; justify-content: space-between; font-size: 15px; font-weight: 600; }}
+.uc-foot {{ color:{MUTED}; font-size: 13px; text-align:center; padding: 60px 0 0; }}
 @media (max-width: 760px) {{
-  .uc-hero h1 {{ font-size: 30px; }} .uc-kpis {{ grid-template-columns: repeat(2, minmax(0,1fr)); }}
+  .uc-big {{ font-size: 64px; }} .uc-lead {{ font-size: 28px; }} .uc-find {{ grid-template-columns: 1fr; gap: 8px; }}
+  .uc-trust {{ grid-template-columns: 1fr; }}
+  .uc-kpis {{ grid-template-columns: repeat(2, minmax(0,1fr)); }}
 }}
 </style>
 """

@@ -1,7 +1,8 @@
-"""Public dashboard: what brings Urban Company customers back within 90 days?
+"""What brings Urban Company customers back within 90 days? A scrolling data story.
 
-Reads what the pipeline writes into data/. The "Try it" tab tags pasted text live with the
-configured LLM (GROQ_API_KEY etc. in Streamlit secrets).
+Order: the answer -> key findings -> where people go instead -> how we found it -> can you trust it -> explore.
+Every number comes from files the pipeline writes into data/. Until the pipeline has run, sections show
+clearly marked sample content.
 """
 from __future__ import annotations
 
@@ -17,7 +18,7 @@ import ui
 
 ROOT = Path(__file__).resolve().parent
 D = ROOT / "data"
-st.set_page_config(page_title="UC Repeat Booking Discovery", page_icon="🏠", layout="wide")
+st.set_page_config(page_title="Why customers book again · UC case study", page_icon="🏠", layout="centered")
 ui.inject()
 
 
@@ -36,151 +37,127 @@ bt = jload("bertopic_agreement.json")
 book = jload("codebook.json") or jload("codebook_draft.json") or {}
 themes = book.get("codebook", book).get("themes", []) if book else []
 VIEW = {"A_bad_experience": "Something went wrong", "B_no_complaint": "Nothing went wrong",
-        "C_who_do_i_call": "Asking “who do I call?”"}
+        "C_who_do_i_call": "Asking “who do I call?”",
+        "Bad experience": "Something went wrong", "No complaint": "Nothing went wrong",
+        "Who do I call?": "Asking “who do I call?”"}
+NICE_SRC = {"play_store": "Google Play review", "app_store": "App Store review", "reddit": "Reddit",
+            "youtube": "YouTube comment", "trustpilot": "Trustpilot"}
+
+REAL = bool(scores.get("top5"))
+SAMPLE_TAG = '<span class="uc-sample">Sample layout · real numbers appear when the analysis finishes</span>'
+top5 = scores.get("top5") or [
+    {"theme_name": "Theme name appears here", "share_of_didnt_return": 0.0, "share_of_lead_view": 0.0,
+     "lead_view": "Bad experience", "posts": 0, "quotes": [{"text": "A real quote from a public post will appear here.",
+                                                          "source": "reddit", "url": ""}]}] * 3
 
 
 def plot_style(fig, h=320):
-    fig.update_layout(height=h, margin=dict(l=0, r=0, t=10, b=0), plot_bgcolor="white", paper_bgcolor="white",
-                      font=dict(family="Inter", color=ui.INK), showlegend=False)
-    fig.update_xaxes(showgrid=False, title=None)
+    fig.update_layout(height=h, margin=dict(l=0, r=0, t=6, b=0), plot_bgcolor="white", paper_bgcolor="white",
+                      font=dict(family="Inter", color=ui.INK, size=14), showlegend=False)
+    fig.update_xaxes(showgrid=False, title=None, visible=False)
     fig.update_yaxes(showgrid=False, title=None)
+    fig.update_traces(textposition="outside", cliponaxis=False)
     return fig
 
 
+def pct(x) -> str:
+    return f"{x:.0%}" if x else "—"
+
+
+def section(eyebrow: str, title: str, takeaway: str, anchor: str = ""):
+    st.markdown(f'<div class="uc-section" id="{anchor}"><div class="uc-eyebrow">{ui.esc(eyebrow)}</div>'
+                f'<h2>{ui.esc(title)}</h2><p class="uc-takeaway">{ui.esc(takeaway)}</p></div>',
+                unsafe_allow_html=True)
+
+
+# ------------------------------------------------------------------ 1. The answer (first screen)
 ui.topbar("Product case study · public data only")
-ui.hero("Why do some customers book again, and others don’t?",
-        "We read thousands of public reviews and posts about home services in India to find what brings "
-        "Urban Company customers back within 90 days, and what quietly sends them elsewhere.")
-
+t1 = top5[0]
+q1 = (t1.get("quotes") or [{}])[0]
+big = pct(t1.get("share_of_didnt_return")) if REAL else "—%"
 s1 = run.get("1_collect", {}).get("stats", {})
-s2 = run.get("2_clean", {}).get("stats", {})
+n_posts = f"{s1.get('total', 0):,}" if s1.get("total") else "thousands of"
+st.markdown(
+    ("" if REAL else SAMPLE_TAG)
+    + '<div class="uc-eyebrow">The #1 reason customers don’t book again</div>'
+    + f'<div class="uc-big">{ui.esc(big)}</div>'
+    + f'<div class="uc-lead">{ui.esc(t1["theme_name"])}</div>'
+    + f'<div class="uc-sub">of people who said they stopped using Urban Company pointed to this. We found it by reading '
+      f'{ui.esc(n_posts)} public reviews and posts about home services in India.</div>'
+    + f'<div class="uc-pull">“{ui.esc(q1.get("text", "")[:240])}”<small>{ui.esc(NICE_SRC.get(q1.get("source"), q1.get("source", "")))}</small></div>'
+    + '<a class="uc-cue" href="#findings">See what else we found ↓</a>',
+    unsafe_allow_html=True)
+
+# ------------------------------------------------------------------ 2. Key findings
+section("What we found", "Five things that decide whether people come back",
+        "Ranked by how often each comes up, how serious it is, and how often it appears with people not booking again.",
+        "findings")
+if not REAL:
+    st.markdown(SAMPLE_TAG, unsafe_allow_html=True)
+rows = []
+for i, t in enumerate(top5[:5], 1):
+    q = (t.get("quotes") or [{}])[0]
+    num = pct(t.get("share_of_lead_view")) if REAL else "—%"
+    lens = VIEW.get(t.get("lead_view"), t.get("lead_view", ""))
+    rows.append(f'<div class="uc-find"><div class="num">{num}<small>of posts where<br>“{ui.esc(lens.lower())}”</small></div>'
+                f'<div><h3>{i}. {ui.esc(t["theme_name"])}</h3>'
+                f'<p>{t.get("posts", 0):,} posts · most often about {ui.esc(str(t.get("top_category", "—")).replace("_", " "))}</p>'
+                f'<div class="q">“{ui.esc(q.get("text", "")[:200])}”</div></div></div>')
+st.markdown("".join(rows), unsafe_allow_html=True)
+with st.popover("How the ranking works"):
+    st.caption("Score = how often the theme appears (weighted so no single source dominates) × how serious it is "
+               "(1–3) × how much more often it shows up with ‘didn’t come back’ than with ‘came back’. Ideas that "
+               "need discounts, pricing, memberships or changes for professionals are excluded by the brief.")
+
+# ------------------------------------------------------------------ 3. Where they go instead
+section("The silent leavers", "When a need comes up, who do people call instead?",
+        "Most people who drift away never write a review. Posts asking for a recommendation show who they turn to.")
+alt = pd.Series(scores.get("alternatives", {})).drop(["unknown", "none"], errors="ignore")
+if len(alt):
+    tot = alt.sum()
+    bars = "".join(f'<div class="uc-barrow"><span>{ui.esc(k.replace("_", " ").capitalize())}</span><span>{v / tot:.0%}</span></div>'
+                   f'<div class="uc-bar"><div style="width:{v / alt.max() * 100:.0f}%"></div></div>'
+                   for k, v in alt.sort_values(ascending=False).head(6).items())
+    st.markdown(bars, unsafe_allow_html=True)
+else:
+    st.markdown(SAMPLE_TAG + "".join(f'<div class="uc-barrow"><span>{k}</span><span>—</span></div><div class="uc-bar"><div style="width:{w}%;background:#D9D9D9"></div></div>'
+                                     for k, w in (("Local provider", 80), ("Neighbour’s recommendation", 60),
+                                                  ("Society WhatsApp group", 45), ("Same professional, directly", 30))),
+                unsafe_allow_html=True)
+
+# ------------------------------------------------------------------ 4. How we found it
 s5 = run.get("5_tone_wdic", {}).get("stats", {})
-top1 = scores.get("top5", [{}])[0].get("theme_name") if scores.get("top5") else None
-ui.kpis([
-    (f"{s1.get('total', 0):,}" if s1 else "—", "public posts collected"),
-    (f"{len(s1.get('by_source', {}))}" if s1 else "—", "sources"),
-    (f"{s5.get('who_do_i_call', 0):,}" if s5 else "—", "people asking “who do I call?”"),
-    (top1 or "—", "biggest opportunity"),
-])
+section("How we found it", "From thousands of posts to five clear answers",
+        "Eight steps, each one checked. Every number below is written by the analysis itself as it runs.", "how")
+from walkthrough import render as render_walkthrough  # noqa: E402
+render_walkthrough()
 
-tabs = st.tabs(["How we got here", "Biggest opportunities", "Three lenses", "By city & service",
-                "What people use instead", "Themes", "Can you trust it?", "Try it yourself"])
-
-with tabs[0]:
-    from walkthrough import render as render_walkthrough
-    render_walkthrough()
-    with st.expander("Why look at posts through three lenses?"):
-        st.markdown(
-            "- **Angry people post more.** If we just counted complaints, they would look bigger than they are. "
-            "So unhappy posts are counted separately instead of drowning out everything else.\n"
-            "- **Many people drift away even when nothing went wrong.** Happy and neutral posts show those reasons.\n"
-            "- **People who quietly leave rarely write reviews.** Posts asking *“can anyone recommend a good "
-            "plumber?”* show the moment a need comes up and who people turn to instead.")
-
-with tabs[1]:
-    st.markdown("## The five biggest opportunities")
-    st.caption("Ranked by how often a theme comes up, how serious it is, and how often it appears with people "
-               "not booking again. Ideas that need discounts, price changes, memberships or changes for "
-               "professionals are left out, because the brief rules them out.")
-    if not scores.get("top5"):
-        st.info("This fills in once the posts have been tagged and ranked.")
-    else:
-        for i, t in enumerate(scores["top5"], 1):
-            with st.container(border=True):
-                c1, c2 = st.columns([3, 2])
-                c1.markdown(f"<div style='font-size:13px;color:{ui.MUTED};font-weight:700'>#{i}</div>"
-                            f"<div style='font-size:22px;font-weight:800'>{ui.esc(t['theme_name'])}</div>",
-                            unsafe_allow_html=True)
-                c1.markdown(f'<span class="uc-badge accent">{ui.esc(t["lead_view"])}</span>'
-                            f'<span class="uc-badge">{t["posts"]} posts</span>'
-                            f'<span class="uc-badge">{ui.esc(str(t.get("top_category", "")).replace("_", " "))}</span>',
-                            unsafe_allow_html=True)
-                for q in t.get("quotes", [])[:2]:
-                    with c2:
-                        ui.quote(q["text"][:220], q["source"].replace("_", " "))
-        cs = pd.DataFrame({"lens": [VIEW[k] for k in scores["churn_share"]], "share": list(scores["churn_share"].values())})
-        st.markdown("#### Where the signs of not coming back show up")
-        st.plotly_chart(plot_style(px.bar(cs, x="share", y="lens", orientation="h", text_auto=".0%",
-                                          color_discrete_sequence=[ui.ACCENT]), 220), width="stretch")
-
-with tabs[2]:
-    st.markdown("## Three lenses")
-    st.caption("The same themes, scored separately for unhappy posts, happy or neutral posts, and people asking "
-               "for recommendations.")
-    if scores:
-        cols = st.columns(3)
-        for col, (v, rows) in zip(cols, scores["per_view"].items()):
-            with col:
-                st.markdown(f"#### {VIEW[v]}")
-                df = pd.DataFrame(rows)
-                if len(df):
-                    df = df[~df.out_of_scope].head(6)
-                    st.plotly_chart(plot_style(px.bar(df.iloc[::-1], x="score", y="theme_name", orientation="h",
-                                                      color_discrete_sequence=[ui.INK]), 280), width="stretch")
-    else:
-        st.info("This fills in once the posts have been ranked.")
-
-with tabs[3]:
-    st.markdown("## By city, service and household")
-    if scores:
-        for col, label in (("category", "Service"), ("city", "City"), ("household_type", "Household")):
-            st.markdown(f"#### {label}")
-            rows = [{label: k.replace("_", " "), "Posts": v["n"], **{f"#{i+1}": x["theme"] for i, x in enumerate(v["top"])}}
-                    for k, v in scores["cuts"].get(col, {}).items()]
-            st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
-    else:
-        st.info("This fills in once the posts have been ranked.")
-
-with tabs[4]:
-    st.markdown("## When a need comes up, who do people call?")
-    st.caption("From posts where people ask for a recommendation. These are often people who never write a review.")
-    if scores.get("alternatives"):
-        alt = pd.Series(scores["alternatives"]).drop(["unknown", "none"], errors="ignore")
-        alt.index = [i.replace("_", " ").capitalize() for i in alt.index]
-        st.plotly_chart(plot_style(px.bar(alt.sort_values(), orientation="h",
-                                          color_discrete_sequence=[ui.ACCENT]), 360), width="stretch")
-    else:
-        st.info("This fills in once the posts have been tagged.")
-
-with tabs[5]:
-    st.markdown("## The themes")
-    st.caption("Found by grouping similar posts, then checked and edited by hand.")
-    if themes:
-        for t in themes:
-            with st.expander(t["name"]):
-                st.write(t["definition"])
-                if t.get("quote_1"):
-                    ui.quote(t["quote_1"])
-    else:
-        st.info("This fills in after the theme-finding step.")
-
-with tabs[6]:
-    st.markdown("## Can you trust it?")
-    st.caption("AI makes mistakes, so we checked its work.")
-    c = st.columns(3)
-    c[0].metric("AI matches hand tags", f"{golden['overall']:.0%}" if golden else "—",
-                help="20 posts tagged by hand, compared with the AI's tags")
-    c[1].metric("Two methods agree", f"{bt['cluster_theme_agreement']:.0%}" if bt else "—",
-                help="How often the grouping method and the AI put a post under the same theme")
-    corr = pd.read_csv(D / "corrections.csv") if (D / "corrections.csv").exists() else pd.DataFrame()
-    c[2].metric("AI mistakes corrected", len(corr))
-    if golden and golden.get("failures"):
-        st.markdown("#### Where the AI got it wrong")
+# ------------------------------------------------------------------ 5. Can you trust it?
+section("Can you trust it?", "We checked the AI’s work by hand",
+        "AI makes mistakes. So we tagged posts ourselves, compared, and fixed what it got wrong.")
+corr = pd.read_csv(D / "corrections.csv") if (D / "corrections.csv").exists() else pd.DataFrame()
+c = st.columns(3)
+c[0].metric("AI matches hand tags", pct(golden["overall"]) if golden else "—",
+            help="20 posts tagged by hand and compared with the AI's tags")
+c[1].metric("Two methods agree", pct(bt["cluster_theme_agreement"]) if bt else "—",
+            help="How often the grouping method and the AI put a post under the same theme")
+c[2].metric("AI mistakes corrected", len(corr))
+if golden and golden.get("failures"):
+    with st.expander("See where the AI got it wrong"):
         st.dataframe(pd.DataFrame(golden["failures"]).rename(columns={"field": "What", "ai": "AI said",
                                                                          "human": "Human said", "text": "Post"}),
                      width="stretch", hide_index=True)
-    if len(corr):
-        st.markdown("#### Corrections log")
+if len(corr):
+    with st.expander("Corrections log"):
         st.dataframe(corr, width="stretch", hide_index=True)
-    with st.popover("How it works"):
-        st.caption("Golden set: 20 posts stratified across the three lenses, hand-labelled, compared field by field. "
-                   "BERTopic-vs-LLM: share of sampled posts whose LLM theme is one of the themes built from their "
-                   "BERTopic cluster (plus adjusted Rand index).")
 
-with tabs[7]:
-    st.markdown("## Try it yourself")
+# ------------------------------------------------------------------ 6. Explore
+section("Explore", "Dig into the data yourself", "Filter by lens, city and service, browse every theme, or test the AI.")
+tabs = st.tabs(["Try it yourself", "Three lenses", "By city & service", "All themes"])
+
+with tabs[0]:
     st.caption("Paste any review or post about a home service. The AI tags it the same way it tagged every post here.")
-    txt = st.text_area("Your text", height=130, label_visibility="collapsed",
+    txt = st.text_area("Your text", height=120, label_visibility="collapsed",
                        placeholder="e.g. AC service was fine but the technician gave me his number, now I just "
                                    "WhatsApp him directly")
     if st.button("Tag it", type="primary") and txt.strip():
@@ -200,13 +177,53 @@ with tabs[7]:
                     out = label_one(txt[:2500])
                     names = {t["id"]: t["name"] for t in themes}
                     rep = {"returned": "Came back", "didnt_return": "Didn’t come back", "unknown": "Not said"}
-                    c = st.columns(4)
-                    c[0].metric("Theme", names.get(out.get("theme"), out.get("theme")))
-                    c[1].metric("Service", str(out.get("category", "")).replace("_", " "))
-                    c[2].metric("Booked again?", rep.get(out.get("repeat_signal"), out.get("repeat_signal")))
-                    c[3].metric("Used instead", str(out.get("alternative_used", "")).replace("_", " "))
+                    cc = st.columns(2)
+                    cc[0].metric("Theme", names.get(out.get("theme"), out.get("theme")))
+                    cc[1].metric("Service", str(out.get("category", "")).replace("_", " "))
+                    cc = st.columns(2)
+                    cc[0].metric("Booked again?", rep.get(out.get("repeat_signal"), out.get("repeat_signal")))
+                    cc[1].metric("Used instead", str(out.get("alternative_used", "")).replace("_", " "))
                     ui.quote(out.get("reason_own_words", ""), "the reason, in their words")
                     with st.expander("All fields"):
                         st.json(out)
                 except Exception as e:  # noqa: BLE001
                     st.error(f"Couldn't tag that: {e}")
+
+with tabs[1]:
+    st.caption("The same themes, scored separately for unhappy posts, happy or neutral posts, and people asking for "
+               "recommendations. Angry people post more, so we never let complaints drown out the rest.")
+    if scores.get("per_view"):
+        lens = st.segmented_control("Lens", list(scores["per_view"]), format_func=lambda v: VIEW[v],
+                                    default=list(scores["per_view"])[0], label_visibility="collapsed")
+        df = pd.DataFrame(scores["per_view"][lens or list(scores["per_view"])[0]])
+        if len(df):
+            df = df[~df.out_of_scope].head(8).iloc[::-1]
+            st.plotly_chart(plot_style(px.bar(df, x="score", y="theme_name", orientation="h", text_auto=".2f",
+                                              color_discrete_sequence=[ui.INK]), 340), width="stretch")
+    else:
+        st.info("Fills in once the posts have been ranked.")
+
+with tabs[2]:
+    if scores.get("cuts"):
+        for col, label in (("category", "Service"), ("city", "City"), ("household_type", "Household")):
+            rows = [{label: k.replace("_", " "), "Posts": v["n"], **{f"#{i+1}": x["theme"] for i, x in enumerate(v["top"])}}
+                    for k, v in scores["cuts"].get(col, {}).items()]
+            if rows:
+                st.markdown(f"**{label}**")
+                st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
+    else:
+        st.info("Fills in once the posts have been ranked.")
+
+with tabs[3]:
+    if themes:
+        for t in themes:
+            with st.expander(t["name"]):
+                st.write(t["definition"])
+                if t.get("quote_1"):
+                    ui.quote(t["quote_1"])
+    else:
+        st.info("Fills in after the theme-finding step.")
+
+st.markdown('<div class="uc-foot">Built from public posts only: Google Play, App Store, Reddit (public archive) and '
+            'YouTube. No logins, no usernames. Code and every collected post are on GitHub.</div>',
+            unsafe_allow_html=True)

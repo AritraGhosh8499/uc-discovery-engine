@@ -105,6 +105,10 @@ def run():
             "top_alternative": sub[~sub.alternative_used.isin(["unknown", "none"])].alternative_used.value_counts().index[0]
             if (~sub.alternative_used.isin(["unknown", "none"])).any() else "unknown",
             "quotes": quotes(df, t, best_view),
+            # Plain-language numbers for the story page
+            "share_of_lead_view": round(float(pv.freq), 3),
+            "share_of_didnt_return": round(float(df[(df.repeat_signal == "didnt_return") & (df.theme == t)].w.sum()
+                                                 / max(df[df.repeat_signal == "didnt_return"].w.sum(), 1e-9)), 3),
         })
         if len(top) == 5:
             break
