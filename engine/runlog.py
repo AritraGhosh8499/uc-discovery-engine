@@ -29,10 +29,10 @@ def start(stage: str, note: str = "") -> None:
     _save(d)
 
 
-def progress(stage: str, note: str, **stats) -> None:
+def progress(stage: str, note: str, status: str = "running", **stats) -> None:
     d = read()
-    e = d.setdefault(stage, {"status": "running", "stats": {}, "samples": []})
-    e.update(status="running", at=_now(), note=note)
+    e = d.setdefault(stage, {"status": status, "stats": {}, "samples": []})
+    e.update(status=status, at=_now(), note=note)
     e.setdefault("stats", {}).update(stats)
     _save(d)
 

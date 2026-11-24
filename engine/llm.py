@@ -14,6 +14,7 @@ from __future__ import annotations
 import json
 import os
 import random
+import re
 import time
 from typing import Type
 
@@ -97,6 +98,19 @@ def _call(system: str, user: str, schema: dict, effort: str, max_tokens: int, mo
     return r.choices[0].message.content
 
 
+DAILY = re.compile(r"per day|tokens per day|requests per day|\bTPD\b|\bRPD\b|daily", re.I)
+
+
+class DailyLimit(RuntimeError):
+    """The provider's daily quota is used up. Stop and resume after `wait` seconds (0 = unknown)."""
+
+    def __init__(self, msg: str, wait: float = 0):
+        super().__init__(msg)
+        self.wait = wait
+        m = re.search(r"try again in ((?:\d+h)?(?:\d+m)?(?:[\d.]+s)?)", msg)
+        self.retry_in = m.group(1) if m and m.group(1) else (f"{int(wait // 60)}m" if wait else "unknown")
+
+
 def chat_json(system: str, user: str, schema: dict, effort: str = "low", max_tokens: int = 4000,
               validate: Type[BaseModel] | None = None, model: str | None = None) -> dict:
     """Call the model, return parsed JSON. Retries rate limits with backoff and bad JSON once."""
@@ -119,6 +133,8 @@ def chat_json(system: str, user: str, schema: dict, effort: str = "low", max_tok
             if status not in (408, 409, 429, 500, 502, 503, 504, 529):
                 raise
             wait = float(getattr(getattr(e, "response", None), "headers", {}).get("retry-after", 0) or 0)
+            if status == 429 and (wait > 120 or DAILY.search(str(e))):
+                raise DailyLimit(str(e)[:300], wait) from e
             time.sleep(max(wait, min(60, 2 ** attempt)) + random.random())
     raise RuntimeError(f"LLM call failed: {last}")
 

@@ -73,6 +73,16 @@ def llm_label_all(df: pd.DataFrame, workers: int | None = None) -> dict[str, dic
         for i, fu in enumerate(as_completed(futs), 1):
             try:
                 labs = fu.result()
+            except llm.DailyLimit as e:
+                ex.shutdown(wait=False, cancel_futures=True)
+                f.flush()
+                msg = (f"Daily limit reached at {len(done)} of {len(df)} posts. Progress is saved; "
+                       f"run again in about {e.retry_in} to continue from here.")
+                print(msg)
+                from . import runlog
+                runlog.progress("6_label", msg, labelled=len(done), target=len(df), status="paused",
+                                retry_in=e.retry_in)
+                raise SystemExit(3)
             except Exception as e:  # noqa: BLE001
                 fails += 1
                 if "rate" in str(e).lower() and fails > 20:
@@ -125,11 +135,17 @@ def run():
     from . import runlog
     runlog.start("5_tone_wdic", "running tone and who-do-I-call models...")
     df = pd.read_parquet(ROOT / "data" / "clean.parquet")
-    texts = df.text.tolist()
-    t = pd.DataFrame(tone(texts), index=df.index)
-    w = pd.DataFrame(who_do_i_call(texts), index=df.index)
-    df = pd.concat([df, t, w], axis=1)
-    df.to_parquet(ROOT / "data" / "labelled_partial.parquet", index=False)
+    partial = ROOT / "data" / "labelled_partial.parquet"
+    prev = pd.read_parquet(partial) if partial.exists() else None
+    if prev is not None and set(prev.id) == set(df.id) and {"tone", "wdic"} <= set(prev.columns):
+        print("tone and who-do-I-call already done for these posts; reusing them")
+        df = prev
+    else:
+        texts = df.text.tolist()
+        t = pd.DataFrame(tone(texts), index=df.index)
+        w = pd.DataFrame(who_do_i_call(texts), index=df.index)
+        df = pd.concat([df, t, w], axis=1)
+        df.to_parquet(partial, index=False)
     from . import runlog
     runlog.log("5_tone_wdic", {"posts": len(df), "tone": df.tone.value_counts().to_dict(),
                                "who_do_i_call": int(df.wdic.sum()), "tone_model": TONE_MODEL, "wdic_model": NLI_MODEL},

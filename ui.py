@@ -91,6 +91,8 @@ h1, h2, h3, h4 {{ font-family: {SERIF} !important; color: {INK}; letter-spacing:
   border: 1.5px solid {LINE}; position:relative; z-index:1; transform: rotate(-3deg); }}
 .uc-step.done .uc-dot {{ background: {INK}; border-color:{INK}; color: {PAPER}; }}
 .uc-step.running .uc-dot {{ background: {ACCENT}; border-color: {ACCENT}; color: #fff; animation: ucpulse 1.6s infinite; }}
+.uc-step.paused .uc-dot {{ background: {SOFT}; border: 1.5px dashed {ACCENT}; color: {ACCENT}; }}
+.uc-step.paused .big {{ color:{ACCENT}; }}
 @keyframes ucpulse {{ 0% {{ box-shadow: 0 0 0 0 rgba(196,83,46,.35); }} 100% {{ box-shadow: 0 0 0 14px rgba(196,83,46,0); }} }}
 .uc-step .n {{ display:none; }}
 .uc-step .t {{ font-family: {SERIF}; font-size: 16px; font-weight: 600; color:{INK}; margin-top: 12px; line-height: 1.2; }}
