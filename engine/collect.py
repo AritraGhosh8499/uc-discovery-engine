@@ -26,6 +26,12 @@ from pathlib import Path
 
 import requests
 
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
+
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
 RAW.mkdir(parents=True, exist_ok=True)
@@ -148,7 +154,7 @@ def _reddit_praw():
     import os
     import praw
     return praw.Reddit(client_id=os.environ["REDDIT_CLIENT_ID"], client_secret=os.environ["REDDIT_CLIENT_SECRET"],
-                       user_agent="uc-case-study/0.1 (read-only research)")
+                       user_agent=os.environ.get("REDDIT_USER_AGENT", "uc-case-study/0.1 (read-only research)"))
 
 
 def reddit_via_api(per_query: int = 50, comments_for_top: int = 60) -> list[dict]:
@@ -202,7 +208,7 @@ def _reddit_comments(permalink: str, limit: int = 30) -> list[dict]:
 
 def reddit(per_query: int = 50, comments_for_top: int = 60) -> list[dict]:
     import os
-    if os.environ.get("REDDIT_CLIENT_ID"):
+    if os.environ.get("REDDIT_CLIENT_ID", "paste-here") not in ("", "paste-here"):
         return reddit_via_api(per_query, comments_for_top)
     rows, seen_posts = [], {}
     jobs = [(sub, q, "uc_mention") for sub in REDDIT_SUBS for q in ('"urban company"', "urbanclap")]

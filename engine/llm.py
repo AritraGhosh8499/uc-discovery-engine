@@ -38,6 +38,11 @@ MODEL_DISCOVERY = os.environ.get("UC_MODEL_DISCOVERY", PROVIDERS[PROVIDER].get("
 _client = None
 
 
+def _env(name: str) -> str:
+    v = os.environ.get(name, "").strip()
+    return "" if v in ("", "paste-here", "put-your-key-here") else v
+
+
 def label() -> str:
     return f"{PROVIDER}:{MODEL}"
 
@@ -46,14 +51,14 @@ def client():
     global _client
     if _client is None:
         cfg = PROVIDERS[PROVIDER]
-        if not os.environ.get(cfg["key"]):
+        if not _env(cfg["key"]):
             raise RuntimeError(f"{cfg['key']} is not set (provider '{PROVIDER}').")
         if PROVIDER == "anthropic":
             import anthropic
             _client = anthropic.Anthropic()
         else:
             from openai import OpenAI
-            _client = OpenAI(base_url=cfg["base_url"], api_key=os.environ[cfg["key"]], max_retries=0)
+            _client = OpenAI(base_url=cfg["base_url"], api_key=_env(cfg["key"]), max_retries=0)
     return _client
 
 
