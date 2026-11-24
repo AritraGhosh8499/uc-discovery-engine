@@ -9,3 +9,5 @@ transformers
 sentence-transformers
 bertopic
 scikit-learn
+tiktoken
+sentencepiece
