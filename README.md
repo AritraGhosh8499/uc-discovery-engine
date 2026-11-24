@@ -14,6 +14,7 @@ pip install -r requirements-pipeline.txt
 export GROQ_API_KEY=...                 # default provider; or UC_LLM_PROVIDER=xai + XAI_API_KEY; never commit keys
 python -m engine.collect --all          # data/raw/*.jsonl
 python -m engine.clean                  # data/clean.parquet + clean_log.json
+python -m engine.export                 # data/posts/<source>/posts.csv (committed, for anyone to audit)
 python -m engine.discover               # data/codebook_draft.md  <- REVIEW, then save as data/codebook.json
 python -m engine.label                  # data/labelled.parquet
 python -m engine.score                  # data/scores.json
