@@ -1,7 +1,7 @@
 """One place that talks to the LLM. The provider is picked with environment variables.
 
   UC_LLM_PROVIDER = groq (default) | xai | anthropic
-  groq       needs GROQ_API_KEY       labelling llama-3.1-8b-instant, discovery llama-3.3-70b (api.groq.com)
+  groq       needs GROQ_API_KEY       labelling openai/gpt-oss-20b, discovery openai/gpt-oss-120b (api.groq.com)
   xai        needs XAI_API_KEY        default model grok-4-fast              (api.x.ai)
   anthropic  needs ANTHROPIC_API_KEY  default model claude-opus-5-5          (api.anthropic.com)
   UC_MODEL overrides the model name for whichever provider is active.
@@ -26,8 +26,8 @@ except ImportError:
     pass
 
 PROVIDERS = {
-    "groq": {"base_url": "https://api.groq.com/openai/v1", "key": "GROQ_API_KEY", "model": "llama-3.1-8b-instant",
-             "model_discovery": "llama-3.3-70b-versatile"},
+    "groq": {"base_url": "https://api.groq.com/openai/v1", "key": "GROQ_API_KEY", "model": "openai/gpt-oss-20b",
+             "model_discovery": "openai/gpt-oss-120b"},
     "xai": {"base_url": "https://api.x.ai/v1", "key": "XAI_API_KEY", "model": "grok-4-fast"},
     "anthropic": {"base_url": None, "key": "ANTHROPIC_API_KEY", "model": "claude-opus-5-5"},
 }

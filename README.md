@@ -31,8 +31,8 @@ Corrections to AI output go in `data/corrections.csv` (id, stage, field, ai_valu
 |---|---|---|
 | `UC_LLM_PROVIDER` | `groq` | `groq`, `xai` or `anthropic` |
 | `GROQ_API_KEY` / `XAI_API_KEY` / `ANTHROPIC_API_KEY` | | key for the chosen provider |
-| `UC_MODEL` | `llama-3.1-8b-instant` (groq) | model used for labelling |
-| `UC_MODEL_DISCOVERY` | `llama-3.3-70b-versatile` (groq) | model used for theme discovery |
+| `UC_MODEL` | `openai/gpt-oss-20b` (groq) | model used for labelling |
+| `UC_MODEL_DISCOVERY` | `openai/gpt-oss-120b` (groq) | model used for theme discovery |
 | `UC_LABEL_MAX` | `0` (all) | label only a balanced subset, e.g. `1000` = ~1/3 per view |
 | `UC_LABEL_BATCH` | `1` | posts per LLM request; `10` saves most tokens on free tiers |
 | `UC_LLM_WORKERS` | `3` | parallel requests |
