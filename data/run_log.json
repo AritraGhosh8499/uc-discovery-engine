@@ -135,5 +135,79 @@
       }
     ],
     "note": ""
+  },
+  "3_discover": {
+    "status": "done",
+    "at": "2026-11-24T19:09:18+00:00",
+    "stats": {
+      "sample_size": 300,
+      "sample_by_source": {
+        "play_store": 113,
+        "reddit": 105,
+        "app_store": 44,
+        "youtube": 38
+      },
+      "bertopic_clusters": 13,
+      "unclustered": 34,
+      "cluster_names": {
+        "0": "Noise (43)",
+        "1": " (39)",
+        "2": "Unreliable service & refund issues (36)",
+        "3": "Poor bathroom service quality (28)",
+        "4": "Last‑minute cancellations (26)",
+        "5": "Price sensitivity (25)",
+        "6": "App & Support Frustrations (19)",
+        "7": "Poor service & product reliability (14)",
+        "8": "Repeated cancellations (9)",
+        "9": "Poor support and unreliable service (9)",
+        "10": "Overall service feedback (6)",
+        "11": "AC service fraud (6)",
+        "12": "Poor service quality and unprofessional technicians (6)"
+      },
+      "draft_themes": [
+        "Last‑minute cancellations / no‑shows",
+        "Poor service quality / unprofessional technicians",
+        "Pricing concerns & hidden fees",
+        "App & customer‑support friction",
+        "Limited professional availability",
+        "Perceived fraud / overcharging",
+        "After‑service warranty & follow‑up problems",
+        "Safety / theft concerns with professionals",
+        "Infrequent or seasonal need",
+        "Forgotten about Urban Company",
+        "Direct contact with professional / local vendor",
+        "Society / WhatsApp group recommendation",
+        "Positive experience driving loyalty",
+        "Other / uncategorised"
+      ],
+      "model": "groq:openai/gpt-oss-120b"
+    },
+    "samples": [
+      {
+        "source": "cluster 0: Noise",
+        "text": "Athu athu athu cerelaaac kaalam bro"
+      },
+      {
+        "source": "cluster 1: ",
+        "text": "very pathetic they are nowadays, they cancelled one of my prepaid booking from super saver pack without my knowledge and never refunded the amount of that booking."
+      },
+      {
+        "source": "cluster 2: Unreliable service & refund issues",
+        "text": "Cancellation charges were applied even though the technician didn't show up; I feel cheated and frauded by Urban Company."
+      },
+      {
+        "source": "cluster 3: Poor bathroom service quality",
+        "text": "Very disappointing experience. Paid ₹600 for bathroom cleaning, but the bathroom was still dirty and I had to clean it myself; the technician damaged my jet spray and tap."
+      },
+      {
+        "source": "cluster 4: Last‑minute cancellations",
+        "text": "Last minute cancellations are very painful. After accepting the booking they tried to assign a helper for one hour and then cancelled the booking."
+      },
+      {
+        "source": "cluster 5: Price sensitivity",
+        "text": "The cost is a little higher compared to other cleaning services, so it can be difficult for middle‑class families to afford it frequently."
+      }
+    ],
+    "note": ""
   }
 }

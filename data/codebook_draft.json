@@ -1,0 +1,293 @@
+{
+  "clusters": {
+    "0": {
+      "name": "Noise",
+      "definition": "Posts that do not discuss reasons or needs related to Urban Company bookings, often unrelated or nonsensical.",
+      "quote_1": "Athu athu athu cerelaaac kaalam bro",
+      "quote_2": "Which hotel magga? And what did u eat",
+      "is_noise": true,
+      "size": 43
+    },
+    "1": {
+      "name": "",
+      "definition": "",
+      "quote_1": "very pathetic they are nowadays, they cancelled one of my prepaid booking from super saver pack without my knowledge and never refunded the amount of that booking.",
+      "quote_2": "usual scam by urbancompany assholes. every time they do this. i paid once.",
+      "is_noise": true,
+      "size": 39
+    },
+    "2": {
+      "name": "Unreliable service & refund issues",
+      "definition": "Posts that describe missed appointments, last‑minute cancellations, unprofessional staff, and slow or denied refunds, indicating they will not book again.",
+      "quote_1": "Cancellation charges were applied even though the technician didn't show up; I feel cheated and frauded by Urban Company.",
+      "quote_2": "Pathetic service and terrible refund system! They cancel at last minute and take days to refund money.",
+      "is_noise": false,
+      "size": 36
+    },
+    "3": {
+      "name": "Poor bathroom service quality",
+      "definition": "Posts describing negative bathroom cleaning or repair experiences due to unprofessional staff, damage, or incomplete work, leading to dissatisfaction and no repeat booking.",
+      "quote_1": "Very disappointing experience. Paid ₹600 for bathroom cleaning, but the bathroom was still dirty and I had to clean it myself; the technician damaged my jet spray and tap.",
+      "quote_2": "Unprofessional & extremely poor customer service: booked bathroom cleaning, partner left spider webs, didn't clean them, revisit never showed up.",
+      "is_noise": false,
+      "size": 28
+    },
+    "4": {
+      "name": "Last‑minute cancellations",
+      "definition": "Posts describing professionals canceling, not showing up, or rescheduling at the last minute, leaving customers waiting or forced to rearrange.",
+      "quote_1": "Last minute cancellations are very painful. After accepting the booking they tried to assign a helper for one hour and then cancelled the booking.",
+      "quote_2": "Unreliable InstaHelp service. Called for maid in evening. She went home without informing, we waited and had to do the work ourselves.",
+      "is_noise": false,
+      "size": 26
+    },
+    "5": {
+      "name": "Price sensitivity",
+      "definition": "Posts that mention cost, pricing, or affordability concerns influencing their decision to book again.",
+      "quote_1": "The cost is a little higher compared to other cleaning services, so it can be difficult for middle‑class families to afford it frequently.",
+      "quote_2": "Now it is being priced at Rs 479. Is this how everyone tries to tax the middle class. Not Acceptable.",
+      "is_noise": false,
+      "size": 25
+    },
+    "6": {
+      "name": "App & Support Frustrations",
+      "definition": "Posts must describe problems with the Urban Company app, hidden fees, AI chat, or lack of human support that deter repeat bookings.",
+      "quote_1": "They are so bad, charge extra, late arrivals, assign workers 20‑30 km away, and the app is extremely bad.",
+      "quote_2": "The app doesn't allow you to speak to a human, the AI RIA refuses to provide a human customer service agent.",
+      "is_noise": false,
+      "size": 19
+    },
+    "7": {
+      "name": "Poor service & product reliability",
+      "definition": "Posts describing unsatisfactory service experiences, product failures, or lack of support for water purifiers that deter repeat bookings.",
+      "quote_1": "The Native Purifier service is horrible. They will not send the technician and ask all the online troubleshooting on WhatsApp. Wasted 1 hour for just noise issue and no result.",
+      "quote_2": "Very disgusting customer service, I booked a kit replacement for my native water purifier, but it was cancelled from their end; they now claim the service is completed.",
+      "is_noise": false,
+      "size": 14
+    },
+    "8": {
+      "name": "Repeated cancellations",
+      "definition": "Posts that describe bookings being cancelled or rescheduled at the last minute, causing inconvenience and loss of trust.",
+      "quote_1": "Initially a service person was assigned then the booking was cancelled. Later another person was assigned, reached my doorstep, and the service was again cancelled.",
+      "quote_2": "This is the second time I have booked cleaning services and once again my booking has been cancelled at the last moment.",
+      "is_noise": false,
+      "size": 9
+    },
+    "9": {
+      "name": "Poor support and unreliable service",
+      "definition": "Posts that complain about UC's customer support, agent behavior, missed appointments, or lack of resolution causing dissatisfaction.",
+      "quote_1": "Worst experience ever with UC; they make promises but never fulfill them and customer support keeps asking for the same details with no solution.",
+      "quote_2": "The most pathetic service. Booked plumber, first guy disappeared, UC didn't follow up, second plumber rescheduled without confirming if I was okay.",
+      "is_noise": false,
+      "size": 9
+    },
+    "10": {
+      "name": "Overall service feedback",
+      "definition": "Post expresses an overall opinion about Urban Company’s service quality, satisfaction, or intent to keep using it.",
+      "quote_1": "Urban Company works from door to door and does a very good job. The partners are very good at any company.",
+      "quote_2": "The urbanclap professionals who come,do not want work and say they cannot maintain Quality shown in their App.",
+      "is_noise": false,
+      "size": 6
+    },
+    "11": {
+      "name": "AC service fraud",
+      "definition": "Posts must describe being overcharged, misled, or receiving faulty work from AC technicians, causing distrust and reluctance to book again",
+      "quote_1": "The UC technician misled us by insisting the AC be installed on a different wall, resulting in extra copper wire charge and the AC not cooling properly.",
+      "quote_2": "He took 350 rupees as visiting charge without doing anything and lied about needing a 6500 compressor replacement.",
+      "is_noise": false,
+      "size": 6
+    },
+    "12": {
+      "name": "Poor service quality and unprofessional technicians",
+      "definition": "Posts describing negative experiences with service quality, rude or unprofessional staff, and ineffective repairs that lead to dissatisfaction.",
+      "quote_1": "Very much disappointment with the services and response; the company’s motive is to cheat customers and take money after payment.",
+      "quote_2": "Worst service... expert Faisan was extremely rude and arrogant, argued over the call, denied repair and said it won’t be fixed.",
+      "is_noise": false,
+      "size": 6
+    }
+  },
+  "codebook": {
+    "themes": [
+      {
+        "id": "last_minute_cancellations",
+        "name": "Last‑minute cancellations / no‑shows",
+        "definition": "Customer reports that the professional cancelled, did not show up, or rescheduled at the last minute, leaving them waiting or forcing a re‑booking.",
+        "not_this": "Not \"professional availability constraints\" – this theme is about cancellations after a booking is confirmed, not about lack of any professional to assign.",
+        "driver_type": "bad_experience",
+        "severity_hint": 3,
+        "quote_1": "Last minute cancellations are very painful. After accepting the booking they tried to assign a helper for one hour and then cancelled the booking.",
+        "quote_2": "Initially a service person was assigned then the booking was cancelled. Later another person was assigned, reached my doorstep, and the service was again cancelled.",
+        "source_clusters": [
+          2,
+          4,
+          8
+        ]
+      },
+      {
+        "id": "poor_service_quality",
+        "name": "Poor service quality / unprofessional technicians",
+        "definition": "Posts describing incomplete work, damage to property, rude behaviour, or overall low‑quality workmanship that discourages repeat bookings.",
+        "not_this": "Not \"pricing & hidden fees\" – this theme focuses on the actual service delivery, not on cost concerns.",
+        "driver_type": "bad_experience",
+        "severity_hint": 3,
+        "quote_1": "Very disappointing experience. Paid ₹600 for bathroom cleaning, but the bathroom was still dirty and the technician damaged my jet spray and tap.",
+        "quote_2": "Worst service... expert Faisan was extremely rude and arrogant, argued over the call, denied repair and said it won’t be fixed.",
+        "source_clusters": [
+          3,
+          7,
+          12
+        ]
+      },
+      {
+        "id": "pricing_and_hidden_fees",
+        "name": "Pricing concerns & hidden fees",
+        "definition": "Customers mention that the price is high, unexpected tips or cancellation fees are added, or they feel overcharged for parts/services.",
+        "not_this": "Not \"perceived fraud\" – this theme is about price level and undisclosed charges, not about deliberate deception on service scope.",
+        "driver_type": "need_and_alternative",
+        "severity_hint": 2,
+        "quote_1": "The cost is a little higher compared to other cleaning services, so it can be difficult for middle‑class families to afford it frequently.",
+        "quote_2": "Very pathetic they are nowadays, they cancelled one of my prepaid booking from super saver pack without my knowledge and never refunded the amount of that booking.",
+        "source_clusters": [
+          5,
+          1
+        ]
+      },
+      {
+        "id": "app_and_support_issues",
+        "name": "App & customer‑support friction",
+        "definition": "Posts that complain about the mobile app, AI chatbots, inability to reach a human, buggy UI, or poor after‑sale support.",
+        "not_this": "Not \"professional availability constraints\" – this theme is about the digital platform and support channels, not about the supply of technicians.",
+        "driver_type": "bad_experience",
+        "severity_hint": 2,
+        "quote_1": "The app doesn't allow you to speak to a human, the AI RIA refuses to provide a human customer service agent.",
+        "quote_2": "Pathetic service. The house help accepted and didn't turn up. We kept waiting for an hour. The automated customer support keep on asked us to wait.",
+        "source_clusters": [
+          6,
+          9
+        ]
+      },
+      {
+        "id": "professional_availability_constraints",
+        "name": "Limited professional availability",
+        "definition": "Customers state that few technicians are available, leading to long wait times, inability to book desired slots, or repeated rescheduling.",
+        "not_this": "Not \"last_minute_cancellations\" – here the issue is scarcity of any professional, not a cancellation after a booking was confirmed.",
+        "driver_type": "structural",
+        "severity_hint": 2,
+        "quote_1": "Very few available technicians, they cancel at the assigned time or delays or unavailable.",
+        "quote_2": "Their services are good but many times it's not possible for the professionals to complete the work in given time and the app doesn't allow us to extend the time.",
+        "source_clusters": []
+      },
+      {
+        "id": "perceived_fraud_and_overcharging",
+        "name": "Perceived fraud / overcharging",
+        "definition": "Posts where customers feel they were misled, charged for unnecessary parts, or experienced dishonest behaviour from the professional or UC.",
+        "not_this": "Not \"pricing concerns\" – this theme involves intentional deception or unjustified extra charges, beyond just high price levels.",
+        "driver_type": "bad_experience",
+        "severity_hint": 3,
+        "quote_1": "He took 350 rupees as visiting charge without doing anything and lied about needing a 6500 compressor replacement.",
+        "quote_2": "For angle Valve which typically costs between AED 7.50 and AED 15.00 they charged me 50 AED. Spare parts are extremely overpriced.",
+        "source_clusters": [
+          11
+        ]
+      },
+      {
+        "id": "after_service_warranty_and_followup",
+        "name": "After‑service warranty & follow‑up problems",
+        "definition": "Customers report delayed or denied warranty claims, repeated repairs for the same issue, and lack of follow‑up after a service visit.",
+        "not_this": "Not \"poor_service_quality\" – the initial service may have been acceptable; the problem is the post‑service handling and warranty enforcement.",
+        "driver_type": "bad_experience",
+        "severity_hint": 2,
+        "quote_1": "The technician confirmed a part was replaced, but Urban Company later said they had no record of it and refused to investigate.",
+        "quote_2": "After changing part of washing machine gear box they gave 6 months warranty, but after 2 months the part stopped working and no one came to replace it.",
+        "source_clusters": []
+      },
+      {
+        "id": "safety_and_theft_concerns",
+        "name": "Safety / theft concerns with professionals",
+        "definition": "Posts where customers allege that a professional stole or damaged personal belongings, creating trust issues.",
+        "not_this": "Not \"poor_service_quality\" – the issue is theft or safety, not merely low workmanship.",
+        "driver_type": "bad_experience",
+        "severity_hint": 3,
+        "quote_1": "Urban company lady stole my earrings. I escalated this issue and they told me to file a police complaint.",
+        "quote_2": "Urban Company cleaning guy ruined my laptop; he removed the entire socket from motherboard and now the device is unusable.",
+        "source_clusters": []
+      },
+      {
+        "id": "infrequent_need",
+        "name": "Infrequent or seasonal need",
+        "definition": "Customers state that the service they require is needed only rarely, so they do not book again within 90 days.",
+        "not_this": "Not \"forgot_urban_company\" – this theme is about genuine low frequency of need, not forgetting the platform.",
+        "driver_type": "no_complaint_drift",
+        "severity_hint": 1,
+        "quote_1": "I only need deep cleaning once a year, so I don't have a reason to book again soon.",
+        "quote_2": "My AC only needs servicing before summer, so I wait several months between bookings.",
+        "source_clusters": []
+      },
+      {
+        "id": "forgot_urban_company",
+        "name": "Forgotten about Urban Company",
+        "definition": "Customers simply forget that they have an account or that UC offers the needed service, leading to no repeat booking.",
+        "not_this": "Not \"infrequent_need\" – the need exists but the brand is not top‑of‑mind.",
+        "driver_type": "no_complaint_drift",
+        "severity_hint": 1,
+        "quote_1": "I had a problem last month but forgot to open the app and booked directly with a local plumber.",
+        "quote_2": "I didn't realize UC could do the same service, so I went elsewhere.",
+        "source_clusters": []
+      },
+      {
+        "id": "direct_professional_contact",
+        "name": "Direct contact with professional / local vendor",
+        "definition": "Customers bypass UC by contacting the same professional again or using a local vendor they trust.",
+        "not_this": "Not \"social_recommendation\" – this is about personal relationships with a specific provider, not group influence.",
+        "driver_type": "no_complaint_drift",
+        "severity_hint": 1,
+        "quote_1": "I liked the technician last time, so I called him directly for the next job instead of using the app.",
+        "quote_2": "My building society has a preferred plumber; I use them instead of booking through UC.",
+        "source_clusters": []
+      },
+      {
+        "id": "social_recommendation",
+        "name": "Society / WhatsApp group recommendation",
+        "definition": "Customers rely on recommendations from neighbours, societies, or WhatsApp groups rather than booking through UC.",
+        "not_this": "Not \"direct_professional_contact\" – this theme is about group influence, not a one‑to‑one relationship.",
+        "driver_type": "no_complaint_drift",
+        "severity_hint": 1,
+        "quote_1": "My society's WhatsApp group always shares trusted local service providers, so I rarely use the app.",
+        "quote_2": "Friends in my building recommend a specific electrician, so I go to them instead of UC.",
+        "source_clusters": []
+      },
+      {
+        "id": "positive_experience_loyalty",
+        "name": "Positive experience driving loyalty",
+        "definition": "Posts expressing satisfaction, trust, or appreciation that encourage the customer to continue using UC.",
+        "not_this": "Not \"no_complaint_drift\" – this theme actively explains why a repeat booking is likely, not a neutral absence of complaint.",
+        "driver_type": "no_complaint_drift",
+        "severity_hint": 1,
+        "quote_1": "Excellent Service by Satish @ Chennai. I will contact only UC for any future requirement.",
+        "quote_2": "Urban Company works from door to door and does a very good job. The partners are very good at any company.",
+        "source_clusters": [
+          10
+        ]
+      },
+      {
+        "id": "other",
+        "name": "Other / uncategorised",
+        "definition": "Any post that mentions a repeat‑booking reason not captured by the above themes.",
+        "not_this": "All other themes are mutually exclusive; this catches anything that does not fit them.",
+        "driver_type": "bad_experience",
+        "severity_hint": 1,
+        "quote_1": "I have a complaint about the map location ending at the gate, causing the professional to not enter the building.",
+        "quote_2": "The app adds a tip automatically and I cannot cancel the booking.",
+        "source_clusters": [
+          0,
+          1,
+          6,
+          9
+        ]
+      }
+    ],
+    "notes": "Merged clusters 2,4,8 into 'last_minute_cancellations'; merged clusters 3,7,12 into 'poor_service_quality'. Cluster 5 kept as pricing concerns; cluster 6 and 9 combined for app/support issues. Cluster 11 stands alone as perceived fraud. Added structural and no‑complaint drift themes (infrequent need, forgot UC, direct professional contact, social recommendation) because repeat bookings also occur when nothing went wrong. Noise cluster 0 removed from themes except as source for 'other'. All themes are mutually exclusive with clear not_this rules. Severity hint 3 indicates a strong blocker to repeat booking, 2 moderate, 1 low impact."
+  },
+  "sample_size": 300,
+  "n_clusters": 13,
+  "n_outliers": 34
+}
