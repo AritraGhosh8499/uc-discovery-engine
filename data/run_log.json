@@ -251,5 +251,48 @@
     },
     "samples": [],
     "note": ""
+  },
+  "5_tone_wdic": {
+    "status": "done",
+    "at": "2026-11-25T11:43:22+00:00",
+    "stats": {
+      "posts": 6428,
+      "tone": {
+        "negative": 3773,
+        "neutral": 1336,
+        "positive": 1319
+      },
+      "who_do_i_call": 81,
+      "tone_model": "cardiffnlp/twitter-xlm-roberta-base-sentiment",
+      "wdic_model": "facebook/bart-large-mnli"
+    },
+    "samples": [
+      {
+        "source": "reddit",
+        "text": "Pest Control Service Recommendation Can anyone please share contact details for reliable pest(cockroach) control services in Hitex area? Urban company is not available in the location.",
+        "note": "flagged: who do I call?"
+      },
+      {
+        "source": "reddit",
+        "text": "Any recommendations for Pureit?",
+        "note": "flagged: who do I call?"
+      },
+      {
+        "source": "reddit",
+        "text": "Can anyone recommend a good car garage or electrician to fix my power window in Bangalore?",
+        "note": "flagged: who do I call?"
+      },
+      {
+        "source": "app_store",
+        "text": "This insta help is useless. I have booked their insta help multiple times and professional refused to come also abruptly they have cut the call this has happened multiple times and this is extremely wrong. Bad service and unprofessional behaviour",
+        "note": "tone: negative"
+      },
+      {
+        "source": "app_store",
+        "text": "Instahelp. I have noticed that if I give the best rating to the help I am charged more when I book them again and if I do not give them a good rating they are either not available to me or their pay is slashed. Is this fair? You keep charging more from regular customers. Don't you think it's high ti",
+        "note": "tone: negative"
+      }
+    ],
+    "note": ""
   }
 }
