@@ -34,7 +34,9 @@ STEPS = [
      "Draft codebook reviewed by hand; every rename, merge or new theme is recorded."),
     ("5_tone_wdic", "🎭", "Read the mood",
      "We marked every post as negative, neutral or positive, and spotted people asking “who should I call?”.",
-     "Tone: cardiffnlp/twitter-xlm-roberta-base-sentiment. ‘Who do I call?’: facebook/bart-large-mnli zero-shot."),
+     "Tone: cardiffnlp/twitter-xlm-roberta-base-sentiment. ‘Who do I call?’: facebook/bart-large-mnli zero-shot, "
+     "run on Reddit posts only: store and YouTube reviews rate a past service and don’t ask for providers "
+     "(Aritra’s choice, 25 Nov)."),
     ("6_label", "🏷️", "Tag each post",
      "AI tagged each post with its theme, the service, and whether the person came back or went elsewhere.",
      "LLM structured output with 13 fields (category, expectation, trigger, repeat signal, alternative used, "

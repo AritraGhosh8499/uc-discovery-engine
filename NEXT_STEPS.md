@@ -14,6 +14,8 @@ Run everything from `C:\Users\aritr\PycharmProjects\uc-discovery-engine` with th
   - Uses `UC_LABEL_MAX=1000`, `UC_LABEL_BATCH=10` from `.env`.
   - Safe to stop and re-run at any time: finished labels are cached in `data/llm_labels.jsonl`;
     tone / who-do-I-call results are reused from `data/labelled_partial.parquet`.
+  - Who-do-I-call runs on Reddit only (`UC_WDIC_SOURCES=reddit` in `.env`): store and YouTube reviews rate a
+    past service and don't ask for providers (Aritra's choice, 25 Nov).
   - If Groq's daily limit is hit, it stops by itself and prints when to run it again.
 - [ ] 7 Rank: `python -m engine.score`, then `python -m engine.export`
 - [ ] Commit and push: run_log.json, labelled.parquet, scores.json, scored.parquet, data/posts (never .env, data/raw, llm_labels.jsonl)
