@@ -254,7 +254,7 @@
   },
   "5_tone_wdic": {
     "status": "done",
-    "at": "2026-11-25T11:43:22+00:00",
+    "at": "2026-11-25T11:52:33+00:00",
     "stats": {
       "posts": 6428,
       "tone": {
@@ -294,5 +294,15 @@
       }
     ],
     "note": ""
+  },
+  "6_label": {
+    "status": "error",
+    "stats": {
+      "labelled": 0,
+      "target": 1000
+    },
+    "samples": [],
+    "at": "2026-11-25T11:52:35+00:00",
+    "note": "Stopped: the first 5 AI requests all failed. First error: APIConnectionError: Connection error."
   }
 }
