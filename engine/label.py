@@ -52,11 +52,22 @@ def who_do_i_call(texts: list[str]) -> list[dict]:
     return res
 
 
-def _user_msg(r) -> str:
+def asks_who_to_call(df: pd.DataFrame) -> pd.Series:
+    """View C rule, shared with scoring. The zero-shot flag alone missed clear requests such as
+    "Please suggest a good RO water purifier" (score 0.41), so a post also counts when it is the opening post
+    of a thread found by a recommendation search ("who do I call?"), or such a thread's reply scores >= 0.4."""
+    is_post = df.meta.map(lambda m: bool((m or {}).get("is_post"))) if "meta" in df else False
+    from_search = df.kind == "who_do_i_call"
+    return (df.wdic.fillna(False).astype(bool)
+            | (from_search & is_post)
+            | (from_search & (df.wdic_score.fillna(0) >= 0.4)))
+
+
+def _user_msg(r, limit: int = 2500) -> str:
     sub = (r.meta or {}).get("subreddit", "")
     ctx = f"Source: {r.source} {r.source_detail}" + (f" | parent thread: {r.meta.get('parent_title')}" if r.meta and r.meta.get("parent_title") else "")
     rating = f" | star rating: {int(r.rating)}" if pd.notna(r.rating) else ""
-    return f"{ctx}{rating}\nPost:\n{r.text[:2500]}" + (f"\n(subreddit: r/{sub})" if sub else "")
+    return f"{ctx}{rating}\nPost:\n{r.text[:limit]}" + (f"\n(subreddit: r/{sub})" if sub else "")
 
 
 def llm_label_all(df: pd.DataFrame, workers: int | None = None) -> dict[str, dict]:
@@ -131,9 +142,13 @@ def _label_group(sys_p: str, js: dict, group: list) -> dict[str, dict]:
         return {group[0].id: llm.chat_json(sys_p, _user_msg(group[0]), js)}
     many = {"type": "object", "properties": {"labels": {"type": "array", "items": js,
                                                           "description": f"exactly {len(group)} objects, in post order"}}}
-    body = "\n\n".join(f"### Post {i + 1}\n{_user_msg(r)}" for i, r in enumerate(group))
-    out = llm.chat_json(sys_p + f"\nYou will get {len(group)} posts; label each one separately.", body, many,
-                        max_tokens=600 * len(group))
+    body = "\n\n".join(f"### Post {i + 1}\n{_user_msg(r, limit=1200)}" for i, r in enumerate(group))
+    system = sys_p + f"\nYou will get {len(group)} posts; label each one separately."
+    # Groq's free tier rejects any request whose input + max_tokens exceeds its tokens-per-minute cap
+    # (8,000 for gpt-oss-20b), so size the reply budget to fit under UC_TPM.
+    est_in = (len(system) + len(body) + len(llm._schema_hint(many))) // 3
+    budget = int(os.environ.get("UC_TPM", "8000")) - 300 - est_in
+    out = llm.chat_json(system, body, many, max_tokens=max(800, min(450 * len(group), budget)))
     labs = out.get("labels", [])
     res = {}
     if len(labs) == len(group):
@@ -186,7 +201,7 @@ def run():
     todo = df[~df.low_info]
     cap = int(os.environ.get("UC_LABEL_MAX", "0"))  # e.g. 1000 -> balanced ~1/3 per view
     if cap and cap < len(todo):
-        view = pd.Series("B", index=todo.index).mask(todo.tone == "negative", "A").mask(todo.wdic, "C")
+        view = pd.Series("B", index=todo.index).mask(todo.tone == "negative", "A").mask(asks_who_to_call(todo), "C")
         per = cap // 3
         parts = [todo[view == v].sample(min(per, int((view == v).sum())), random_state=3) for v in "ABC"]
         picked = pd.concat(parts)

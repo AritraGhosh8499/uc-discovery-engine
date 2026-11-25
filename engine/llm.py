@@ -94,6 +94,7 @@ def _call(system: str, user: str, schema: dict, effort: str, max_tokens: int, mo
         messages=[{"role": "system", "content": system + _schema_hint(schema)},
                   {"role": "user", "content": user}],
         response_format={"type": "json_object"},
+        **({"extra_body": {"reasoning_effort": "low"}} if "gpt-oss" in (model or MODEL) else {}),
     )
     return r.choices[0].message.content
 

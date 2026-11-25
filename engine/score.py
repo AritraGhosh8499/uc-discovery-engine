@@ -36,7 +36,8 @@ VIEWS = {"A_bad_experience": "Bad experience", "B_no_complaint": "No complaint",
 
 def assign_views(df: pd.DataFrame) -> pd.DataFrame:
     df = df.copy()
-    wdic = df.wdic.fillna(False) | ((df.kind == "who_do_i_call") & (df.wdic_score.fillna(0) >= 0.4))
+    from .label import asks_who_to_call
+    wdic = asks_who_to_call(df)
     df["view"] = np.where(wdic, "C_who_do_i_call",
                           np.where(df.tone == "negative", "A_bad_experience", "B_no_complaint"))
     n, k = len(df), df.source.nunique()
