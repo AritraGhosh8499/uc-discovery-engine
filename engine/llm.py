@@ -131,6 +131,9 @@ def chat_json(system: str, user: str, schema: dict, effort: str = "low", max_tok
         except Exception as e:  # noqa: BLE001  rate limits / transient errors
             last = e
             status = getattr(e, "status_code", None) or getattr(getattr(e, "response", None), "status_code", None)
+            if type(e).__name__ in ("APIConnectionError", "APITimeoutError") and attempt < 3:
+                time.sleep(2 ** attempt + random.random())  # brief network blip: retry a few times
+                continue
             if status not in (408, 409, 429, 500, 502, 503, 504, 529):
                 raise
             wait = float(getattr(getattr(e, "response", None), "headers", {}).get("retry-after", 0) or 0)

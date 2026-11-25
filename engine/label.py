@@ -110,7 +110,7 @@ def llm_label_all(df: pd.DataFrame, workers: int | None = None) -> dict[str, dic
                 raise SystemExit(3)
             except Exception as e:  # noqa: BLE001
                 fails += 1
-                first_err = first_err or re.sub(r"(gsk_|xai-|sk-)\w+", "***", f"{type(e).__name__}: {str(e)[:300]}")
+                first_err = first_err or re.sub(r"(gsk_|xai-|sk-)\w+", "***", f"{type(e).__name__}: {str(e)[:300]}" + (f" (cause: {type(e.__cause__).__name__}: {str(e.__cause__)[:200]})" if e.__cause__ else ""))
                 if fails >= 5 and len(done) == start:  # nothing has worked yet: stop and say why
                     ex.shutdown(wait=False, cancel_futures=True)
                     msg = f"Stopped: the first {fails} AI requests all failed. First error: {first_err}"
