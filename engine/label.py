@@ -143,7 +143,16 @@ def run():
     else:
         texts = df.text.tolist()
         t = pd.DataFrame(tone(texts), index=df.index)
-        w = pd.DataFrame(who_do_i_call(texts), index=df.index)
+        # "Who do I call?" posts are requests for a provider; store/YouTube reviews rate a service already
+        # used, so the slow zero-shot model runs only on the sources set in UC_WDIC_SOURCES (default: all).
+        srcs = [x.strip() for x in os.environ.get("UC_WDIC_SOURCES", "").split(",") if x.strip()]
+        on = df.source.isin(srcs) if srcs else pd.Series(True, index=df.index)
+        w = pd.DataFrame({"wdic_score": 0.0, "wdic": False}, index=df.index)
+        if on.any():
+            w.loc[on] = pd.DataFrame(who_do_i_call(df.loc[on, "text"].tolist()), index=df.index[on]).values
+        w["wdic"] = w["wdic"].astype(bool)
+        w["wdic_score"] = w["wdic_score"].astype(float)
+        print(f"who-do-I-call checked on {int(on.sum())} posts" + (f" (sources: {', '.join(srcs)})" if srcs else ""))
         df = pd.concat([df, t, w], axis=1)
         df.to_parquet(partial, index=False)
     from . import runlog
