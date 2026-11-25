@@ -23,16 +23,26 @@ WDIC_LABELS = ["asking for a recommendation of a service provider",
                "sharing an experience or opinion"]
 
 
+def _device() -> int:
+    """GPU 0 if one is available (e.g. Colab T4), else CPU. Same models and outputs either way."""
+    try:
+        import torch
+        return 0 if torch.cuda.is_available() else -1
+    except ImportError:
+        return -1
+
+
 def tone(texts: list[str]) -> list[dict]:
     from transformers import pipeline
-    clf = pipeline("sentiment-analysis", model=TONE_MODEL, tokenizer=TONE_MODEL, truncation=True, max_length=256)
-    out = clf(texts, batch_size=32)
+    clf = pipeline("sentiment-analysis", model=TONE_MODEL, tokenizer=TONE_MODEL, truncation=True, max_length=256,
+                   device=_device())
+    out = clf(texts, batch_size=64)
     return [{"tone": o["label"].lower(), "tone_score": round(o["score"], 3)} for o in out]
 
 
 def who_do_i_call(texts: list[str]) -> list[dict]:
     from transformers import pipeline
-    zs = pipeline("zero-shot-classification", model=NLI_MODEL)
+    zs = pipeline("zero-shot-classification", model=NLI_MODEL, device=_device())
     res = []
     for i in range(0, len(texts), 16):
         for o in zs([t[:1000] for t in texts[i:i + 16]], WDIC_LABELS, hypothesis_template="This text is {}."):
@@ -60,7 +70,10 @@ def llm_label_all(df: pd.DataFrame, workers: int | None = None) -> dict[str, dic
     done: dict[str, dict] = {}
     if cache.exists():
         for line in cache.read_text(encoding="utf-8").splitlines():
-            r = json.loads(line)
+            try:  # a copy taken mid-write can end in a half line; skip it, that post is simply redone
+                r = json.loads(line)
+            except json.JSONDecodeError:
+                continue
             done[r["id"]] = r["label"]
     todo = [r for r in df.itertuples() if r.id not in done]
     print(f"[{llm.label()}] already labelled {len(done)}, to do {len(todo)}")
