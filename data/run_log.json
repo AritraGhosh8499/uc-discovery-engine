@@ -298,11 +298,11 @@
   "6_label": {
     "status": "running",
     "stats": {
-      "labelled": 370,
+      "labelled": 538,
       "target": 1000
     },
     "samples": [],
-    "at": "2026-11-25T12:23:28+00:00",
+    "at": "2026-11-25T12:27:48+00:00",
     "note": "labelling with groq:openai/gpt-oss-20b"
   }
 }
