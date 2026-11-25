@@ -296,13 +296,14 @@
     "note": ""
   },
   "6_label": {
-    "status": "running",
+    "status": "paused",
     "stats": {
-      "labelled": 538,
-      "target": 1000
+      "labelled": 636,
+      "target": 1000,
+      "retry_in": "12m29.952s"
     },
     "samples": [],
-    "at": "2026-11-25T12:27:48+00:00",
-    "note": "labelling with groq:openai/gpt-oss-20b"
+    "at": "2026-11-25T12:31:53+00:00",
+    "note": "Daily limit reached at 636 of 1000 posts. Progress is saved; run again in about 12m29.952s to continue from here."
   }
 }
