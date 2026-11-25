@@ -209,5 +209,47 @@
       }
     ],
     "note": ""
+  },
+  "4_codebook": {
+    "status": "done",
+    "at": "2026-11-25T10:49:13+00:00",
+    "stats": {
+      "draft_themes": 14,
+      "final_themes": 12,
+      "human_edits": [
+        "added: Trust broken: cheating, failed repairs, theft",
+        "removed: Perceived fraud / overcharging",
+        "removed: After‑service warranty & follow‑up problems",
+        "removed: Safety / theft concerns with professionals",
+        "driver type changed: Pricing concerns & hidden fees (need_and_alternative -> bad_experience)",
+        "driver type changed: Positive experience driving loyalty (no_complaint_drift -> positive)",
+        "driver type changed: Other / uncategorised (bad_experience -> other)",
+        "marked as untested hypothesis: Infrequent or seasonal need",
+        "marked as untested hypothesis: Forgotten about Urban Company",
+        "marked as untested hypothesis: Direct contact with professional / local vendor",
+        "marked as untested hypothesis: Society / WhatsApp group recommendation",
+        "quotes removed (not found in collected posts): Infrequent or seasonal need",
+        "quotes removed (not found in collected posts): Forgotten about Urban Company",
+        "quotes removed (not found in collected posts): Direct contact with professional / local vendor",
+        "quotes removed (not found in collected posts): Society / WhatsApp group recommendation",
+        "quotes removed (not found in collected posts): Other / uncategorised"
+      ],
+      "themes": [
+        "Last‑minute cancellations / no‑shows",
+        "Poor service quality / unprofessional technicians",
+        "Pricing concerns & hidden fees",
+        "App & customer‑support friction",
+        "Limited professional availability",
+        "Trust broken: cheating, failed repairs, theft",
+        "Infrequent or seasonal need",
+        "Forgotten about Urban Company",
+        "Direct contact with professional / local vendor",
+        "Society / WhatsApp group recommendation",
+        "Positive experience driving loyalty",
+        "Other / uncategorised"
+      ]
+    },
+    "samples": [],
+    "note": ""
   }
 }
