@@ -254,7 +254,7 @@
   },
   "5_tone_wdic": {
     "status": "done",
-    "at": "2026-11-25T12:07:33+00:00",
+    "at": "2026-11-25T12:08:58+00:00",
     "stats": {
       "posts": 6428,
       "tone": {
@@ -296,13 +296,13 @@
     "note": ""
   },
   "6_label": {
-    "status": "error",
+    "status": "running",
     "stats": {
-      "labelled": 0,
+      "labelled": 100,
       "target": 1000
     },
     "samples": [],
-    "at": "2026-11-25T12:07:51+00:00",
-    "note": "Stopped: the first 5 AI requests all failed. First error: APIConnectionError: Connection error. (cause: LocalProtocolError: Illegal header value b'Bearer *** # console.groq.com -> API Keys -> Create API Key\\r\\n# XAI_API_KEY=paste-here           # only if UC_LLM_PROVIDER=)"
+    "at": "2026-11-25T12:11:59+00:00",
+    "note": "labelling with groq:openai/gpt-oss-20b"
   }
 }
