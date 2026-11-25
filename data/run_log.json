@@ -254,7 +254,7 @@
   },
   "5_tone_wdic": {
     "status": "done",
-    "at": "2026-11-25T12:08:58+00:00",
+    "at": "2026-11-25T12:54:49+00:00",
     "stats": {
       "posts": 6428,
       "tone": {
@@ -300,10 +300,10 @@
     "stats": {
       "labelled": 636,
       "target": 1000,
-      "retry_in": "12m29.952s"
+      "retry_in": "31m27.408s"
     },
     "samples": [],
-    "at": "2026-11-25T12:31:53+00:00",
-    "note": "Daily limit reached at 636 of 1000 posts. Progress is saved; run again in about 12m29.952s to continue from here."
+    "at": "2026-11-25T12:54:52+00:00",
+    "note": "Daily limit reached at 636 of 1000 posts. Progress is saved; run again in about 31m27.408s to continue from here."
   }
 }
