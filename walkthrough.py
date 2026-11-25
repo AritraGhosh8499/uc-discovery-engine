@@ -88,10 +88,10 @@ def _stepper(log: dict) -> str:
     cells = []
     for i, (k, icon, title, _, _) in enumerate(STEPS, 1):
         e = log.get(k, {})
-        state = {"done": "done", "running": "running", "paused": "paused"}.get(e.get("status"), "todo")
+        state = {"done": "done", "running": "running", "paused": "paused", "error": "paused"}.get(e.get("status"), "todo")
         big, cap = _num(k, e.get("stats", {}))
         if state == "paused":
-            cap = (cap + " · " if cap else "") + "paused until the daily limit resets"
+            cap = (cap + " · " if cap else "") + ("stopped, see note" if e.get("status") == "error" else "paused until the daily limit resets")
         if state == "running" and big == "—":
             big, cap = "…", "working on it"
         cells.append(f'<div class="uc-step {state}"><div class="uc-dot">{i}</div><div class="n">Step {i}</div>'

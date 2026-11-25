@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -80,7 +81,7 @@ def llm_label_all(df: pd.DataFrame, workers: int | None = None) -> dict[str, dic
     workers = workers or int(os.environ.get("UC_LLM_WORKERS", "3"))
     k = max(1, int(os.environ.get("UC_LABEL_BATCH", "1")))  # posts per request; 10 saves ~70% tokens
     groups = [todo[i:i + k] for i in range(0, len(todo), k)]
-    fails = 0
+    fails, first_err, start = 0, "", len(done)
     with cache.open("a", encoding="utf-8") as f, ThreadPoolExecutor(workers) as ex:
         futs = {ex.submit(_label_group, sys_p, js, g): g for g in groups}
         for i, fu in enumerate(as_completed(futs), 1):
@@ -98,6 +99,14 @@ def llm_label_all(df: pd.DataFrame, workers: int | None = None) -> dict[str, dic
                 raise SystemExit(3)
             except Exception as e:  # noqa: BLE001
                 fails += 1
+                first_err = first_err or re.sub(r"(gsk_|xai-|sk-)\w+", "***", f"{type(e).__name__}: {str(e)[:300]}")
+                if fails >= 5 and len(done) == start:  # nothing has worked yet: stop and say why
+                    ex.shutdown(wait=False, cancel_futures=True)
+                    msg = f"Stopped: the first {fails} AI requests all failed. First error: {first_err}"
+                    print(msg)
+                    from . import runlog
+                    runlog.progress("6_label", msg, labelled=len(done), target=len(df), status="error")
+                    raise SystemExit(4)
                 if "rate" in str(e).lower() and fails > 20:
                     print("Too many rate-limit failures; stopping. Re-run later to resume.")
                     ex.shutdown(cancel_futures=True)
@@ -185,6 +194,8 @@ def run():
         todo = pd.concat([picked, rest.sample(min(cap - len(picked), len(rest)), random_state=3)])
         print(f"labelling a balanced subset of {len(todo)} posts: {view[todo.index].value_counts().to_dict()}")
     lab = llm_label_all(todo)
+    if not lab:
+        raise SystemExit("No AI labels were produced; see the error above. Nothing was scored.")
     L = pd.DataFrame.from_dict(lab, orient="index")
     L.index.name = "id"
     df = df.merge(L.reset_index(), on="id", how="left")
