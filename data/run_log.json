@@ -254,7 +254,7 @@
   },
   "5_tone_wdic": {
     "status": "done",
-    "at": "2026-11-25T11:54:57+00:00",
+    "at": "2026-11-25T12:03:42+00:00",
     "stats": {
       "posts": 6428,
       "tone": {
@@ -302,7 +302,7 @@
       "target": 1000
     },
     "samples": [],
-    "at": "2026-11-25T11:54:59+00:00",
-    "note": "Stopped: the first 5 AI requests all failed. First error: APIConnectionError: Connection error."
+    "at": "2026-11-25T12:04:02+00:00",
+    "note": "Stopped: the first 5 AI requests all failed. First error: APIConnectionError: Connection error. (cause: LocalProtocolError: Illegal header value b'Bearer # console.groq.com -> API Keys -> Create API Key\\r\\n# XAI_API_KEY=paste-here           # only if UC_LLM_PROVIDER=xai\\r\\n\\r\\n# --- Reddit official API (only needed because)"
   }
 }
