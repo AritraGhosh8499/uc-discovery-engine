@@ -1,0 +1,671 @@
+{
+  "n_scored": 381,
+  "view_sizes": {
+    "A_bad_experience": 218,
+    "B_no_complaint": 104,
+    "C_who_do_i_call": 59
+  },
+  "churn_share": {
+    "A_bad_experience": 0.64,
+    "B_no_complaint": 0.018,
+    "C_who_do_i_call": 0.343
+  },
+  "repeat_known": {
+    "unknown": 315,
+    "didnt_return": 49,
+    "returned": 17
+  },
+  "top5": [
+    {
+      "theme": "app_and_support_issues",
+      "theme_name": "App & customer‑support friction",
+      "combined_score": 2.1458,
+      "lead_view": "Bad experience",
+      "posts": 82,
+      "freq_in_lead_view": 0.2406,
+      "severity": 2.3036,
+      "repeat_link": 4.0,
+      "top_category": "app_general",
+      "top_alternative": "local_provider",
+      "quotes": [
+        {
+          "text": "Worst service. Cant handle technology wont rectify your problems even if it is more than a month.worst service dont buy and get trapped",
+          "source": "app_store",
+          "url": "https://apps.apple.com/in/app/urban-company-home-services/id1032480595?uo=4"
+        },
+        {
+          "text": "Customer service is terrible. The AI bot is most useless addition to this app and will be why i never book through UC again",
+          "source": "app_store",
+          "url": "https://apps.apple.com/in/app/urban-company-home-services/id1032480595?uo=4"
+        }
+      ],
+      "share_of_lead_view": 0.241,
+      "share_of_didnt_return": 0.249
+    },
+    {
+      "theme": "trust_broken",
+      "theme_name": "Trust broken: cheating, failed repairs, theft",
+      "combined_score": 1.6435,
+      "lead_view": "Bad experience",
+      "posts": 39,
+      "freq_in_lead_view": 0.1628,
+      "severity": 2.9394,
+      "repeat_link": 4.0,
+      "top_category": "ac_appliance_repair",
+      "top_alternative": "local_provider",
+      "quotes": [
+        {
+          "text": "One of the worst service. Very disappointing service from Urban Company, My AC was working perfectly before jet water cleaning on Oct 16. Immediately after the service, it stopped working due to PCB damage. The technician took both PCBs, and now the company is refusing to provide",
+          "source": "app_store",
+          "url": "https://apps.apple.com/in/app/urban-company-home-services/id1032480595?uo=4"
+        },
+        {
+          "text": "Pathetic service. I opted for washing machine deep cleaning and now washing machine started to give noise. And uc guys are not helping in any way. And service center gave issue of barring abd it will take charge of 4000 rs. and this barring issue camd after UC guy servicing. Tota",
+          "source": "app_store",
+          "url": "https://apps.apple.com/in/app/urban-company-home-services/id1032480595?uo=4"
+        }
+      ],
+      "share_of_lead_view": 0.163,
+      "share_of_didnt_return": 0.364
+    },
+    {
+      "theme": "poor_service_quality",
+      "theme_name": "Poor service quality / unprofessional technicians",
+      "combined_score": 1.4866,
+      "lead_view": "Bad experience",
+      "posts": 44,
+      "freq_in_lead_view": 0.1949,
+      "severity": 2.65,
+      "repeat_link": 4.0,
+      "top_category": "cleaning",
+      "top_alternative": "other_platform",
+      "quotes": [
+        {
+          "text": "Incomplete service. Extremely disappointed with the service quality. The professional left the assigned job incomplete, and despite having paid for the full service, basic requirements were ignored. When questioned, there was no proper response or willingness to finish the task p",
+          "source": "app_store",
+          "url": "https://apps.apple.com/in/app/urban-company-home-services/id1032480595?uo=4"
+        },
+        {
+          "text": "Worst. My work is not done and I had to pay the visitation",
+          "source": "app_store",
+          "url": "https://apps.apple.com/in/app/urban-company-home-services/id1032480595?uo=4"
+        }
+      ],
+      "share_of_lead_view": 0.195,
+      "share_of_didnt_return": 0.125
+    },
+    {
+      "theme": "last_minute_cancellations",
+      "theme_name": "Last‑minute cancellations / no‑shows",
+      "combined_score": 0.9517,
+      "lead_view": "Bad experience",
+      "posts": 38,
+      "freq_in_lead_view": 0.1334,
+      "severity": 2.7647,
+      "repeat_link": 4.0,
+      "top_category": "cleaning",
+      "top_alternative": "local_provider",
+      "quotes": [
+        {
+          "text": "Worst service. They book it and cancel at last minute- do not rely on this urban company",
+          "source": "app_store",
+          "url": "https://apps.apple.com/in/app/urban-company-home-services/id1032480595?uo=4"
+        },
+        {
+          "text": "Unprofessional. Starting to think of these guys are frauds. Booked a house help didn't turn up. . Booked a carpenter he cancelled. . Booked another he didn't turn up. . And did not get refumd for any of the cancellations",
+          "source": "app_store",
+          "url": "https://apps.apple.com/in/app/urban-company-home-services/id1032480595?uo=4"
+        }
+      ],
+      "share_of_lead_view": 0.133,
+      "share_of_didnt_return": 0.191
+    },
+    {
+      "theme": "professional_availability_constraints",
+      "theme_name": "Limited professional availability",
+      "combined_score": 0.312,
+      "lead_view": "Bad experience",
+      "posts": 24,
+      "freq_in_lead_view": 0.0779,
+      "severity": 2.2105,
+      "repeat_link": 2.6463,
+      "top_category": "home_other",
+      "top_alternative": "local_provider",
+      "quotes": [
+        {
+          "text": "Unreliable Services. I have availed multiple services from UC and my overall experience has been not great. Their salon services are mostly good but their cleaning services has mostly been a miss. I had booked a bathroom cleaning service today and the professional turns up and re",
+          "source": "app_store",
+          "url": "https://apps.apple.com/in/app/urban-company-home-services/id1032480595?uo=4"
+        },
+        {
+          "text": "I purchased washing machine cleaning & descaling service for ₹1368. The first service person lied to UC and said I asked to cancel the service because the service person was late for an hour. Then UC rescheduled the booking but the second service person also kept changing arrival",
+          "source": "play_store",
+          "url": "https://play.google.com/store/apps/details?id=com.urbanclap.urbanclap"
+        }
+      ],
+      "share_of_lead_view": 0.078,
+      "share_of_didnt_return": 0.033
+    }
+  ],
+  "per_view": {
+    "A_bad_experience": [
+      {
+        "theme": "app_and_support_issues",
+        "n": 56,
+        "wsum": 49.2657,
+        "severity": 2.3036,
+        "churn": 0.1607,
+        "freq": 0.2406,
+        "repeat_link": 4.0,
+        "score": 2.2166,
+        "theme_name": "App & customer‑support friction",
+        "out_of_scope": false
+      },
+      {
+        "theme": "poor_service_quality",
+        "n": 40,
+        "wsum": 39.9188,
+        "severity": 2.65,
+        "churn": 0.15,
+        "freq": 0.1949,
+        "repeat_link": 4.0,
+        "score": 2.0662,
+        "theme_name": "Poor service quality / unprofessional technicians",
+        "out_of_scope": false
+      },
+      {
+        "theme": "trust_broken",
+        "n": 33,
+        "wsum": 33.3359,
+        "severity": 2.9394,
+        "churn": 0.4545,
+        "freq": 0.1628,
+        "repeat_link": 4.0,
+        "score": 1.9139,
+        "theme_name": "Trust broken: cheating, failed repairs, theft",
+        "out_of_scope": false
+      },
+      {
+        "theme": "last_minute_cancellations",
+        "n": 34,
+        "wsum": 27.3129,
+        "severity": 2.7647,
+        "churn": 0.2647,
+        "freq": 0.1334,
+        "repeat_link": 4.0,
+        "score": 1.4749,
+        "theme_name": "Last‑minute cancellations / no‑shows",
+        "out_of_scope": false
+      },
+      {
+        "theme": "professional_availability_constraints",
+        "n": 19,
+        "wsum": 15.9628,
+        "severity": 2.2105,
+        "churn": 0.1053,
+        "freq": 0.0779,
+        "repeat_link": 2.6463,
+        "score": 0.456,
+        "theme_name": "Limited professional availability",
+        "out_of_scope": false
+      },
+      {
+        "theme": "pricing_and_hidden_fees",
+        "n": 21,
+        "wsum": 18.801,
+        "severity": 2.2381,
+        "churn": 0.0476,
+        "freq": 0.0918,
+        "repeat_link": 1.8232,
+        "score": 0.3746,
+        "theme_name": "Pricing concerns & hidden fees",
+        "out_of_scope": true
+      },
+      {
+        "theme": "other",
+        "n": 7,
+        "wsum": 12.6619,
+        "severity": 1.0,
+        "churn": 0.0,
+        "freq": 0.0618,
+        "repeat_link": 1.0,
+        "score": 0.0618,
+        "theme_name": "Other / uncategorised",
+        "out_of_scope": false
+      },
+      {
+        "theme": "infrequent_need",
+        "n": 2,
+        "wsum": 1.7423,
+        "severity": 1.5,
+        "churn": 0.0,
+        "freq": 0.0085,
+        "repeat_link": 1.0,
+        "score": 0.0128,
+        "theme_name": "Infrequent or seasonal need",
+        "out_of_scope": false
+      },
+      {
+        "theme": "direct_professional_contact",
+        "n": 1,
+        "wsum": 1.0066,
+        "severity": 1.0,
+        "churn": 0.0,
+        "freq": 0.0049,
+        "repeat_link": 2.1264,
+        "score": 0.0105,
+        "theme_name": "Direct contact with professional / local vendor",
+        "out_of_scope": false
+      },
+      {
+        "theme": "positive_experience_loyalty",
+        "n": 4,
+        "wsum": 3.7777,
+        "severity": 1.0,
+        "churn": 0.0,
+        "freq": 0.0184,
+        "repeat_link": 0.5,
+        "score": 0.0092,
+        "theme_name": "Positive experience driving loyalty",
+        "out_of_scope": false
+      },
+      {
+        "theme": "social_recommendation",
+        "n": 1,
+        "wsum": 1.0066,
+        "severity": 1.0,
+        "churn": 0.0,
+        "freq": 0.0049,
+        "repeat_link": 1.0,
+        "score": 0.0049,
+        "theme_name": "Society / WhatsApp group recommendation",
+        "out_of_scope": false
+      }
+    ],
+    "B_no_complaint": [
+      {
+        "theme": "last_minute_cancellations",
+        "n": 4,
+        "wsum": 3.7998,
+        "severity": 2.75,
+        "churn": 0.25,
+        "freq": 0.0391,
+        "repeat_link": 4.0,
+        "score": 0.4299,
+        "theme_name": "Last‑minute cancellations / no‑shows",
+        "out_of_scope": false
+      },
+      {
+        "theme": "positive_experience_loyalty",
+        "n": 80,
+        "wsum": 70.2959,
+        "severity": 1.0,
+        "churn": 0.0,
+        "freq": 0.723,
+        "repeat_link": 0.5,
+        "score": 0.3615,
+        "theme_name": "Positive experience driving loyalty",
+        "out_of_scope": false
+      },
+      {
+        "theme": "app_and_support_issues",
+        "n": 8,
+        "wsum": 7.5996,
+        "severity": 1.125,
+        "churn": 0.0,
+        "freq": 0.0782,
+        "repeat_link": 4.0,
+        "score": 0.3517,
+        "theme_name": "App & customer‑support friction",
+        "out_of_scope": false
+      },
+      {
+        "theme": "professional_availability_constraints",
+        "n": 4,
+        "wsum": 4.9008,
+        "severity": 2.0,
+        "churn": 0.0,
+        "freq": 0.0504,
+        "repeat_link": 2.6463,
+        "score": 0.2668,
+        "theme_name": "Limited professional availability",
+        "out_of_scope": false
+      },
+      {
+        "theme": "pricing_and_hidden_fees",
+        "n": 3,
+        "wsum": 3.601,
+        "severity": 1.3333,
+        "churn": 0.0,
+        "freq": 0.037,
+        "repeat_link": 1.8232,
+        "score": 0.09,
+        "theme_name": "Pricing concerns & hidden fees",
+        "out_of_scope": true
+      },
+      {
+        "theme": "poor_service_quality",
+        "n": 1,
+        "wsum": 1.0066,
+        "severity": 2.0,
+        "churn": 0.0,
+        "freq": 0.0104,
+        "repeat_link": 4.0,
+        "score": 0.0828,
+        "theme_name": "Poor service quality / unprofessional technicians",
+        "out_of_scope": false
+      },
+      {
+        "theme": "other",
+        "n": 3,
+        "wsum": 3.8941,
+        "severity": 1.3333,
+        "churn": 0.0,
+        "freq": 0.0401,
+        "repeat_link": 1.0,
+        "score": 0.0534,
+        "theme_name": "Other / uncategorised",
+        "out_of_scope": false
+      },
+      {
+        "theme": "direct_professional_contact",
+        "n": 1,
+        "wsum": 2.1297,
+        "severity": 1.0,
+        "churn": 0.0,
+        "freq": 0.0219,
+        "repeat_link": 2.1264,
+        "score": 0.0466,
+        "theme_name": "Direct contact with professional / local vendor",
+        "out_of_scope": false
+      }
+    ],
+    "C_who_do_i_call": [
+      {
+        "theme": "app_and_support_issues",
+        "n": 18,
+        "wsum": 18.1193,
+        "severity": 1.7222,
+        "churn": 0.1667,
+        "freq": 0.3051,
+        "repeat_link": 4.0,
+        "score": 2.1017,
+        "theme_name": "App & customer‑support friction",
+        "out_of_scope": false
+      },
+      {
+        "theme": "trust_broken",
+        "n": 6,
+        "wsum": 6.0398,
+        "severity": 3.0,
+        "churn": 0.5,
+        "freq": 0.1017,
+        "repeat_link": 4.0,
+        "score": 1.2203,
+        "theme_name": "Trust broken: cheating, failed repairs, theft",
+        "out_of_scope": false
+      },
+      {
+        "theme": "poor_service_quality",
+        "n": 3,
+        "wsum": 3.0199,
+        "severity": 2.3333,
+        "churn": 0.0,
+        "freq": 0.0508,
+        "repeat_link": 4.0,
+        "score": 0.4746,
+        "theme_name": "Poor service quality / unprofessional technicians",
+        "out_of_scope": false
+      },
+      {
+        "theme": "pricing_and_hidden_fees",
+        "n": 7,
+        "wsum": 7.0464,
+        "severity": 1.7143,
+        "churn": 0.2857,
+        "freq": 0.1186,
+        "repeat_link": 1.8232,
+        "score": 0.3708,
+        "theme_name": "Pricing concerns & hidden fees",
+        "out_of_scope": true
+      },
+      {
+        "theme": "direct_professional_contact",
+        "n": 7,
+        "wsum": 7.0464,
+        "severity": 1.4286,
+        "churn": 0.7143,
+        "freq": 0.1186,
+        "repeat_link": 2.1264,
+        "score": 0.3604,
+        "theme_name": "Direct contact with professional / local vendor",
+        "out_of_scope": false
+      },
+      {
+        "theme": "social_recommendation",
+        "n": 9,
+        "wsum": 9.0596,
+        "severity": 1.2222,
+        "churn": 0.6667,
+        "freq": 0.1525,
+        "repeat_link": 1.0,
+        "score": 0.1864,
+        "theme_name": "Society / WhatsApp group recommendation",
+        "out_of_scope": false
+      },
+      {
+        "theme": "other",
+        "n": 4,
+        "wsum": 4.0265,
+        "severity": 1.0,
+        "churn": 0.0,
+        "freq": 0.0678,
+        "repeat_link": 1.0,
+        "score": 0.0678,
+        "theme_name": "Other / uncategorised",
+        "out_of_scope": false
+      },
+      {
+        "theme": "professional_availability_constraints",
+        "n": 1,
+        "wsum": 1.0066,
+        "severity": 1.0,
+        "churn": 0.0,
+        "freq": 0.0169,
+        "repeat_link": 2.6463,
+        "score": 0.0449,
+        "theme_name": "Limited professional availability",
+        "out_of_scope": false
+      },
+      {
+        "theme": "positive_experience_loyalty",
+        "n": 3,
+        "wsum": 3.0199,
+        "severity": 1.3333,
+        "churn": 0.3333,
+        "freq": 0.0508,
+        "repeat_link": 0.5,
+        "score": 0.0339,
+        "theme_name": "Positive experience driving loyalty",
+        "out_of_scope": false
+      },
+      {
+        "theme": "infrequent_need",
+        "n": 1,
+        "wsum": 1.0066,
+        "severity": 1.0,
+        "churn": 0.0,
+        "freq": 0.0169,
+        "repeat_link": 1.0,
+        "score": 0.0169,
+        "theme_name": "Infrequent or seasonal need",
+        "out_of_scope": false
+      }
+    ]
+  },
+  "repeat_link": {
+    "positive_experience_loyalty": 0.5,
+    "app_and_support_issues": 4.0,
+    "last_minute_cancellations": 4.0,
+    "poor_service_quality": 4.0,
+    "pricing_and_hidden_fees": 1.823,
+    "other": 1.0,
+    "trust_broken": 4.0,
+    "professional_availability_constraints": 2.646,
+    "infrequent_need": 1.0,
+    "social_recommendation": 1.0,
+    "direct_professional_contact": 2.126
+  },
+  "cuts": {
+    "category": {
+      "home_other": {
+        "n": 72,
+        "top": [
+          {
+            "theme": "Trust broken: cheating, failed repairs, theft",
+            "score": 3.338
+          },
+          {
+            "theme": "Poor service quality / unprofessional technicians",
+            "score": 1.4572
+          },
+          {
+            "theme": "App & customer‑support friction",
+            "score": 1.0816
+          }
+        ]
+      },
+      "cleaning": {
+        "n": 72,
+        "top": [
+          {
+            "theme": "App & customer‑support friction",
+            "score": 1.9708
+          },
+          {
+            "theme": "Poor service quality / unprofessional technicians",
+            "score": 1.7802
+          },
+          {
+            "theme": "Last‑minute cancellations / no‑shows",
+            "score": 1.6482
+          }
+        ]
+      },
+      "ac_appliance_repair": {
+        "n": 42,
+        "top": [
+          {
+            "theme": "App & customer‑support friction",
+            "score": 2.39
+          },
+          {
+            "theme": "Trust broken: cheating, failed repairs, theft",
+            "score": 2.3623
+          },
+          {
+            "theme": "Poor service quality / unprofessional technicians",
+            "score": 1.8928
+          }
+        ]
+      },
+      "app_general": {
+        "n": 36,
+        "top": [
+          {
+            "theme": "App & customer‑support friction",
+            "score": 4.1539
+          },
+          {
+            "theme": "Trust broken: cheating, failed repairs, theft",
+            "score": 0.7483
+          },
+          {
+            "theme": "Last‑minute cancellations / no‑shows",
+            "score": 0.6605
+          }
+        ]
+      },
+      "water_purifier": {
+        "n": 32,
+        "top": [
+          {
+            "theme": "App & customer‑support friction",
+            "score": 4.697
+          },
+          {
+            "theme": "Poor service quality / unprofessional technicians",
+            "score": 1.9285
+          },
+          {
+            "theme": "Trust broken: cheating, failed repairs, theft",
+            "score": 1.3361
+          }
+        ]
+      },
+      "salon_women": {
+        "n": 20,
+        "top": [
+          {
+            "theme": "Trust broken: cheating, failed repairs, theft",
+            "score": 2.2169
+          },
+          {
+            "theme": "Last‑minute cancellations / no‑shows",
+            "score": 1.5567
+          },
+          {
+            "theme": "Poor service quality / unprofessional technicians",
+            "score": 1.4334
+          }
+        ]
+      }
+    },
+    "city": {
+      "Hyderabad": {
+        "n": 34,
+        "top": [
+          {
+            "theme": "Trust broken: cheating, failed repairs, theft",
+            "score": 2.8939
+          },
+          {
+            "theme": "App & customer‑support friction",
+            "score": 1.2175
+          },
+          {
+            "theme": "Poor service quality / unprofessional technicians",
+            "score": 0.5261
+          }
+        ]
+      },
+      "Bangalore": {
+        "n": 15,
+        "top": [
+          {
+            "theme": "App & customer‑support friction",
+            "score": 3.0576
+          },
+          {
+            "theme": "Trust broken: cheating, failed repairs, theft",
+            "score": 2.058
+          },
+          {
+            "theme": "Poor service quality / unprofessional technicians",
+            "score": 0.4116
+          }
+        ]
+      }
+    },
+    "household_type": {}
+  },
+  "alternatives": {
+    "unknown": 24,
+    "none": 19,
+    "neighbour_referral": 5,
+    "local_provider": 4,
+    "other_platform": 3,
+    "direct_to_same_professional": 3,
+    "whatsapp_society_group": 1
+  }
+}
