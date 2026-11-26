@@ -296,14 +296,74 @@
     "note": ""
   },
   "6_label": {
-    "status": "running",
+    "status": "done",
+    "at": "2026-11-26T06:39:47+00:00",
     "stats": {
-      "labelled": 845,
-      "target": 1000,
-      "retry_in": "31m27.408s"
+      "eligible": 5666,
+      "labelled": 939,
+      "model": "groq:openai/gpt-oss-20b",
+      "batch_size": 10,
+      "theme": {
+        "other": 544,
+        "app_and_support_issues": 89,
+        "positive_experience_loyalty": 87,
+        "last_minute_cancellations": 53,
+        "poor_service_quality": 46,
+        "trust_broken": 39,
+        "pricing_and_hidden_fees": 31,
+        "professional_availability_constraints": 26,
+        "social_recommendation": 11,
+        "direct_professional_contact": 9,
+        "infrequent_need": 4
+      },
+      "repeat_signal": {
+        "unknown": 871,
+        "didnt_return": 51,
+        "returned": 17
+      },
+      "alternative_used": {
+        "unknown": 789,
+        "none": 109,
+        "local_provider": 19,
+        "other_platform": 10,
+        "neighbour_referral": 5,
+        "direct_to_same_professional": 4,
+        "whatsapp_society_group": 3
+      },
+      "metric_step": {
+        "unknown": 590,
+        "completed": 280,
+        "need_arises": 58,
+        "uc_considered": 11
+      }
     },
-    "samples": [],
-    "at": "2026-11-26T06:34:28+00:00",
-    "note": "labelling with groq:openai/gpt-oss-20b"
+    "samples": [
+      {
+        "source": "reddit",
+        "text": "20 years for me. I pay 250 every 2 months.",
+        "note": "theme=other · repeat=unknown · alt=unknown · step=unknown"
+      },
+      {
+        "source": "reddit",
+        "text": "Need advice on which RO water purifier to buy in Hyderabad Hi everyone, I am looking to buy a water purifier for my home and honestly getting very confused with all the options available. My water sources are Manjeera water + bore water. Bore water TDS is around 690 and Manjeera is around 450 (these",
+        "note": "theme=pricing_and_hidden_fees · repeat=unknown · alt=unknown · step=need_arises"
+      },
+      {
+        "source": "youtube",
+        "text": "Threading or upper lips ki kitne paise lagte Hain",
+        "note": "theme=other · repeat=unknown · alt=unknown · step=unknown"
+      },
+      {
+        "source": "play_store",
+        "text": "they are trapping customers, showing a rate on the app and while charging it's much more. so mat hidden charges there, ex in app shows - 3 books at 149, but actual charges will be more than 200, again while scheduling they are charging many other fees, like pick time charges, tips automatically adde",
+        "note": "theme=pricing_and_hidden_fees · repeat=unknown · alt=unknown · step=unknown"
+      },
+      {
+        "source": "reddit",
+        "text": "[SCAM ALERT] Buying used washing machine and fridge? READ THIS TLDR: We bought 2nd hand washing machine and fridge, it broke and the shop refused to do anything about it, we lost money. Check the last section if you want to know what all to check while buying. &#x200B; \\[Long post, but please read b",
+        "note": "theme=trust_broken · repeat=unknown · alt=local_provider · step=need_arises"
+      }
+    ],
+    "note": ""
   }
 }
