@@ -30,7 +30,11 @@ def golden_make(n: int = 20, seed: int = 11):
         # at most 3 per source so one source can't dominate, then k at random
         capped = sub.sample(frac=1, random_state=seed).groupby("source").head(3)
         parts.append(capped.sample(min(k, len(capped)), random_state=seed))
-    g = pd.concat(parts).head(n)
+    g = pd.concat(parts)
+    if len(g) < n:  # a view had too few eligible posts per source (view C is mostly Reddit): top up at random
+        rest = df[~df.id.isin(g.id) & df.n_words.between(12, 180)]
+        g = pd.concat([g, rest.sample(min(n - len(g), len(rest)), random_state=seed)])
+    g = g.head(n)
     g[["id", "source", "text"] + FIELDS].to_csv(D / "golden_ai_labels.csv", index=False)
     blank = g[["id", "source", "text"]].copy()
     for f in FIELDS:
@@ -43,10 +47,13 @@ def golden_score():
     ai = pd.read_csv(D / "golden_ai_labels.csv").set_index("id")
     hu = pd.read_csv(D / "golden_set_labelled.csv").set_index("id")
     rows, fails = {}, []
-    for f in FIELDS:
-        a = ai[f].astype(str).str.lower().str.strip()
+    for f in [f for f in FIELDS if f in hu.columns]:
+        a = ai[f].reindex(hu.index).astype(str).str.lower().str.strip()
         h = hu[f].astype(str).str.lower().str.strip()
-        ok = (a == h) | (h.isin(["", "nan"]))
+        tagged = ~h.isin(["", "nan", "none"])  # fields Aritra left blank are skipped, not counted as agreement
+        if not tagged.any():
+            continue
+        ok = (a == h)[tagged]
         rows[f] = round(float(ok.mean()), 3)
         for i in ok[~ok].index:
             fails.append({"id": i, "field": f, "ai": a[i], "human": h[i], "text": hu.loc[i, "text"][:200]})
