@@ -368,7 +368,7 @@
   },
   "7_score": {
     "status": "done",
-    "at": "2026-11-26T19:07:41+00:00",
+    "at": "2026-11-26T19:11:55+00:00",
     "stats": {
       "scored": 409,
       "view_sizes": {
@@ -382,32 +382,32 @@
         "C_who_do_i_call": 0.351
       },
       "top5": [
-        "App & customer‑support friction (1.956, Bad experience)",
-        "Trust broken: cheating, failed repairs, theft (1.503, Bad experience)",
-        "Poor service quality / unprofessional technicians (1.468, Bad experience)",
-        "Last‑minute cancellations / no‑shows (0.998, Bad experience)",
-        "Limited professional availability (0.434, Bad experience)"
+        "Trust broken: cheating, failed repairs, theft (1.126, Bad experience)",
+        "App & customer‑support friction (0.629, Bad experience)",
+        "Last‑minute cancellations / no‑shows (0.482, Bad experience)",
+        "Poor service quality / unprofessional technicians (0.373, Bad experience)",
+        "Limited professional availability (0.110, Bad experience)"
       ]
     },
     "samples": [
-      {
-        "source": "App & customer‑support friction",
-        "text": "Worst service. Cant handle technology wont rectify your problems even if it is more than a month.worst service dont buy and get trapped",
-        "note": "Bad experience"
-      },
       {
         "source": "Trust broken: cheating, failed repairs, theft",
         "text": "One of the worst service. Very disappointing service from Urban Company, My AC was working perfectly before jet water cleaning on Oct 16. Immediately after the service, it stopped working due to PCB damage. The technician took both PCBs, and now the company is refusing to provide",
         "note": "Bad experience"
       },
       {
-        "source": "Poor service quality / unprofessional technicians",
-        "text": "Incomplete service. Extremely disappointed with the service quality. The professional left the assigned job incomplete, and despite having paid for the full service, basic requirements were ignored. When questioned, there was no proper response or willingness to finish the task p",
+        "source": "App & customer‑support friction",
+        "text": "Worst service. Cant handle technology wont rectify your problems even if it is more than a month.worst service dont buy and get trapped",
         "note": "Bad experience"
       },
       {
         "source": "Last‑minute cancellations / no‑shows",
         "text": "Worst service. They book it and cancel at last minute- do not rely on this urban company",
+        "note": "Bad experience"
+      },
+      {
+        "source": "Poor service quality / unprofessional technicians",
+        "text": "Incomplete service. Extremely disappointed with the service quality. The professional left the assigned job incomplete, and despite having paid for the full service, basic requirements were ignored. When questioned, there was no proper response or willingness to finish the task p",
         "note": "Bad experience"
       },
       {

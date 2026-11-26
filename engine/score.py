@@ -49,12 +49,14 @@ def assign_views(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def repeat_link(df: pd.DataFrame) -> pd.Series:
+    """Lift: a theme's share among posts that say they didn't come back, divided by its share among all posts.
+    (The first version divided by the share among 'came back' posts, but those were all praise posts, so every
+    complaint theme hit the 4.0 cap and the factor stopped telling themes apart. Logged in corrections.csv.)"""
     d = df[df.repeat_signal == "didnt_return"]
-    r = df[df.repeat_signal == "returned"]
     pd_ = d.groupby("theme").w.sum() / max(d.w.sum(), 1e-9)
-    pr_ = r.groupby("theme").w.sum() / max(r.w.sum(), 1e-9)
+    pall = df.groupby("theme").w.sum() / max(df.w.sum(), 1e-9)
     themes = df.theme.dropna().unique()
-    link = (pd_.reindex(themes).fillna(0) + ALPHA) / (pr_.reindex(themes).fillna(0) + ALPHA)
+    link = (pd_.reindex(themes).fillna(0) + ALPHA) / (pall.reindex(themes).fillna(0) + ALPHA)
     return link.clip(0.5, 4)
 
 
