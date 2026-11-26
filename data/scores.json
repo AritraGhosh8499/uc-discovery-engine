@@ -1,32 +1,32 @@
 {
-  "n_scored": 381,
+  "n_scored": 409,
   "view_sizes": {
-    "A_bad_experience": 218,
+    "A_bad_experience": 222,
     "B_no_complaint": 104,
-    "C_who_do_i_call": 59
+    "C_who_do_i_call": 83
   },
   "churn_share": {
-    "A_bad_experience": 0.64,
-    "B_no_complaint": 0.018,
-    "C_who_do_i_call": 0.343
+    "A_bad_experience": 0.631,
+    "B_no_complaint": 0.017,
+    "C_who_do_i_call": 0.351
   },
   "repeat_known": {
-    "unknown": 315,
-    "didnt_return": 49,
+    "unknown": 341,
+    "didnt_return": 51,
     "returned": 17
   },
   "top5": [
     {
       "theme": "app_and_support_issues",
       "theme_name": "App & customer‑support friction",
-      "combined_score": 2.1458,
+      "combined_score": 1.9562,
       "lead_view": "Bad experience",
-      "posts": 82,
-      "freq_in_lead_view": 0.2406,
+      "posts": 83,
+      "freq_in_lead_view": 0.2365,
       "severity": 2.3036,
       "repeat_link": 4.0,
       "top_category": "app_general",
-      "top_alternative": "local_provider",
+      "top_alternative": "other_platform",
       "quotes": [
         {
           "text": "Worst service. Cant handle technology wont rectify your problems even if it is more than a month.worst service dont buy and get trapped",
@@ -39,17 +39,17 @@
           "url": "https://apps.apple.com/in/app/urban-company-home-services/id1032480595?uo=4"
         }
       ],
-      "share_of_lead_view": 0.241,
-      "share_of_didnt_return": 0.249
+      "share_of_lead_view": 0.236,
+      "share_of_didnt_return": 0.256
     },
     {
       "theme": "trust_broken",
       "theme_name": "Trust broken: cheating, failed repairs, theft",
-      "combined_score": 1.6435,
+      "combined_score": 1.5032,
       "lead_view": "Bad experience",
-      "posts": 39,
-      "freq_in_lead_view": 0.1628,
-      "severity": 2.9394,
+      "posts": 40,
+      "freq_in_lead_view": 0.1615,
+      "severity": 2.9412,
       "repeat_link": 4.0,
       "top_category": "ac_appliance_repair",
       "top_alternative": "local_provider",
@@ -65,17 +65,17 @@
           "url": "https://apps.apple.com/in/app/urban-company-home-services/id1032480595?uo=4"
         }
       ],
-      "share_of_lead_view": 0.163,
-      "share_of_didnt_return": 0.364
+      "share_of_lead_view": 0.162,
+      "share_of_didnt_return": 0.348
     },
     {
       "theme": "poor_service_quality",
       "theme_name": "Poor service quality / unprofessional technicians",
-      "combined_score": 1.4866,
+      "combined_score": 1.4677,
       "lead_view": "Bad experience",
-      "posts": 44,
-      "freq_in_lead_view": 0.1949,
-      "severity": 2.65,
+      "posts": 45,
+      "freq_in_lead_view": 0.2009,
+      "severity": 2.6585,
       "repeat_link": 4.0,
       "top_category": "cleaning",
       "top_alternative": "other_platform",
@@ -86,22 +86,22 @@
           "url": "https://apps.apple.com/in/app/urban-company-home-services/id1032480595?uo=4"
         },
         {
-          "text": "Worst. My work is not done and I had to pay the visitation",
+          "text": "Technicians lack basic skills. I booked geyser installation service from urban pro. That guy broke the main pipe and the water jutted out with so much force that nothing we did stopped the flow. He was such an incompetent fellow that he didn't even how to fix it. For good one hou",
           "source": "app_store",
           "url": "https://apps.apple.com/in/app/urban-company-home-services/id1032480595?uo=4"
         }
       ],
-      "share_of_lead_view": 0.195,
-      "share_of_didnt_return": 0.125
+      "share_of_lead_view": 0.201,
+      "share_of_didnt_return": 0.122
     },
     {
       "theme": "last_minute_cancellations",
       "theme_name": "Last‑minute cancellations / no‑shows",
-      "combined_score": 0.9517,
+      "combined_score": 0.9982,
       "lead_view": "Bad experience",
-      "posts": 38,
-      "freq_in_lead_view": 0.1334,
-      "severity": 2.7647,
+      "posts": 40,
+      "freq_in_lead_view": 0.1414,
+      "severity": 2.7778,
       "repeat_link": 4.0,
       "top_category": "cleaning",
       "top_alternative": "local_provider",
@@ -117,18 +117,18 @@
           "url": "https://apps.apple.com/in/app/urban-company-home-services/id1032480595?uo=4"
         }
       ],
-      "share_of_lead_view": 0.133,
-      "share_of_didnt_return": 0.191
+      "share_of_lead_view": 0.141,
+      "share_of_didnt_return": 0.187
     },
     {
       "theme": "professional_availability_constraints",
       "theme_name": "Limited professional availability",
-      "combined_score": 0.312,
+      "combined_score": 0.4342,
       "lead_view": "Bad experience",
-      "posts": 24,
-      "freq_in_lead_view": 0.0779,
+      "posts": 25,
+      "freq_in_lead_view": 0.0758,
       "severity": 2.2105,
-      "repeat_link": 2.6463,
+      "repeat_link": 3.6133,
       "top_category": "home_other",
       "top_alternative": "local_provider",
       "quotes": [
@@ -143,8 +143,8 @@
           "url": "https://play.google.com/store/apps/details?id=com.urbanclap.urbanclap"
         }
       ],
-      "share_of_lead_view": 0.078,
-      "share_of_didnt_return": 0.033
+      "share_of_lead_view": 0.076,
+      "share_of_didnt_return": 0.052
     }
   ],
   "per_view": {
@@ -152,132 +152,132 @@
       {
         "theme": "app_and_support_issues",
         "n": 56,
-        "wsum": 49.2657,
+        "wsum": 50.3103,
         "severity": 2.3036,
         "churn": 0.1607,
-        "freq": 0.2406,
+        "freq": 0.2365,
         "repeat_link": 4.0,
-        "score": 2.2166,
+        "score": 2.1794,
         "theme_name": "App & customer‑support friction",
         "out_of_scope": false
       },
       {
         "theme": "poor_service_quality",
-        "n": 40,
-        "wsum": 39.9188,
-        "severity": 2.65,
-        "churn": 0.15,
-        "freq": 0.1949,
+        "n": 41,
+        "wsum": 42.7337,
+        "severity": 2.6585,
+        "churn": 0.1463,
+        "freq": 0.2009,
         "repeat_link": 4.0,
-        "score": 2.0662,
+        "score": 2.1364,
         "theme_name": "Poor service quality / unprofessional technicians",
         "out_of_scope": false
       },
       {
         "theme": "trust_broken",
-        "n": 33,
-        "wsum": 33.3359,
-        "severity": 2.9394,
-        "churn": 0.4545,
-        "freq": 0.1628,
+        "n": 34,
+        "wsum": 34.3469,
+        "severity": 2.9412,
+        "churn": 0.4412,
+        "freq": 0.1615,
         "repeat_link": 4.0,
-        "score": 1.9139,
+        "score": 1.8997,
         "theme_name": "Trust broken: cheating, failed repairs, theft",
         "out_of_scope": false
       },
       {
         "theme": "last_minute_cancellations",
-        "n": 34,
-        "wsum": 27.3129,
-        "severity": 2.7647,
-        "churn": 0.2647,
-        "freq": 0.1334,
+        "n": 36,
+        "wsum": 30.0677,
+        "severity": 2.7778,
+        "churn": 0.25,
+        "freq": 0.1414,
         "repeat_link": 4.0,
-        "score": 1.4749,
+        "score": 1.5706,
         "theme_name": "Last‑minute cancellations / no‑shows",
         "out_of_scope": false
       },
       {
         "theme": "professional_availability_constraints",
         "n": 19,
-        "wsum": 15.9628,
+        "wsum": 16.1334,
         "severity": 2.2105,
         "churn": 0.1053,
-        "freq": 0.0779,
-        "repeat_link": 2.6463,
-        "score": 0.456,
+        "freq": 0.0758,
+        "repeat_link": 3.6133,
+        "score": 0.6058,
         "theme_name": "Limited professional availability",
         "out_of_scope": false
       },
       {
         "theme": "pricing_and_hidden_fees",
         "n": 21,
-        "wsum": 18.801,
+        "wsum": 19.2487,
         "severity": 2.2381,
         "churn": 0.0476,
-        "freq": 0.0918,
-        "repeat_link": 1.8232,
-        "score": 0.3746,
+        "freq": 0.0905,
+        "repeat_link": 1.8113,
+        "score": 0.3668,
         "theme_name": "Pricing concerns & hidden fees",
         "out_of_scope": true
       },
       {
         "theme": "other",
         "n": 7,
-        "wsum": 12.6619,
+        "wsum": 12.641,
         "severity": 1.0,
         "churn": 0.0,
-        "freq": 0.0618,
+        "freq": 0.0594,
         "repeat_link": 1.0,
-        "score": 0.0618,
+        "score": 0.0594,
         "theme_name": "Other / uncategorised",
         "out_of_scope": false
       },
       {
         "theme": "infrequent_need",
         "n": 2,
-        "wsum": 1.7423,
+        "wsum": 1.6931,
         "severity": 1.5,
         "churn": 0.0,
-        "freq": 0.0085,
+        "freq": 0.008,
         "repeat_link": 1.0,
-        "score": 0.0128,
+        "score": 0.0119,
         "theme_name": "Infrequent or seasonal need",
         "out_of_scope": false
       },
       {
         "theme": "direct_professional_contact",
         "n": 1,
-        "wsum": 1.0066,
+        "wsum": 0.9309,
         "severity": 1.0,
         "churn": 0.0,
-        "freq": 0.0049,
-        "repeat_link": 2.1264,
-        "score": 0.0105,
+        "freq": 0.0044,
+        "repeat_link": 1.9908,
+        "score": 0.0087,
         "theme_name": "Direct contact with professional / local vendor",
         "out_of_scope": false
       },
       {
         "theme": "positive_experience_loyalty",
         "n": 4,
-        "wsum": 3.7777,
+        "wsum": 3.6725,
         "severity": 1.0,
         "churn": 0.0,
-        "freq": 0.0184,
+        "freq": 0.0173,
         "repeat_link": 0.5,
-        "score": 0.0092,
+        "score": 0.0086,
         "theme_name": "Positive experience driving loyalty",
         "out_of_scope": false
       },
       {
         "theme": "social_recommendation",
         "n": 1,
-        "wsum": 1.0066,
+        "wsum": 0.9309,
         "severity": 1.0,
         "churn": 0.0,
-        "freq": 0.0049,
+        "freq": 0.0044,
         "repeat_link": 1.0,
-        "score": 0.0049,
+        "score": 0.0044,
         "theme_name": "Society / WhatsApp group recommendation",
         "out_of_scope": false
       }
@@ -286,79 +286,79 @@
       {
         "theme": "last_minute_cancellations",
         "n": 4,
-        "wsum": 3.7998,
+        "wsum": 3.7902,
         "severity": 2.75,
         "churn": 0.25,
-        "freq": 0.0391,
+        "freq": 0.0383,
         "repeat_link": 4.0,
-        "score": 0.4299,
+        "score": 0.4213,
         "theme_name": "Last‑minute cancellations / no‑shows",
         "out_of_scope": false
       },
       {
         "theme": "positive_experience_loyalty",
         "n": 80,
-        "wsum": 70.2959,
+        "wsum": 71.9633,
         "severity": 1.0,
         "churn": 0.0,
-        "freq": 0.723,
+        "freq": 0.7272,
         "repeat_link": 0.5,
-        "score": 0.3615,
+        "score": 0.3636,
         "theme_name": "Positive experience driving loyalty",
-        "out_of_scope": false
-      },
-      {
-        "theme": "app_and_support_issues",
-        "n": 8,
-        "wsum": 7.5996,
-        "severity": 1.125,
-        "churn": 0.0,
-        "freq": 0.0782,
-        "repeat_link": 4.0,
-        "score": 0.3517,
-        "theme_name": "App & customer‑support friction",
         "out_of_scope": false
       },
       {
         "theme": "professional_availability_constraints",
         "n": 4,
-        "wsum": 4.9008,
+        "wsum": 4.8975,
         "severity": 2.0,
         "churn": 0.0,
-        "freq": 0.0504,
-        "repeat_link": 2.6463,
-        "score": 0.2668,
+        "freq": 0.0495,
+        "repeat_link": 3.6133,
+        "score": 0.3576,
         "theme_name": "Limited professional availability",
+        "out_of_scope": false
+      },
+      {
+        "theme": "app_and_support_issues",
+        "n": 8,
+        "wsum": 7.5804,
+        "severity": 1.125,
+        "churn": 0.0,
+        "freq": 0.0766,
+        "repeat_link": 4.0,
+        "score": 0.3447,
+        "theme_name": "App & customer‑support friction",
         "out_of_scope": false
       },
       {
         "theme": "pricing_and_hidden_fees",
         "n": 3,
-        "wsum": 3.601,
+        "wsum": 3.6803,
         "severity": 1.3333,
         "churn": 0.0,
-        "freq": 0.037,
-        "repeat_link": 1.8232,
-        "score": 0.09,
+        "freq": 0.0372,
+        "repeat_link": 1.8113,
+        "score": 0.0898,
         "theme_name": "Pricing concerns & hidden fees",
         "out_of_scope": true
       },
       {
         "theme": "poor_service_quality",
         "n": 1,
-        "wsum": 1.0066,
+        "wsum": 0.9309,
         "severity": 2.0,
         "churn": 0.0,
-        "freq": 0.0104,
+        "freq": 0.0094,
         "repeat_link": 4.0,
-        "score": 0.0828,
+        "score": 0.0752,
         "theme_name": "Poor service quality / unprofessional technicians",
         "out_of_scope": false
       },
       {
         "theme": "other",
         "n": 3,
-        "wsum": 3.8941,
+        "wsum": 3.9666,
         "severity": 1.3333,
         "churn": 0.0,
         "freq": 0.0401,
@@ -370,12 +370,12 @@
       {
         "theme": "direct_professional_contact",
         "n": 1,
-        "wsum": 2.1297,
+        "wsum": 2.1559,
         "severity": 1.0,
         "churn": 0.0,
-        "freq": 0.0219,
-        "repeat_link": 2.1264,
-        "score": 0.0466,
+        "freq": 0.0218,
+        "repeat_link": 1.9908,
+        "score": 0.0434,
         "theme_name": "Direct contact with professional / local vendor",
         "out_of_scope": false
       }
@@ -383,121 +383,121 @@
     "C_who_do_i_call": [
       {
         "theme": "app_and_support_issues",
-        "n": 18,
-        "wsum": 18.1193,
-        "severity": 1.7222,
-        "churn": 0.1667,
-        "freq": 0.3051,
+        "n": 19,
+        "wsum": 17.6866,
+        "severity": 1.7895,
+        "churn": 0.2105,
+        "freq": 0.2289,
         "repeat_link": 4.0,
-        "score": 2.1017,
+        "score": 1.6386,
         "theme_name": "App & customer‑support friction",
         "out_of_scope": false
       },
       {
         "theme": "trust_broken",
         "n": 6,
-        "wsum": 6.0398,
+        "wsum": 5.5852,
         "severity": 3.0,
         "churn": 0.5,
-        "freq": 0.1017,
+        "freq": 0.0723,
         "repeat_link": 4.0,
-        "score": 1.2203,
+        "score": 0.8675,
         "theme_name": "Trust broken: cheating, failed repairs, theft",
         "out_of_scope": false
       },
       {
         "theme": "poor_service_quality",
         "n": 3,
-        "wsum": 3.0199,
+        "wsum": 2.7926,
         "severity": 2.3333,
         "churn": 0.0,
-        "freq": 0.0508,
+        "freq": 0.0361,
         "repeat_link": 4.0,
-        "score": 0.4746,
+        "score": 0.3373,
         "theme_name": "Poor service quality / unprofessional technicians",
+        "out_of_scope": false
+      },
+      {
+        "theme": "direct_professional_contact",
+        "n": 8,
+        "wsum": 7.447,
+        "severity": 1.375,
+        "churn": 0.75,
+        "freq": 0.0964,
+        "repeat_link": 1.9908,
+        "score": 0.2638,
+        "theme_name": "Direct contact with professional / local vendor",
         "out_of_scope": false
       },
       {
         "theme": "pricing_and_hidden_fees",
         "n": 7,
-        "wsum": 7.0464,
+        "wsum": 6.5161,
         "severity": 1.7143,
         "churn": 0.2857,
-        "freq": 0.1186,
-        "repeat_link": 1.8232,
-        "score": 0.3708,
+        "freq": 0.0843,
+        "repeat_link": 1.8113,
+        "score": 0.2619,
         "theme_name": "Pricing concerns & hidden fees",
         "out_of_scope": true
       },
       {
-        "theme": "direct_professional_contact",
-        "n": 7,
-        "wsum": 7.0464,
-        "severity": 1.4286,
-        "churn": 0.7143,
-        "freq": 0.1186,
-        "repeat_link": 2.1264,
-        "score": 0.3604,
-        "theme_name": "Direct contact with professional / local vendor",
-        "out_of_scope": false
-      },
-      {
-        "theme": "social_recommendation",
-        "n": 9,
-        "wsum": 9.0596,
-        "severity": 1.2222,
-        "churn": 0.6667,
-        "freq": 0.1525,
-        "repeat_link": 1.0,
-        "score": 0.1864,
-        "theme_name": "Society / WhatsApp group recommendation",
-        "out_of_scope": false
-      },
-      {
         "theme": "other",
-        "n": 4,
-        "wsum": 4.0265,
+        "n": 20,
+        "wsum": 18.6175,
         "severity": 1.0,
         "churn": 0.0,
-        "freq": 0.0678,
+        "freq": 0.241,
         "repeat_link": 1.0,
-        "score": 0.0678,
+        "score": 0.241,
         "theme_name": "Other / uncategorised",
         "out_of_scope": false
       },
       {
+        "theme": "social_recommendation",
+        "n": 13,
+        "wsum": 12.1014,
+        "severity": 1.1538,
+        "churn": 0.4615,
+        "freq": 0.1566,
+        "repeat_link": 1.0,
+        "score": 0.1807,
+        "theme_name": "Society / WhatsApp group recommendation",
+        "out_of_scope": false
+      },
+      {
         "theme": "professional_availability_constraints",
-        "n": 1,
-        "wsum": 1.0066,
-        "severity": 1.0,
-        "churn": 0.0,
-        "freq": 0.0169,
-        "repeat_link": 2.6463,
-        "score": 0.0449,
+        "n": 2,
+        "wsum": 1.8617,
+        "severity": 1.5,
+        "churn": 0.5,
+        "freq": 0.0241,
+        "repeat_link": 3.6133,
+        "score": 0.1306,
         "theme_name": "Limited professional availability",
         "out_of_scope": false
       },
       {
         "theme": "positive_experience_loyalty",
-        "n": 3,
-        "wsum": 3.0199,
-        "severity": 1.3333,
-        "churn": 0.3333,
-        "freq": 0.0508,
+        "n": 4,
+        "wsum": 3.7235,
+        "severity": 1.25,
+        "churn": 0.25,
+        "freq": 0.0482,
         "repeat_link": 0.5,
-        "score": 0.0339,
+        "score": 0.0301,
         "theme_name": "Positive experience driving loyalty",
         "out_of_scope": false
       },
       {
         "theme": "infrequent_need",
         "n": 1,
-        "wsum": 1.0066,
+        "wsum": 0.9309,
         "severity": 1.0,
         "churn": 0.0,
-        "freq": 0.0169,
+        "freq": 0.012,
         "repeat_link": 1.0,
-        "score": 0.0169,
+        "score": 0.012,
         "theme_name": "Infrequent or seasonal need",
         "out_of_scope": false
       }
@@ -508,47 +508,47 @@
     "app_and_support_issues": 4.0,
     "last_minute_cancellations": 4.0,
     "poor_service_quality": 4.0,
-    "pricing_and_hidden_fees": 1.823,
+    "pricing_and_hidden_fees": 1.811,
     "other": 1.0,
     "trust_broken": 4.0,
-    "professional_availability_constraints": 2.646,
+    "professional_availability_constraints": 3.613,
     "infrequent_need": 1.0,
     "social_recommendation": 1.0,
-    "direct_professional_contact": 2.126
+    "direct_professional_contact": 1.991
   },
   "cuts": {
     "category": {
       "home_other": {
-        "n": 72,
+        "n": 77,
         "top": [
           {
             "theme": "Trust broken: cheating, failed repairs, theft",
-            "score": 3.338
+            "score": 2.7193
           },
           {
             "theme": "Poor service quality / unprofessional technicians",
-            "score": 1.4572
+            "score": 1.4589
           },
           {
             "theme": "App & customer‑support friction",
-            "score": 1.0816
+            "score": 0.8967
           }
         ]
       },
       "cleaning": {
-        "n": 72,
+        "n": 75,
         "top": [
           {
             "theme": "App & customer‑support friction",
-            "score": 1.9708
+            "score": 1.8461
           },
           {
             "theme": "Poor service quality / unprofessional technicians",
-            "score": 1.7802
+            "score": 1.753
           },
           {
             "theme": "Last‑minute cancellations / no‑shows",
-            "score": 1.6482
+            "score": 1.6375
           }
         ]
       },
@@ -557,102 +557,119 @@
         "top": [
           {
             "theme": "App & customer‑support friction",
-            "score": 2.39
+            "score": 2.4463
           },
           {
             "theme": "Trust broken: cheating, failed repairs, theft",
-            "score": 2.3623
+            "score": 2.3122
           },
           {
             "theme": "Poor service quality / unprofessional technicians",
-            "score": 1.8928
+            "score": 1.8752
           }
         ]
       },
       "app_general": {
-        "n": 36,
+        "n": 38,
         "top": [
           {
             "theme": "App & customer‑support friction",
-            "score": 4.1539
+            "score": 4.0854
           },
           {
             "theme": "Trust broken: cheating, failed repairs, theft",
-            "score": 0.7483
+            "score": 0.7391
           },
           {
             "theme": "Last‑minute cancellations / no‑shows",
-            "score": 0.6605
+            "score": 0.6568
           }
         ]
       },
       "water_purifier": {
-        "n": 32,
+        "n": 34,
         "top": [
           {
             "theme": "App & customer‑support friction",
-            "score": 4.697
+            "score": 4.5787
           },
           {
             "theme": "Poor service quality / unprofessional technicians",
-            "score": 1.9285
+            "score": 1.926
           },
           {
             "theme": "Trust broken: cheating, failed repairs, theft",
-            "score": 1.3361
+            "score": 1.2298
           }
         ]
       },
       "salon_women": {
-        "n": 20,
+        "n": 22,
         "top": [
           {
             "theme": "Trust broken: cheating, failed repairs, theft",
-            "score": 2.2169
+            "score": 1.8702
           },
           {
             "theme": "Last‑minute cancellations / no‑shows",
-            "score": 1.5567
+            "score": 1.5482
           },
           {
             "theme": "Poor service quality / unprofessional technicians",
-            "score": 1.4334
+            "score": 1.4158
+          }
+        ]
+      },
+      "electrical": {
+        "n": 20,
+        "top": [
+          {
+            "theme": "Poor service quality / unprofessional technicians",
+            "score": 2.9682
+          },
+          {
+            "theme": "Trust broken: cheating, failed repairs, theft",
+            "score": 1.2323
+          },
+          {
+            "theme": "Pricing concerns & hidden fees",
+            "score": 0.9631
           }
         ]
       }
     },
     "city": {
       "Hyderabad": {
-        "n": 34,
+        "n": 40,
         "top": [
           {
             "theme": "Trust broken: cheating, failed repairs, theft",
-            "score": 2.8939
+            "score": 2.8276
           },
           {
             "theme": "App & customer‑support friction",
-            "score": 1.2175
+            "score": 1.0317
           },
           {
             "theme": "Poor service quality / unprofessional technicians",
-            "score": 0.5261
+            "score": 0.5141
           }
         ]
       },
       "Bangalore": {
-        "n": 15,
+        "n": 21,
         "top": [
           {
             "theme": "App & customer‑support friction",
-            "score": 3.0576
+            "score": 2.9325
           },
           {
             "theme": "Trust broken: cheating, failed repairs, theft",
-            "score": 2.058
+            "score": 1.3162
           },
           {
-            "theme": "Poor service quality / unprofessional technicians",
-            "score": 0.4116
+            "theme": "Direct contact with professional / local vendor",
+            "score": 0.3481
           }
         ]
       }
@@ -660,12 +677,12 @@
     "household_type": {}
   },
   "alternatives": {
-    "unknown": 24,
-    "none": 19,
+    "unknown": 42,
+    "none": 22,
+    "other_platform": 5,
     "neighbour_referral": 5,
     "local_provider": 4,
-    "other_platform": 3,
-    "direct_to_same_professional": 3,
+    "direct_to_same_professional": 4,
     "whatsapp_society_group": 1
   }
 }

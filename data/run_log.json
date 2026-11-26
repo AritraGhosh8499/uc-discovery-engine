@@ -368,25 +368,25 @@
   },
   "7_score": {
     "status": "done",
-    "at": "2026-11-26T06:40:13+00:00",
+    "at": "2026-11-26T19:07:41+00:00",
     "stats": {
-      "scored": 381,
+      "scored": 409,
       "view_sizes": {
-        "A_bad_experience": 218,
+        "A_bad_experience": 222,
         "B_no_complaint": 104,
-        "C_who_do_i_call": 59
+        "C_who_do_i_call": 83
       },
       "churn_share": {
-        "A_bad_experience": 0.64,
-        "B_no_complaint": 0.018,
-        "C_who_do_i_call": 0.343
+        "A_bad_experience": 0.631,
+        "B_no_complaint": 0.017,
+        "C_who_do_i_call": 0.351
       },
       "top5": [
-        "App & customer‑support friction (2.146, Bad experience)",
-        "Trust broken: cheating, failed repairs, theft (1.643, Bad experience)",
-        "Poor service quality / unprofessional technicians (1.487, Bad experience)",
-        "Last‑minute cancellations / no‑shows (0.952, Bad experience)",
-        "Limited professional availability (0.312, Bad experience)"
+        "App & customer‑support friction (1.956, Bad experience)",
+        "Trust broken: cheating, failed repairs, theft (1.503, Bad experience)",
+        "Poor service quality / unprofessional technicians (1.468, Bad experience)",
+        "Last‑minute cancellations / no‑shows (0.998, Bad experience)",
+        "Limited professional availability (0.434, Bad experience)"
       ]
     },
     "samples": [
