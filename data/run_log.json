@@ -254,7 +254,7 @@
   },
   "5_tone_wdic": {
     "status": "done",
-    "at": "2026-11-25T12:54:49+00:00",
+    "at": "2026-11-26T06:25:08+00:00",
     "stats": {
       "posts": 6428,
       "tone": {
@@ -296,14 +296,14 @@
     "note": ""
   },
   "6_label": {
-    "status": "paused",
+    "status": "running",
     "stats": {
-      "labelled": 636,
+      "labelled": 734,
       "target": 1000,
       "retry_in": "31m27.408s"
     },
     "samples": [],
-    "at": "2026-11-25T12:54:52+00:00",
-    "note": "Daily limit reached at 636 of 1000 posts. Progress is saved; run again in about 31m27.408s to continue from here."
+    "at": "2026-11-26T06:28:55+00:00",
+    "note": "labelling with groq:openai/gpt-oss-20b"
   }
 }
