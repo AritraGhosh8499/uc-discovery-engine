@@ -112,7 +112,7 @@ h1,h2,h3{letter-spacing:-.01em}
 .lead{font-size:16px;color:#444;max-width:860px;margin:0 0 22px;line-height:1.5}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:22px}
 .grid.wide{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
-.tile{border-radius:16px;aspect-ratio:1/1;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;box-sizing:border-box;position:relative}
+.tile{border-radius:16px;aspect-ratio:1/1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:16px;box-sizing:border-box;position:relative}
 .tile .big{font-size:40px;font-weight:800;line-height:1}
 .tile .sm{font-size:13px;color:#333;margin-top:4px}
 .tile .badge{position:absolute;top:12px;left:12px;font-size:11px;font-weight:700;background:rgba(255,255,255,.8);border-radius:999px;padding:3px 9px}
