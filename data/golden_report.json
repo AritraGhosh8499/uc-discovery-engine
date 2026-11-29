@@ -1,0 +1,168 @@
+{
+  "per_field_agreement": {
+    "theme": 0.588,
+    "tone": 0.647,
+    "wdic": 0.944,
+    "repeat_signal": 0.833,
+    "alternative_used": 0.667
+  },
+  "overall": 0.736,
+  "theme_agreement": 0.588,
+  "n_items": 20,
+  "failures": [
+    {
+      "id": "4ed117a123932a0d",
+      "field": "theme",
+      "ai": "app_and_support_issues",
+      "human": "other",
+      "text": "That's cool. Still, no physical mechanism for water dispensing is still something I would personally avoid. There is literally no difference between m1 and m2 in terms of purification as it has exactl"
+    },
+    {
+      "id": "81a2498a2d61321c",
+      "field": "theme",
+      "ai": "app_and_support_issues",
+      "human": "poor_service_quality",
+      "text": "Create experiences that matters - Premium member. The hassle of booking accordingly to our availability! While the idea is excellent & lets us take control of time at our convenience but blue color pr"
+    },
+    {
+      "id": "9107344e31a426f9",
+      "field": "theme",
+      "ai": "professional_availability_constraints",
+      "human": "poor_service_quality",
+      "text": "Urban Clap is a saviour for the working couples in urban cities but I see a significant difference in the professionalism of the service experts between Tier I and say Tier II/III cities. I work in Gu"
+    },
+    {
+      "id": "c1835ae31dc59c64",
+      "field": "theme",
+      "ai": "professional_availability_constraints",
+      "human": "other",
+      "text": "Always try to do it through an authorised service centre. Always the best option."
+    },
+    {
+      "id": "6388266886a2af26",
+      "field": "theme",
+      "ai": "app_and_support_issues",
+      "human": "other",
+      "text": "Help me buy a cordless vacuum cleaner under 30k Hi guys, please help me buy a vacuum cleaner for my home. It's a 4BHK flat. Usage : cleaning sofa, curtains, window panes, shelves. My picks: 1. Dyson V"
+    },
+    {
+      "id": "cb6f1507cae0d377",
+      "field": "theme",
+      "ai": "other",
+      "human": "pricing_and_hidden_fees",
+      "text": "Any apps in chennai like snabbit? Looking for apps like snabbit where you can hire cleaning professionals for an hour to do basic household chores. Urban company is too expensive and deep cleaning isn"
+    },
+    {
+      "id": "b1d45f68576b05a3",
+      "field": "theme",
+      "ai": "app_and_support_issues",
+      "human": "poor_service_quality",
+      "text": "Don't go for this company. Very Disappointing Service from Urban Company! My Native M2 Pro water purifier was delivered on 14 October, but Urban Company has repeatedly rescheduled the installation fro"
+    },
+    {
+      "id": "4ed117a123932a0d",
+      "field": "tone",
+      "ai": "negative",
+      "human": "neutral",
+      "text": "That's cool. Still, no physical mechanism for water dispensing is still something I would personally avoid. There is literally no difference between m1 and m2 in terms of purification as it has exactl"
+    },
+    {
+      "id": "fa434b04a84e3422",
+      "field": "tone",
+      "ai": "positive",
+      "human": "negative",
+      "text": "Refunds are never a problem with these companies, they are always trigger happy to refund and avoid liability. For the most part I'm more concerned about quality and experience of service, and what's "
+    },
+    {
+      "id": "81a2498a2d61321c",
+      "field": "tone",
+      "ai": "neutral",
+      "human": "negative",
+      "text": "Create experiences that matters - Premium member. The hassle of booking accordingly to our availability! While the idea is excellent & lets us take control of time at our convenience but blue color pr"
+    },
+    {
+      "id": "9107344e31a426f9",
+      "field": "tone",
+      "ai": "positive",
+      "human": "negative",
+      "text": "Urban Clap is a saviour for the working couples in urban cities but I see a significant difference in the professionalism of the service experts between Tier I and say Tier II/III cities. I work in Gu"
+    },
+    {
+      "id": "c1835ae31dc59c64",
+      "field": "tone",
+      "ai": "positive",
+      "human": "neutral",
+      "text": "Always try to do it through an authorised service centre. Always the best option."
+    },
+    {
+      "id": "5c579bdc76680a1d",
+      "field": "tone",
+      "ai": "negative",
+      "human": "neutral",
+      "text": "Pest control recommendation Guys please tell me which pest control company I should go for to exterminate bedbugs my sleep is fucked I've seen mixed reviews of Hi Care and Urban Clap but I would be gr"
+    },
+    {
+      "id": "ef192d357829e5a1",
+      "field": "wdic",
+      "ai": "false",
+      "human": "true",
+      "text": "The place to find handyman for all sorts of repair,at one go."
+    },
+    {
+      "id": "318082cb9178ff14",
+      "field": "repeat_signal",
+      "ai": "unknown",
+      "human": "didnt_return",
+      "text": "what a waste of time. do not request any of their service to your house. do not.. they send very unprofessional employees to your house. not only that sometime they employees reject your request. wors"
+    },
+    {
+      "id": "c1835ae31dc59c64",
+      "field": "repeat_signal",
+      "ai": "unknown",
+      "human": "didnt_return",
+      "text": "Always try to do it through an authorised service centre. Always the best option."
+    },
+    {
+      "id": "d303088d482c64c9",
+      "field": "repeat_signal",
+      "ai": "unknown",
+      "human": "returned",
+      "text": "The best platform for all your home cleaning, maintenance, and repair needs.. The best platform for all your home cleaning, maintenance, and repair needs."
+    },
+    {
+      "id": "81a2498a2d61321c",
+      "field": "alternative_used",
+      "ai": "none",
+      "human": "unknown",
+      "text": "Create experiences that matters - Premium member. The hassle of booking accordingly to our availability! While the idea is excellent & lets us take control of time at our convenience but blue color pr"
+    },
+    {
+      "id": "26f5af3f8b78eb54",
+      "field": "alternative_used",
+      "ai": "none",
+      "human": "unknown",
+      "text": "I have been using Urban company for a few years, all my household issues were sorted promptly. Plan to keep using it."
+    },
+    {
+      "id": "c1835ae31dc59c64",
+      "field": "alternative_used",
+      "ai": "unknown",
+      "human": "other_platform",
+      "text": "Always try to do it through an authorised service centre. Always the best option."
+    },
+    {
+      "id": "cb6f1507cae0d377",
+      "field": "alternative_used",
+      "ai": "none",
+      "human": "unknown",
+      "text": "Any apps in chennai like snabbit? Looking for apps like snabbit where you can hire cleaning professionals for an hour to do basic household chores. Urban company is too expensive and deep cleaning isn"
+    },
+    {
+      "id": "ef192d357829e5a1",
+      "field": "alternative_used",
+      "ai": "none",
+      "human": "unknown",
+      "text": "The place to find handyman for all sorts of repair,at one go."
+    }
+  ]
+}

@@ -48,9 +48,9 @@ def golden_score():
     hu = pd.read_csv(D / "golden_set_labelled.csv").set_index("id")
     rows, fails = {}, []
     for f in [f for f in FIELDS if f in hu.columns]:
-        a = ai[f].reindex(hu.index).astype(str).str.lower().str.strip()
-        h = hu[f].astype(str).str.lower().str.strip()
-        tagged = ~h.isin(["", "nan", "none"])  # fields Aritra left blank are skipped, not counted as agreement
+        a = ai[f].reindex(hu.index).fillna("").astype(str).str.lower().str.strip()
+        h = hu[f].fillna("").astype(str).str.lower().str.strip()
+        tagged = ~h.isin(["", "nan"])  # fields Aritra left blank are skipped, not counted as agreement
         if not tagged.any():
             continue
         ok = (a == h)[tagged]
@@ -78,7 +78,7 @@ def bertopic_agreement():
     s = pd.read_parquet(D / "discovery_sample.parquet")
     lab = pd.read_parquet(D / "labelled.parquet")[["id", "theme"]]
     s = s.merge(lab, on="id", how="inner")
-    s = s[s.bertopic != -1]
+    s = s[(s.bertopic != -1) & s.theme.notna()]  # only posts both methods labelled
     themes = schema.codebook()
     # A cluster "agrees" with the LLM if its's theme is one of the themes built from that cluster.
     allowed = {}

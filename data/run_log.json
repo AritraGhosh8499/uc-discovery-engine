@@ -417,5 +417,46 @@
       }
     ],
     "note": ""
+  },
+  "8_validate": {
+    "status": "done",
+    "at": "2026-11-29T10:16:28+00:00",
+    "stats": {
+      "golden_items": 20,
+      "golden_overall": 0.736,
+      "golden_per_field": {
+        "theme": 0.588,
+        "tone": 0.647,
+        "wdic": 0.944,
+        "repeat_signal": 0.833,
+        "alternative_used": 0.667
+      },
+      "corrections": 6,
+      "bertopic_agreement": 0.411,
+      "adjusted_rand": 0.066
+    },
+    "samples": [
+      {
+        "source": "theme",
+        "text": "That's cool. Still, no physical mechanism for water dispensing is still something I would personally avoid. There is literally no difference between m1 and m2 in terms of purification as it has exactl",
+        "note": "AI: app_and_support_issues · human: other"
+      },
+      {
+        "source": "theme",
+        "text": "Create experiences that matters - Premium member. The hassle of booking accordingly to our availability! While the idea is excellent & lets us take control of time at our convenience but blue color pr",
+        "note": "AI: app_and_support_issues · human: poor_service_quality"
+      },
+      {
+        "source": "theme",
+        "text": "Urban Clap is a saviour for the working couples in urban cities but I see a significant difference in the professionalism of the service experts between Tier I and say Tier II/III cities. I work in Gu",
+        "note": "AI: professional_availability_constraints · human: poor_service_quality"
+      },
+      {
+        "source": "theme",
+        "text": "Always try to do it through an authorised service centre. Always the best option.",
+        "note": "AI: professional_availability_constraints · human: other"
+      }
+    ],
+    "note": ""
   }
 }
