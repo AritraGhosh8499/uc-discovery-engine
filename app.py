@@ -215,9 +215,9 @@ html(f'<div class="sec"><div class="step">Step 3 · Find the themes</div><h2>The
      '14 draft themes.<br><b>The final call:</b> Aritra reviewed them and kept 12. Three overlapping themes were merged '
      'into “Trust broken”, four with no real posts behind them were kept as ideas to test, and pricing was marked out of scope.</p>'
      '<div class="grid">' + "".join(
-         f'<div><div class="tile" style="background:{TILE.get(t, "#F3F3F3")}"><span class="badge">{badge(t)}</span>'
+         f'<div><div class="tile" style="background:{TILE.get(t, "#F3F3F3")}">'
          f'<div class="big">{int(cnt.get(t, 0))}</div><div class="sm">posts</div></div>'
-         f'<div class="cap">{esc(pname(t))}<small>{esc(PLAIN[t][1])}</small></div></div>' for t in order) + '</div></div>')
+         f'<div class="cap">{esc(pname(t))}<small>{esc(PLAIN[t][1])}{" (Idea to test.)" if badge(t) == "Idea to test" else ""}</small></div></div>' for t in order) + '</div></div>')
 
 # ------------------------------------------------------------------ 4 mood -> lenses
 tone = c5.get("tone", {})
