@@ -458,5 +458,36 @@
       }
     ],
     "note": ""
+  },
+  "7b_subthemes": {
+    "status": "done",
+    "at": "2026-11-29T10:52:36+00:00",
+    "stats": {
+      "posts": 233,
+      "themes": 5
+    },
+    "samples": [
+      {
+        "source": "app_and_support_issues",
+        "text": "Can't reach a human",
+        "note": "20 posts"
+      },
+      {
+        "source": "last_minute_cancellations",
+        "text": "Nobody turned up",
+        "note": "12 posts"
+      },
+      {
+        "source": "poor_service_quality",
+        "text": "Job left unfinished",
+        "note": "11 posts"
+      },
+      {
+        "source": "professional_availability_constraints",
+        "text": "Time keeps changing",
+        "note": "11 posts"
+      }
+    ],
+    "note": ""
   }
 }

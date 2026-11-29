@@ -1,0 +1,354 @@
+{
+  "n_posts": 233,
+  "themes": {
+    "app_and_support_issues": [
+      {
+        "id": "no_human_support",
+        "name": "Can't reach a human",
+        "what": "chatbot useless, no call centre, tickets closed or ignored",
+        "posts": 20,
+        "leavers": 4,
+        "examples": [
+          "AI is bad, will not renew",
+          "AI bot useless",
+          "Technician never returned part"
+        ]
+      },
+      {
+        "id": "question_not_complaint",
+        "name": "Asking, not complaining",
+        "what": "a question or request for advice, not a problem report",
+        "posts": 20,
+        "leavers": 0,
+        "examples": [
+          "App is great",
+          "App is useful and user friendly",
+          "What chemicals does Urban Company use to clean bathroom and tiles?"
+        ]
+      },
+      {
+        "id": "app_bugs_or_booking",
+        "name": "App bugs or booking trouble",
+        "what": "app crashes or is slow, slots or services not shown, OTP or address problems",
+        "posts": 13,
+        "leavers": 3,
+        "examples": [
+          "app glitch, cancellation fee",
+          "No services, offers not applied",
+          "OTP didn't work, extra charge, booking confusion"
+        ]
+      },
+      {
+        "id": "changed_without_consent",
+        "name": "Changed without asking",
+        "what": "booking rescheduled, cancelled or renewed without the customer's consent",
+        "posts": 11,
+        "leavers": 2,
+        "examples": [
+          "Professional cancelled, support unresponsive",
+          "Professionals are very arrogant and not ready to do the work booked"
+        ]
+      },
+      {
+        "id": "other",
+        "name": "Other",
+        "what": "none of the above",
+        "posts": 9,
+        "leavers": 0,
+        "examples": [
+          "only intense cleaning available, want cheaper options",
+          "Need better photo-based costing",
+          "Cant handle technology wont rectify your problems"
+        ]
+      },
+      {
+        "id": "fees_and_refunds",
+        "name": "Unfair fees or slow refunds",
+        "what": "cancellation or rescheduling fee, charged without service, refund delayed",
+        "posts": 7,
+        "leavers": 2,
+        "examples": [
+          "Late, random, high charges",
+          "service charge high, parts replaced monthly"
+        ]
+      },
+      {
+        "id": "plan_or_amc_service",
+        "name": "Plan or AMC visits not delivered",
+        "what": "purifier plan, AMC or subscription visits missed or not honoured",
+        "posts": 3,
+        "leavers": 2,
+        "examples": [
+          "technicians never show up",
+          "They are slow and unresponsive"
+        ]
+      }
+    ],
+    "last_minute_cancellations": [
+      {
+        "id": "no_show",
+        "name": "Nobody turned up",
+        "what": "no one came and there was no cancellation or notice",
+        "posts": 12,
+        "leavers": 4,
+        "examples": [
+          "No one turned up till 6:15 PM",
+          "no one turned up and service cancelled",
+          "Technician never showed up"
+        ]
+      },
+      {
+        "id": "cancelled_near_slot",
+        "name": "Cancelled close to the slot",
+        "what": "pro or UC cancelled shortly before the booked time",
+        "posts": 11,
+        "leavers": 2,
+        "examples": [
+          "They book it and cancel at last minute",
+          "technician cancelled without notice and no refund"
+        ]
+      },
+      {
+        "id": "repeated",
+        "name": "Kept happening",
+        "what": "cancelled or no-show two or more times",
+        "posts": 11,
+        "leavers": 2,
+        "examples": [
+          "Service got canceled twice with fake reasons",
+          "Cancelled at last moment"
+        ]
+      },
+      {
+        "id": "rescheduled_without_asking",
+        "name": "Rescheduled without asking",
+        "what": "time moved by UC or the pro without consent",
+        "posts": 3,
+        "leavers": 2,
+        "examples": [
+          "Plumber disappeared, no follow‑up",
+          "Rescheduled without knowledge, charges for rescheduling"
+        ]
+      },
+      {
+        "id": "other",
+        "name": "Other",
+        "what": "none of the above",
+        "posts": 2,
+        "leavers": 0,
+        "examples": [
+          "Partner denied job",
+          "cancelled 1hr before, rescheduled without asking"
+        ]
+      },
+      {
+        "id": "money_lost",
+        "name": "Charged or not refunded",
+        "what": "cancellation fee charged, refund or coupon lost",
+        "posts": 1,
+        "leavers": 0,
+        "examples": [
+          "charged ₹30 cancellation fee"
+        ]
+      }
+    ],
+    "poor_service_quality": [
+      {
+        "id": "incomplete_job",
+        "name": "Job left unfinished",
+        "what": "work incomplete, parts of the job skipped",
+        "posts": 11,
+        "leavers": 0,
+        "examples": [
+          "professional left job incomplete",
+          "work not done, paid fee",
+          "unprofessional, incomplete work"
+        ]
+      },
+      {
+        "id": "rude_or_unprofessional",
+        "name": "Rude or unprofessional",
+        "what": "rude, lazy, careless hygiene, argued",
+        "posts": 8,
+        "leavers": 0,
+        "examples": [
+          "Rude, extra charge for peel off",
+          "technician lazy, refused to redo",
+          "He wanted confirmation so many times and threatened to cancel"
+        ]
+      },
+      {
+        "id": "failed_fix",
+        "name": "Fix didn't work",
+        "what": "wrong diagnosis or the problem came back soon after",
+        "posts": 7,
+        "leavers": 3,
+        "examples": [
+          "Unprofessional, will not use UC",
+          "professional incompetent, no resolution",
+          "Failed diagnosis, unresolved issue"
+        ]
+      },
+      {
+        "id": "other",
+        "name": "Other",
+        "what": "none of the above",
+        "posts": 7,
+        "leavers": 1,
+        "examples": [
+          "given money which I paid for their fault"
+        ]
+      },
+      {
+        "id": "damage_during_job",
+        "name": "Damage during the job",
+        "what": "broke or stained something while working (no dishonesty)",
+        "posts": 6,
+        "leavers": 2,
+        "examples": [
+          "Spilled acid and damaged tiles",
+          "technician broke pipe, no refund"
+        ]
+      },
+      {
+        "id": "unskilled",
+        "name": "Pro lacked skill",
+        "what": "inexperienced, didn't know how to do the job",
+        "posts": 6,
+        "leavers": 0,
+        "examples": [
+          "technician didn't know how to take measurements",
+          "service quality was very poor",
+          "Stylist was inexperienced and wasted time"
+        ]
+      }
+    ],
+    "professional_availability_constraints": [
+      {
+        "id": "time_keeps_changing",
+        "name": "Time keeps changing",
+        "what": "repeated rescheduling or time changes",
+        "posts": 11,
+        "leavers": 2,
+        "examples": [
+          "never use again",
+          "Technician never came fast"
+        ]
+      },
+      {
+        "id": "no_slots",
+        "name": "No slots or no pro available",
+        "what": "no professional or time slot available when needed",
+        "posts": 5,
+        "leavers": 1,
+        "examples": [
+          "They always cancel even if booked in advance"
+        ]
+      },
+      {
+        "id": "other",
+        "name": "Other",
+        "what": "none of the above",
+        "posts": 4,
+        "leavers": 0,
+        "examples": [
+          "professional kept changing time",
+          "need plumber for washing machine installation",
+          "always best option"
+        ]
+      },
+      {
+        "id": "pro_refused_job",
+        "name": "Pro refused the job",
+        "what": "professional declined or would not do the task",
+        "posts": 4,
+        "leavers": 0,
+        "examples": [
+          "professional refused to do job",
+          "Plumber didn't show up on agreed time",
+          "Technician didn't pick up call, booked local tech"
+        ]
+      },
+      {
+        "id": "no_regular_help",
+        "name": "Can't get regular help",
+        "what": "wants a repeat or regular professional and can't get one",
+        "posts": 1,
+        "leavers": 0,
+        "examples": [
+          "Stop cancelling slots, we want regular help"
+        ]
+      }
+    ],
+    "trust_broken": [
+      {
+        "id": "upsold_or_misdiagnosed",
+        "name": "Upsold or misdiagnosed",
+        "what": "pro lied about the fault or parts, pushed an unneeded part, refill or new unit, or overcharged by deception",
+        "posts": 14,
+        "leavers": 6,
+        "examples": [
+          "Technician lied and took wrong parts",
+          "Advance payment, no-show, extra charges",
+          "Charged for damaged parts, no penalty"
+        ]
+      },
+      {
+        "id": "warranty_or_refund_refused",
+        "name": "Warranty or refund refused",
+        "what": "repair failed and the warranty, re-visit or refund was refused or ignored",
+        "posts": 8,
+        "leavers": 3,
+        "examples": [
+          "They charge more and ignore warranty",
+          "cheated, refused warranty",
+          "They damaged my AC and ignored warranty"
+        ]
+      },
+      {
+        "id": "theft_safety_harassment",
+        "name": "Theft, safety or harassment",
+        "what": "items stolen, injury, threats, harassment, feeling unsafe",
+        "posts": 6,
+        "leavers": 3,
+        "examples": [
+          "cleaners stole items",
+          "plumber caused burns, support ignored",
+          "Salon service incomplete, harassment"
+        ]
+      },
+      {
+        "id": "vague_scam",
+        "name": "Just says scam or fraud",
+        "what": "calls it a scam or fraud without saying what happened",
+        "posts": 6,
+        "leavers": 2,
+        "examples": [
+          "total fraud",
+          "They scammed me and absconded"
+        ]
+      },
+      {
+        "id": "damaged_property",
+        "name": "Damaged my home or appliance",
+        "what": "pro damaged the appliance, furniture or home, and it was not made good",
+        "posts": 4,
+        "leavers": 2,
+        "examples": [
+          "water leakage damaged TV",
+          "Technician damages product"
+        ]
+      },
+      {
+        "id": "other",
+        "name": "Other",
+        "what": "none of the above",
+        "posts": 2,
+        "leavers": 1,
+        "examples": [
+          "policy prevented proper cleaning"
+        ]
+      }
+    ]
+  }
+}
