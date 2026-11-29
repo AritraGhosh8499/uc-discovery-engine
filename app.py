@@ -217,7 +217,7 @@ html(f'<div class="sec"><div class="step">Step 3 · Find the themes</div><h2>The
      '<div class="grid">' + "".join(
          f'<div><div class="tile" style="background:{TILE.get(t, "#F3F3F3")}">'
          f'<div class="big">{int(cnt.get(t, 0))}</div><div class="sm">posts</div></div>'
-         f'<div class="cap">{esc(pname(t))}<small>{esc(PLAIN[t][1])}{" (Idea to test.)" if badge(t) == "Idea to test" else ""}</small></div></div>' for t in order) + '</div></div>')
+         f'<div class="cap">{esc(pname(t))}<small>{esc(PLAIN[t][1])}{" (Idea to test.)" if badge(t) == "Idea to test" else " (Out of scope.)" if badge(t) == "Out of scope" else ""}</small></div></div>' for t in order) + '</div></div>')
 
 # ------------------------------------------------------------------ 4 mood -> lenses
 tone = c5.get("tone", {})
