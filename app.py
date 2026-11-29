@@ -210,17 +210,10 @@ def badge(t):
 
 c3 = run.get("3_discover", {}).get("stats", {})
 html(f'<div class="sec"><div class="step">Step 3 · Find the themes</div><h2>The 12 themes</h2>'
-     '<div class="grid wide" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:26px">'
-     f'<div class="part"><b>1 · The AI sorts posts into piles</b><p>{c3.get("sample_size", 300)} sample posts went into a tool '
-     f'called BERTopic, which puts posts that mean similar things together (e.g. all “the pro never showed up” posts). '
-     f'It made {c3.get("bertopic_clusters", 13)} piles.</p></div>'
-     '<div class="part"><b>2 · The AI names the piles</b><p>An AI model read each pile and gave it a name. '
-     'That gave 14 draft themes.</p></div>'
-     '<div class="part"><b>3 · A person checks them</b><p>Three small themes (cheating, warranty, theft) were one problem, '
-     'so they became “Trust broken”. Quotes the AI made up were deleted. Four themes with no real posts behind them were '
-     'kept as “ideas to test”. Pricing was marked out of scope, as the brief rules out price changes.</p></div>'
-     '<div class="part"><b>4 · The result: 12 themes</b><p>The number on each tile is how many of the 409 posts we '
-     'analysed belong to that theme. For example, 40 posts are about Trust broken.</p></div></div>'
+     f'<p class="lead"><b>What the AI found:</b> BERTopic (with the paraphrase-multilingual-MiniLM model) grouped '
+     f'{c3.get("sample_size", 300)} sample posts into {c3.get("bertopic_clusters", 13)} clusters, and gpt-oss-120b named them: '
+     '14 draft themes.<br><b>The final call:</b> Aritra reviewed them and kept 12. Three overlapping themes were merged '
+     'into “Trust broken”, four with no real posts behind them were kept as ideas to test, and pricing was marked out of scope.</p>'
      '<div class="grid">' + "".join(
          f'<div><div class="tile" style="background:{TILE.get(t, "#F3F3F3")}"><span class="badge">{badge(t)}</span>'
          f'<div class="big">{int(cnt.get(t, 0))}</div><div class="sm">posts</div></div>'
