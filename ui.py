@@ -109,6 +109,70 @@ h1, h2, h3, h4 {{ font-family: {SERIF} !important; color: {INK}; letter-spacing:
 .uc-foot {{ color:{MUTED}; font-size: 13px; text-align:center; padding: 64px 0 0; border-top: 1px solid {LINE}; margin-top: 64px;
   font-family: {SERIF}; font-style: italic; }}
 
+
+/* problem framing */
+.uc-q {{ font-family: {SERIF}; font-size: 44px; font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; margin: 6px 0 18px; }}
+.uc-facts {{ display:grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid {INK}; border-bottom: 1px solid {LINE};
+  margin: 26px 0 0; }}
+.uc-facts > div {{ padding: 14px 12px 14px 0; }}
+.uc-facts b {{ display:block; font-family: {SERIF}; font-size: 30px; font-weight: 800; color: {INK}; line-height: 1.1; }}
+.uc-facts span {{ font-size: 13px; color: {MUTED}; line-height: 1.35; display:block; margin-top: 4px; }}
+.uc-rule {{ border-left: 3px solid {ACCENT2}; background: {SOFT}; padding: 12px 16px; margin: 18px 0 0; font-size: 15px; color: {INK}; }}
+
+/* ranked reasons */
+.uc-reason {{ padding: 22px 0; border-top: 1px solid {LINE}; display:grid; grid-template-columns: 44px 1fr; gap: 14px; }}
+.uc-reason:last-child {{ border-bottom: 1px solid {LINE}; }}
+.uc-reason .rk {{ font-family: {SERIF}; font-size: 34px; font-weight: 800; color: {ACCENT}; line-height: 1; }}
+.uc-reason h3 {{ font-family: {SERIF} !important; font-size: 23px; margin: 0 0 4px; font-weight: 600; }}
+.uc-reason .what {{ color: {MUTED}; font-size: 15px; margin: 0 0 10px; }}
+.uc-reason .meter {{ display:flex; align-items:center; gap: 10px; font-size: 14px; color: {INK}; margin: 0 0 10px; }}
+.uc-reason .track {{ flex: 1; height: 10px; background: {SOFT}; border-radius: 5px; overflow: hidden; max-width: 320px; }}
+.uc-reason .track > div {{ height: 100%; background: {ACCENT}; border-radius: 5px; }}
+.uc-reason .q {{ font-family: {SERIF}; font-style: italic; font-size: 17px; line-height: 1.5; color: {INK}; }}
+
+/* flow diagram */
+.uc-flow {{ display:flex; flex-direction: column; gap: 0; margin: 8px 0 0; }}
+.uc-node {{ display:grid; grid-template-columns: 54px 1fr auto; gap: 14px; align-items: start; background: #FFFDF8;
+  border: 1px solid {LINE}; border-radius: 10px; padding: 14px 16px; }}
+.uc-node .n {{ width: 40px; height: 40px; border-radius: 50%; background: {INK}; color: {PAPER}; display:flex; align-items:center;
+  justify-content:center; font-family: {SERIF}; font-weight: 700; font-size: 18px; }}
+.uc-node h4 {{ font-family: {SERIF} !important; font-size: 19px; margin: 0 0 2px; font-weight: 600; }}
+.uc-node p {{ margin: 0; color: {MUTED}; font-size: 14px; line-height: 1.45; }}
+.uc-node .k {{ font-family: {SERIF}; font-size: 24px; font-weight: 800; color: {ACCENT2}; text-align: right; line-height: 1.1; white-space: nowrap; }}
+.uc-node .k small {{ display:block; font-family: {SANS}; font-size: 11px; font-weight: 500; color: {MUTED}; }}
+.uc-who {{ display:inline-block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 2px 8px;
+  border-radius: 999px; margin-left: 8px; vertical-align: 2px; }}
+.uc-who.ai {{ background: #E3EEEA; color: {ACCENT2}; }}
+.uc-who.human {{ background: #F6E1D6; color: #9A3D1F; }}
+.uc-who.code {{ background: {SOFT}; color: {MUTED}; }}
+.uc-arrow {{ height: 26px; margin-left: 35px; border-left: 2px solid {INK}; position: relative; }}
+.uc-arrow::after {{ content: ""; position: absolute; left: -6px; bottom: -1px; border: 5px solid transparent; border-top: 7px solid {INK}; }}
+
+/* worked example */
+.uc-ex {{ border: 1.5px solid {INK}; border-radius: 12px; padding: 20px; background: #FFFDF8; margin-top: 10px; }}
+.uc-ex .stage {{ font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: {ACCENT}; margin: 18px 0 8px; }}
+.uc-ex .stage:first-child {{ margin-top: 0; }}
+.uc-ex .post {{ font-family: {SERIF}; font-size: 17px; line-height: 1.55; color: {INK}; }}
+.uc-ex .post small {{ display:block; font-family: {SANS}; font-size: 12px; color: {MUTED}; margin-top: 6px; }}
+.uc-tags {{ display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }}
+.uc-tag {{ background: {SOFT}; border-radius: 8px; padding: 10px 12px; }}
+.uc-tag span {{ display:block; font-size: 12px; color: {MUTED}; }}
+.uc-tag b {{ font-size: 16px; color: {INK}; }}
+.uc-ex .result {{ background: {INK}; color: {PAPER}; border-radius: 8px; padding: 12px 14px; font-size: 15px; }}
+.uc-ex .result b {{ color: #F2B49A; }}
+
+/* plain lists */
+.uc-list {{ margin: 6px 0 0; padding: 0; list-style: none; }}
+.uc-list li {{ padding: 12px 0; border-top: 1px solid {LINE}; font-size: 16px; line-height: 1.5; }}
+.uc-list li b {{ font-family: {SERIF}; }}
+.uc-list li span {{ display:block; color: {MUTED}; font-size: 14px; }}
+.uc-agree {{ display:grid; grid-template-columns: 1fr auto; gap: 6px 16px; font-size: 15px; margin: 8px 0 6px; }}
+.uc-agree b {{ font-family: {SERIF}; font-size: 18px; text-align: right; font-variant-numeric: tabular-nums; }}
+.uc-alt {{ display:grid; grid-template-columns: minmax(0,1fr) 120px 28px; align-items:center; gap: 10px; font-size: 15px; padding: 6px 0; }}
+.uc-alt .track {{ height: 10px; background: {SOFT}; border-radius: 5px; overflow: hidden; }}
+.uc-alt .track > div {{ height: 100%; background: {ACCENT2}; }}
+.uc-alt b {{ text-align: right; font-variant-numeric: tabular-nums; }}
+
 /* streamlit widgets, calmed down */
 div[data-testid="stExpander"] {{ border: 0; border-top: 1px solid {LINE}; border-radius: 0; background: transparent; }}
 div[data-testid="stExpander"] details {{ border: 0 !important; }}
@@ -130,6 +194,9 @@ div[data-testid="stAlert"] > div {{ background: {SOFT} !important; color: {INK} 
   .uc-big {{ font-size: 84px; }} .uc-lead {{ font-size: 32px; }} .uc-pull {{ font-size: 21px; padding-left: 40px; }}
   .uc-pull::before {{ font-size: 84px; top: -22px; }}
   .uc-find {{ grid-template-columns: 1fr; gap: 6px; }} .uc-section h2 {{ font-size: 30px; }}
+  .uc-q {{ font-size: 32px; }} .uc-facts {{ grid-template-columns: repeat(2, 1fr); }}
+  .uc-node {{ grid-template-columns: 44px 1fr; }} .uc-node .k {{ grid-column: 2; text-align: left; }}
+  .uc-tags {{ grid-template-columns: 1fr; }} .uc-alt {{ grid-template-columns: minmax(0,1fr) 80px 28px; }}
 }}
 </style>
 """
