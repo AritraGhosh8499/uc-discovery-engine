@@ -210,7 +210,7 @@ def badge(t):
 
 c3 = run.get("3_discover", {}).get("stats", {})
 html(f'<div class="sec"><div class="step">Step 3 · Find the themes</div><h2>The 12 themes</h2>'
-     '<div class="grid wide" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin-bottom:26px">'
+     '<div class="grid wide" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:26px">'
      f'<div class="part"><b>1 · The AI sorts posts into piles</b><p>{c3.get("sample_size", 300)} sample posts went into a tool '
      f'called BERTopic, which puts posts that mean similar things together (e.g. all “the pro never showed up” posts). '
      f'It made {c3.get("bertopic_clusters", 13)} piles.</p></div>'
