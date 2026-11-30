@@ -135,7 +135,8 @@ function stageHtml(k, p, t) {
     return '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><button class="btn" onclick="openF(-1)">← All findings</button><b style="font-size:15px">' + esc(c0[1]) + '</b><span class="hint">' + L.length + (tot > L.length ? ' of ' + tot : '') + ' posts · people who left first</span></div>' +
       '<div class="reader" style="flex:1">' + L.map(function (q) { return '<div class="post">' + (q.g ? '<div style="font-size:11px;font-weight:700;color:#8E3A20;margin-bottom:3px">' + esc(q.g) + '</div>' : '') + '“' + esc(q.t) + '”<small>' + (SRCN[q.s] || q.s) + (q.l ? ' · this person stopped using the app' : '') + '</small></div>'; }).join('') + '</div>'; }
   var shown = t >= END ? NC : Math.max(0, Math.min(NC, Math.floor((t - 8 * STEP) / CARD) + 1));
-  return '<div class="cards">' + C.map(function (c, i) {
+  var cta = shown >= NC ? '<div onclick="explore()" style="cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#111;color:#FFF;border-radius:12px;padding:10px 14px"><span><b>Curious how we got here?</b> <span style="color:#CCC">Every step, the maths, the bias checks and the raw numbers.</span></span><span style="font-weight:800;white-space:nowrap">Explore in detail ↓</span></div>' : '';
+  return cta + '<div class="cards">' + C.map(function (c, i) {
     if (i >= shown) return '<div class="ic wait"><div class="q" style="visibility:' + (S.showQ ? 'visible' : 'hidden') + '">' + c[0] + '</div><div class="b" style="color:#BBB">Waiting…</div></div>';
     var dark = c[4] === '#111';
     var nn = (FP[i] || []).length; return '<div class="ic' + (dark ? ' dark' : '') + '" onclick="openF(' + i + ')" style="cursor:pointer;' + (dark ? '' : 'background:' + c[4]) + '"><div class="q" style="display:' + (S.showQ ? 'block' : 'none') + '">' + c[0] + '</div><div class="h">' + esc(c[1]) + '</div><div class="k">' + esc(c[2]) + '</div><div class="b">' + esc(c[3]) + '</div><div style="font-size:12px;font-weight:700;margin-top:4px;color:' + (dark ? '#F0A58A' : '#1F5C8B') + '">Read the ' + nn + ' posts →</div></div>'; }).join('') + '</div>';
@@ -156,6 +157,7 @@ function view() {
     '<button class="btn" onclick="toggle()"' + (t < 0 || done ? ' disabled' : '') + '>' + (S.playing ? '❚❚ Pause' : '▶ Play') + '</button>' +
     '<button class="btn" onclick="next()"' + (done ? ' disabled' : '') + '>Next →</button>' +
     '<button class="btn" onclick="tq()">' + (S.showQ ? 'Hide questions' : 'Show questions') + '</button>' +
+    '<button class="btn" onclick="explore()" style="border-color:#C2502E;color:#C2502E">Explore in detail ↓</button>' +
     '<button class="btn main" onclick="start()">' + (t < 0 ? '▶ Start' : '↺ Replay') + '</button></div></div>' +
     '<div class="body"><div class="rail">' + rail + '</div><div class="main">' +
     '<div class="hd"><div><div class="sn">' + (k ? 'Step ' + k + ' of 9' : 'Not started') + '</div><div class="tt">' + (cur ? cur[0] : 'Ready to run') + '</div></div>' + (w ? '<span class="who" style="background:' + w[2] + ';color:' + w[1] + '">' + w[0] + '</span>' : '') + '</div>' +
@@ -181,6 +183,7 @@ var root = document.getElementById('root');
 function render() {
   var tmp = document.createElement('div'); tmp.innerHTML = view();
   if (!root.firstChild) root.appendChild(tmp.firstChild); else morph(root.firstChild, tmp.firstChild);
+  fit();
 }
 function stop() { if (timer) clearInterval(timer); timer = null; S.playing = false; }
 function play() { if (timer) clearInterval(timer); S.playing = true; timer = setInterval(function () { S.t++; if (S.t >= END) { S.t = END; stop(); } render(); }, 100); }
@@ -191,6 +194,21 @@ function next() { var k = stageOf(S.t); go(Math.min(9, k + 1)); }
 function back() { var k = stageOf(S.t); go(Math.max(1, k - 1)); }
 function pick(i) { S.sel = i; render(); }
 function openF(i) { S.open = i; render(); }
+function explore() {
+  try {
+    var d = window.parent.document;
+    var btn = Array.prototype.slice.call(d.querySelectorAll('button')).filter(function (x) { return /Explore in detail/.test(x.innerText); })[0];
+    if (btn) btn.click();
+    var go = function () { var g = d.querySelector('.gate'); if (g) g.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+    setTimeout(go, 300); setTimeout(go, 1500);
+  } catch (e) { }
+}
+function fit() {
+  var a = document.querySelector('.app'); if (!a) return;
+  var z = Math.max(1, Math.min(window.innerWidth / 1150, window.innerHeight / 640, 1.7));
+  a.style.zoom = z; a.style.height = (window.innerHeight / z) + 'px'; a.style.minHeight = '0';
+}
+window.addEventListener('resize', fit);
 function tq() { S.showQ = !S.showQ; render(); }
 render();
 </script></body></html>

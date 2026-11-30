@@ -158,6 +158,8 @@ details .subs{padding:4px 0 14px 18px}
 .ans{font-size:17px;font-weight:600;border-left:4px solid #C2502E;padding:2px 0 2px 12px;margin:0 0 14px;max-width:900px}
 .foot{margin-top:40px;font-size:13px;color:#888;border-top:1px solid #EEE;padding-top:14px}
 .stTabs [data-baseweb="tab"]{font-size:16px;font-weight:600}
+@media (min-width:1500px){.sec,.gate,.warn,.foot{zoom:1.15}}
+@media (min-width:1800px){.sec,.gate,.warn,.foot{zoom:1.25}}
 @media (max-width:700px){.hero h1{font-size:32px}.sec h2{font-size:26px}.row{grid-template-columns:minmax(0,1fr) 60px}.row .trk{display:none}
  .rk{grid-template-columns:24px minmax(0,1fr) 54px}.rk .trk{display:none}.subr{grid-template-columns:minmax(0,1fr) 90px}.subr .trk{display:none}.arrow{display:none}}
 </style>""")
