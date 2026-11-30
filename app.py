@@ -101,7 +101,10 @@ def n(x):
 
 html("""<style>
 .block-container{max-width:1240px!important;padding-top:.8rem;padding-bottom:4rem}
-.block-container{max-width:1400px!important;padding-top:.5rem!important}
+.block-container{max-width:100%!important;padding:.4rem 1.2rem 4rem!important}
+div[data-testid="stElementContainer"]:has(> iframe[data-testid="stIFrame"]){height:calc(100vh - 14px)!important;flex:0 0 calc(100vh - 14px)!important;min-height:600px}
+iframe[data-testid="stIFrame"]{height:calc(100vh - 14px)!important;min-height:600px}
+.sec,.warn,.foot,.gate,div[data-testid="stHorizontalBlock"],.stTabs,div[data-testid="stTextInput"],div[data-testid="stDataFrame"]{max-width:1240px;margin-left:auto!important;margin-right:auto!important}
 header[data-testid="stHeader"]{display:none}
 h1,h2,h3{letter-spacing:-.01em}
 .top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #EAEAEA;padding:6px 0 14px;margin-bottom:28px}
@@ -169,7 +172,7 @@ FOOT = ('<div class="foot">Built from public posts only: Google Play, App Store,
      '<a href="https://github.com/AritraGhosh8499/uc-discovery-engine">GitHub</a>.</div>')
 
 # ------------------------------------------------------------------ explore gate
-html('<div style="margin-top:36px;border-top:1px solid #EAEAEA;padding-top:22px"><div class="step">Want the proof?</div>'
+html('<div class="gate" style="margin-top:36px;border-top:1px solid #EAEAEA;padding-top:22px"><div class="step">Want the proof?</div>'
      '<h2 style="font-size:26px;font-weight:800;margin:0 0 6px">Explore in detail</h2>'
      '<p class="lead" style="margin-bottom:10px">Every step with its numbers: sources, cleaning, the 12 themes, the scoring maths, '
      'rankings with sub-reasons, the bias checks, the AI accuracy check, and answers to all 8 questions.</p></div>')
