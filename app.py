@@ -150,6 +150,7 @@ details .subs{padding:4px 0 14px 18px}
 .warn{border:2px solid #C62828;background:#FDECEC;color:#8E1B1B;border-radius:16px;padding:20px 24px;margin-top:56px}
 .warn h3{color:#B71C1C;margin:0 0 8px;font-size:22px}
 .warn p{margin:6px 0;font-size:15px;line-height:1.55;color:#7A1A1A}
+.ans{font-size:17px;font-weight:600;border-left:4px solid #C2502E;padding:2px 0 2px 12px;margin:0 0 14px;max-width:900px}
 .foot{margin-top:40px;font-size:13px;color:#888;border-top:1px solid #EEE;padding-top:14px}
 .stTabs [data-baseweb="tab"]{font-size:16px;font-weight:600}
 @media (max-width:700px){.hero h1{font-size:32px}.sec h2{font-size:26px}.row{grid-template-columns:minmax(0,1fr) 60px}.row .trk{display:none}
@@ -170,15 +171,23 @@ n_vid = len(where.get("youtube", {}))
 detail = {"play_store": "Newest + most relevant reviews", "app_store": "Most recent + most helpful reviews",
           "reddit": f"{n_sub} city and India communities", "youtube": f"Comments on {n_vid} home-service videos"}
 html(f'<div class="sec"><div class="step">Step 1 · Collect</div><h2>{n(c2.get("raw_total", sum(by.values())))} public posts collected</h2>'
+     '<div class="ans">In one line: four public sources, each a different kind of customer voice.</div>'
      '<p class="lead">Four public sources, no logins, no private pages. Each source gives a different kind of voice: '
      'app reviews from current users, community posts from people choosing a provider, and comments under videos.</p>'
      '<div class="grid">' + "".join(
          f'<div><div class="tile" style="background:{SRC[s][2]}"><div class="big">{n(by.get(s, 0))}</div>'
          f'<div class="sm">posts</div></div><div class="cap">{SRC[s][0]}<small>{detail[s]}</small></div></div>'
-         for s in ["play_store", "app_store", "reddit", "youtube"]) + '</div></div>')
+         for s in ["play_store", "app_store", "reddit", "youtube"]) + '</div>'
+     '<div class="card" style="margin-top:20px;background:#F7F7F7;border:none"><b>Sources we couldn’t use yet, and why</b>'
+     '<ul style="font-size:15px;line-height:1.6;padding-left:18px;margin:8px 0 0">'
+     '<li><b>Trustpilot:</b> its site rules (robots.txt) don’t allow automated collection, so we respected that.</li>'
+     '<li><b>X and Instagram:</b> reading posts needs a login or a paid API, and the brief allows public sources only.</li>'
+     '<li><b>A consumer complaint forum and the company’s shareholder letters and earnings calls:</b> planned next.</li>'
+     '</ul></div></div>')
 
 # ------------------------------------------------------------------ 2 clean
 html(f'<div class="sec"><div class="step">Step 2 · Clean</div><h2>{n(c2.get("clean_total", 0))} clean posts</h2>'
+     '<div class="ans">In one line: copies and spam are removed and personal details hidden, so counts are honest and safe.</div>'
      f'<p class="lead">Copies and junk would inflate the counts, and personal details must never be stored. '
      f'Phone numbers, emails and usernames were hidden in {n(c2.get("masked_pii_posts", 0))} posts.</p>'
      '<div class="flow">'
@@ -210,6 +219,7 @@ def badge(t):
 
 c3 = run.get("3_discover", {}).get("stats", {})
 html(f'<div class="sec"><div class="step">Step 3 · Find the themes</div><h2>The 12 themes</h2>'
+     '<div class="ans">In one line: AI suggested the themes from a sample of posts, and a person made the final call.</div>'
      f'<p class="lead"><b>Posts used:</b> {c3.get("sample_size", 300)} posts, sampled from the {n(c2.get("clean_total", 0))} clean posts '
      '(' + ", ".join(f'{SRC[k][0]} {v}' for k, v in c3.get("sample_by_source", {}).items() if k in SRC) + ').<br>'
      f'<b>What the AI found:</b> BERTopic (with the paraphrase-multilingual-MiniLM model) grouped '
@@ -236,6 +246,7 @@ if len(L) and "theme" in L:
     v = pd.Series("B_no_complaint", index=lab.index).mask(lab.tone == "negative", "A_bad_experience").mask(w, "C_who_do_i_call")
     picked = v.value_counts().to_dict()
 html(f'<div class="sec"><div class="step">Step 4 · Read the mood</div><h2>Three lenses, from two AI models</h2>'
+     '<div class="ans">In one line: posts are split by mood into three lenses, so complaints can’t drown out everyone else.</div>'
      f'<p class="lead">Unhappy people post far more than happy ones, and people who quietly leave post nothing. So instead of '
      f'one pile, posts are split into three lenses that are scored separately.</p>'
      '<div class="card"><b style="font-size:17px">Model 1 · RoBERTa (cardiffnlp/twitter-xlm-roberta-base-sentiment)</b>'
@@ -259,6 +270,7 @@ html(f'<div class="sec"><div class="step">Step 4 · Read the mood</div><h2>Three
 # ------------------------------------------------------------------ 5 maths
 a = next((r for r in scores.get("per_view", {}).get("A_bad_experience", []) if r["theme"] == "trust_broken"), None)
 html('<div class="sec"><div class="step">Step 5 · Score</div><h2>How the score works</h2>'
+     '<div class="ans">In one line: a problem ranks high only if it is common, serious and tied to people leaving.</div>'
      '<p class="lead">Counting complaints only says what annoys people. The score asks a sharper question: '
      'which problem is common, serious, <i>and</i> shows up among people who actually stopped using the app?</p>'
      '<div class="formula">Score = How often × How serious × Link to leaving '
@@ -280,6 +292,7 @@ html('<div class="sec"><div class="step">Step 5 · Score</div><h2>How the score 
 
 # ------------------------------------------------------------------ 6 ranked themes per lens, with sub-reasons
 html('<div class="sec"><div class="step">Step 6 · Rank</div><h2>Ranked: what to fix, mood by mood</h2>'
+     '<div class="ans">In one line: each lens gets its own ranking, and you can open a theme to see its specific reasons.</div>'
      f'<p class="lead">An LLM ({esc(c6.get("model", "groq:openai/gpt-oss-20b").split(":")[-1])}) read each post and filled a '
      '14-field form (theme, did they come back, who they used instead, service, city, reason in their own words). '
      'Within each lens the themes are ranked by score, highest first. Click a theme marked ▸ to see its sub-reasons: '
@@ -321,17 +334,53 @@ for tab, k in zip(tabs, LENS):
         html("".join(out) or '<p class="hint">No posts in this lens yet.</p>')
 html('</div>')
 
+# ------------------------------------------------------------------ the two biases
+neg_share = tone.get("negative", 0) / tt
+ps = sum(picked.values()) or 1
+rlk = scores.get("repeat_link", {})
+cs_ = scores.get("churn_share", {})
+t5 = {x["theme"]: x["posts"] for x in scores.get("top5", [])}
+html('<div class="sec"><div class="step">Bias check</div><h2>How we handle the two biases</h2>'
+     '<div class="ans">In one line: we count who left, not who shouted, and we look for quiet leavers where they still leave a trace.</div>'
+     '<div class="grid wide" style="grid-template-columns:repeat(auto-fit,minmax(340px,1fr))">'
+     '<div class="card"><div style="font-size:19px;font-weight:700">Bias 1 · Unhappy people post more</div>'
+     f'<p class="hint" style="margin:4px 0 10px">{neg_share * 100:.0f}% of the clean posts are complaints. If we just counted, '
+     '“what annoys people” would pass for “why people leave”.</p>'
+     '<ul style="font-size:15px;line-height:1.6;padding-left:18px;margin:0">'
+     f'<li><b>Pick fairly:</b> the posts the AI tagged were split about a third per lens, so complaints fell from '
+     f'{neg_share * 100:.0f}% to {100 * picked.get("A_bad_experience", 0) / ps:.0f}%.</li>'
+     '<li><b>Separate rankings:</b> each lens is ranked on its own (Step 6), so one group can’t crowd out another.</li>'
+     f'<li><b>Count who left, not who shouted:</b> App &amp; support has the most posts ({t5.get("app_and_support_issues", 83)}), '
+     f'but Trust broken is {rlk.get("trust_broken", 3):.1f}× more common among leavers (vs {rlk.get("app_and_support_issues", 1.3):.1f}×), '
+     'so Trust broken ranks #1.</li>'
+     '<li><b>Shrink loud sources:</b> a Play Store post counts 0.76, a YouTube comment 2.16, so no one site sets the answer.</li></ul></div>'
+     '<div class="card"><div style="font-size:19px;font-weight:700">Bias 2 · People who quietly leave post nothing</div>'
+     '<p class="hint" style="margin:4px 0 10px">We can’t read silence, so we look where quiet leavers still leave a trace, '
+     'and test the rest in person.</p>'
+     '<ul style="font-size:15px;line-height:1.6;padding-left:18px;margin:0">'
+     f'<li><b>“Who should I call?” posts:</b> {n(vs.get("C_who_do_i_call", 0))} people asking their community for a provider, '
+     'mostly without complaining. Each is a repeat booking the app could have won.</li>'
+     '<li><b>Ideas kept to test:</b> four quiet reasons (need is rare, forgot the app, went direct to the pro, a friend '
+     'recommended someone) stay on the list even with few posts.</li>'
+     '<li><b>Part 2 interviews:</b> these quiet reasons are tested directly with customers who stopped booking.</li></ul></div></div>'
+     '<div class="card" style="margin-top:18px;border:2px dashed #C2502E"><b>Known weak spot:</b> '
+     f'when the three lenses are merged into one list, each counts by its share of people who left: '
+     f'“Something went wrong” {cs_.get("A_bad_experience", 0) * 100:.0f}%, “Who to call” {cs_.get("C_who_do_i_call", 0) * 100:.0f}%, '
+     f'“Nothing went wrong” {cs_.get("B_no_complaint", 0) * 100:.0f}%. So the merged list still leans toward complaints. '
+     'That is why this page shows each lens separately.</div></div>')
+
 # ------------------------------------------------------------------ 7 insights
 CATN = {"ac_appliance_repair": "AC & appliance repair", "cleaning": "cleaning", "water_purifier": "water purifiers",
         "home_other": "other home services", "salon_women": "salon at home", "electrical": "electrician jobs",
         "plumbing": "plumbing", "app_general": "the app itself", "painting": "painting", "carpentry": "carpentry"}
 ALTN = {"local_provider": "a local provider", "other_platform": "another app", "neighbour_referral": "a neighbour's pick",
         "direct_to_same_professional": "the same pro, directly", "whatsapp_society_group": "a WhatsApp or society group"}
-html('<div class="sec"><div class="step">Step 7 · Insights</div><h2>What the numbers say</h2>'
-     '<p class="lead">The top three things to fix, each built from the ranking, the sub-reasons, the service most '
-     'affected, where people go instead, and a customer’s own words.</p>')
 top = [r["theme"] for r in scores.get("per_view", {}).get("A_bad_experience", [])
        if r["theme"] not in ("other", "positive_experience_loyalty") and not r.get("out_of_scope")][:3]
+html('<div class="sec"><div class="step">Step 7 · Opportunities</div><h2>Top 3 opportunities to raise repeat bookings</h2>'
+     + (f'<div class="ans">In one line: the three biggest opportunities are {esc(pname(top[0]))}, {esc(pname(top[1]))} and {esc(pname(top[2]))}.</div>' if len(top) == 3 else '') +
+     '<p class="lead">Each opportunity is sized and compared using the score: how many posts, how many of those people left, and how strongly it is tied to leaving. Each card also shows the biggest sub-reason, the service most '
+     'affected, where people go instead, and a customer’s own words.</p>')
 ins = []
 for i, t in enumerate(top, 1):
     g = S[S.theme == t]
@@ -346,7 +395,10 @@ for i, t in enumerate(top, 1):
         q = qs if len(qs[qs.text.str.len().between(60, 400)]) else q
     q = q[q.text.str.len().between(60, 400)].sort_values("severity", ascending=False)
     quote = q.iloc[0] if len(q) else None
+    rl = scores.get("repeat_link", {}).get(t)
     bits = [f'<b>{len(g)} posts</b>, {len(left)} from people who stopped using the app']
+    if rl:
+        bits.append(f'<b>{rl:.1f}×</b> more common among people who left')
     if len(sg):
         bits.append(f'biggest sub-reason: <b>{esc(SUBS[t][sg.index[0]][0].lower())}</b> ({int(sg.iloc[0])} posts)')
     if len(cat):
@@ -361,7 +413,7 @@ for i, t in enumerate(top, 1):
               f'margin-top:12px">“{esc(txt)}”<div class="hint" style="font-style:normal;margin-top:4px">'
               f'{esc(SRC.get(quote.source, (quote.source,))[0])}</div></div>')
     ins.append(f'<div class="card" style="background:{TILE.get(t, "#F7F7F7")};border:none">'
-               f'<div style="font-size:13px;font-weight:700;color:#555">#{i} THING TO FIX</div>'
+               f'<div style="font-size:13px;font-weight:700;color:#555">#{i} OPPORTUNITY</div>'
                f'<div style="font-size:24px;font-weight:800;margin:4px 0 8px">{esc(pname(t))}</div>'
                f'<p style="margin:0;font-size:15px;line-height:1.55">' + " · ".join(bits) + f'.</p>{qt}</div>')
 html('<div class="grid wide" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">' + "".join(ins) + '</div></div>')
@@ -387,6 +439,7 @@ crows = "".join(
     f'<p class="hint">Why: {esc(str(c.why)[:200])}{"…" if len(str(c.why)) > 200 else ""}</p></div>'
     for c in corr.itertuples())
 html(f'<div class="sec"><div class="step">Step 8 · Check the AI</div><h2>Can you trust it?</h2>'
+     f'<div class="ans">In one line: the AI matched a person on {gold.get("overall", 0) * 100:.0f}% of answers, and every mistake we fixed is logged.</div>'
      f'<p class="lead">Three checks: a person tagged {gold.get("n_items", 20)} posts blind and compared with the AI; a second, '
      'non-AI method (BERTopic) was compared with the AI’s themes; and every mistake we found and fixed is logged.</p>'
      '<div class="grid wide" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">'
@@ -439,6 +492,7 @@ def qpanel(no, q, ans, body, base_n, base_txt):
 
 
 html('<div class="sec"><div class="step">Step 9 · Answers</div><h2>Answers to the brief’s 8 questions</h2>'
+     '<div class="ans">In one line: each question gets a chart and a plain answer, and thin answers are flagged for interviews.</div>'
      '<p class="lead">Each panel answers one question from the brief with the tagged posts. Where fewer than 20 posts '
      'speak to a question, the panel says so: those answers are leads for the Part 2 interviews, not findings.</p>')
 if len(S):
