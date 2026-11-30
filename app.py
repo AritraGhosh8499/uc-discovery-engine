@@ -341,6 +341,9 @@ for i, t in enumerate(top, 1):
     cat = g.category[~g.category.isin(["unknown", None])].value_counts()
     alt = g.alternative_used[g.alternative_used.isin(list(ALTN))].value_counts()
     q = (left if len(left) else g)
+    if len(sg):  # prefer a quote that shows the biggest sub-reason
+        qs = q[q.id.isin(SUB[(SUB.theme == t) & (SUB.sub_reason == sg.index[0])].id)]
+        q = qs if len(qs[qs.text.str.len().between(60, 400)]) else q
     q = q[q.text.str.len().between(60, 400)].sort_values("severity", ascending=False)
     quote = q.iloc[0] if len(q) else None
     bits = [f'<b>{len(g)} posts</b>, {len(left)} from people who stopped using the app']
@@ -374,8 +377,11 @@ bars = "".join(
     f'<div class="ct">{v * 100:.0f}%</div></div>' for k, v in sorted(pf.items(), key=lambda kv: -kv[1]))
 corr = pd.read_csv(D / "corrections.csv") if (D / "corrections.csv").exists() else pd.DataFrame()
 STEPN = {"3a_discover": "Finding themes", "3b_label": "Tagging", "7_score": "Scoring"}
+FIXN = {"quote_1/quote_2 (themes 9-12)": "AI invented example quotes", "quote_1/quote_2 (other)": "AI invented example quotes",
+        "driver_type": "Wrong theme types", "theme": "Three themes merged", "wdic (who do I call?)": "“Who do I call?” detector too strict",
+        "repeat_link formula": "Link-to-leaving maths replaced"}
 crows = "".join(
-    f'<div class="part"><b>{esc(STEPN.get(c.stage, c.stage))} · {esc(c.field)}</b>'
+    f'<div class="part"><b>{esc(STEPN.get(c.stage, c.stage))} · {esc(FIXN.get(c.field, c.field))}</b>'
     f'<p><b>AI:</b> {esc(str(c.ai_value)[:150])}{"…" if len(str(c.ai_value)) > 150 else ""}</p>'
     f'<p><b>Fixed:</b> {esc(str(c.corrected_value)[:150])}{"…" if len(str(c.corrected_value)) > 150 else ""}</p>'
     f'<p class="hint">Why: {esc(str(c.why)[:200])}{"…" if len(str(c.why)) > 200 else ""}</p></div>'
