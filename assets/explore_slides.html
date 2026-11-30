@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Explore in detail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#FFF;font-family:Inter,system-ui,sans-serif;color:#111;overflow:hidden}
+.app{display:flex;flex-direction:column;border:1px solid #EAEAEA;border-radius:16px;overflow:hidden;background:#FFF}
+.top{display:flex;align-items:center;gap:18px;padding:14px 26px;border-bottom:1px solid #F0F0F0}
+.top .brand{font-weight:800;font-size:16px;white-space:nowrap}
+.top .brand span{font-weight:500;color:#888;margin-left:8px}
+.dots{display:flex;gap:6px;flex:1;justify-content:center;flex-wrap:wrap}
+.dot{width:10px;height:10px;border-radius:50%;background:#E3E3E3;cursor:pointer;transition:all .3s;border:none;padding:0}
+.dot.done{background:#999}.dot.on{background:#C2502E;width:26px;border-radius:6px}
+.cnt{font-size:14px;color:#777;font-weight:600;white-space:nowrap}
+.stage{flex:1;overflow-y:auto;overflow-x:hidden;position:relative}
+.inner{max-width:1120px;margin:0 auto;padding:26px 36px 30px}
+.inner.in-r{animation:inR .45s cubic-bezier(.2,.8,.2,1) both}.inner.in-l{animation:inL .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes inR{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
+@keyframes inL{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 26px;border-top:1px solid #F0F0F0;background:#FFF}
+.btn{font:inherit;font-size:16px;font-weight:700;border-radius:12px;padding:11px 22px;border:1px solid #DDD;background:#FFF;color:#111;cursor:pointer}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.pri{background:#111;color:#FFF;border-color:#111}
+.btn.pri:not(:disabled){animation:nudge 2.6s ease-in-out 2.5s infinite}
+@keyframes nudge{0%,80%,100%{transform:none}88%{transform:translateX(5px)}94%{transform:translateX(-2px)}}
+.keys{font-size:13px;color:#999}
+.narrow .bar{grid-template-columns:minmax(0,170px) minmax(0,1fr) 50px}
+.wide-ct .bar{grid-template-columns:150px minmax(0,1fr) 84px!important}
+.kick{font-size:13px;font-weight:700;color:#C2502E;letter-spacing:.07em;text-transform:uppercase;margin-bottom:6px}
+.q{font-size:16px;color:#777;margin:0 0 6px}
+h2{font-size:34px;font-weight:800;line-height:1.15;margin:0 0 8px;letter-spacing:-.015em}
+h2 b{color:#C2502E}
+.sub{font-size:17px;color:#444;line-height:1.5;margin:0 0 20px;max-width:900px}
+.proof{font-size:12px;font-weight:800;letter-spacing:.08em;color:#999;text-transform:uppercase;margin:0 0 8px}
+.base{font-size:14px;color:#777;margin-top:12px}
+.thin{font-size:12px;font-weight:700;background:#FFF3CD;color:#7A5B00;border-radius:999px;padding:3px 10px;margin-left:8px;vertical-align:middle}
+.card{border:1px solid #E8E8E8;border-radius:16px;padding:18px 20px;background:#FFF}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.g6{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.tile{border-radius:16px;padding:18px;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end}
+.tile .big{font-size:42px;font-weight:800;line-height:1}
+.tile .nm{font-size:17px;font-weight:700;margin-top:8px}.tile .wh{font-size:13.5px;color:#444;margin-top:3px;line-height:1.4}
+.pop{animation:pop .55s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.7) translateY(14px)}to{opacity:1;transform:none}}
+.rise{animation:rise .6s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.bar{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr) 64px;gap:12px;align-items:center;padding:7px 0;font-size:15.5px}
+.bar .nm{font-weight:500}.bar .ct{text-align:right;font-weight:700}
+.trk{height:14px;background:#F2F2F2;border-radius:7px;overflow:hidden}
+.trk>div{height:100%;width:0;border-radius:7px;background:#111;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.trk.acc>div{background:#C2502E}.trk.grn>div{background:#4E9A5B}.trk.gry>div{background:#BBB}
+ul.clean{margin:8px 0 0;padding-left:18px;font-size:15.5px;line-height:1.6}
+.chip{display:inline-block;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;margin:4px 6px 0 0}
+/* cover */
+.pipe{position:relative;display:flex;justify-content:space-between;margin:46px 10px 10px}
+.pipe:before{content:"";position:absolute;left:20px;right:20px;top:19px;height:3px;background:#EEE}
+.pipe .run{position:absolute;top:13px;left:20px;width:15px;height:15px;border-radius:50%;background:#C2502E;box-shadow:0 0 0 6px rgba(194,80,46,.18);animation:run 5s ease-in-out infinite}
+@keyframes run{0%{left:20px}90%,100%{left:calc(100% - 35px)}}
+.node{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;width:90px;text-align:center;font-size:13.5px;font-weight:600}
+.node i{width:40px;height:40px;border-radius:50%;background:#FFF;border:2px solid #111;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;margin-bottom:8px}
+/* clean */
+.strip{display:flex;height:58px;border-radius:14px;overflow:hidden;margin:18px 0 8px}
+.strip>div{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;transition:all 1s cubic-bezier(.6,0,.2,1)}
+.flowrow{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+.fb{flex:1;border:1px solid #E5E5E5;border-radius:14px;padding:14px 16px}
+.fb b{display:block;font-size:30px;font-weight:800}.fb span{font-size:14px;color:#555}
+.fb.minus b{color:#B23A1E}.fb.dark{background:#111;color:#FFF;border-color:#111}.fb.dark span{color:#DDD}
+.arw{display:flex;align-items:center;color:#AAA;font-size:22px}
+/* themes */
+.dotbox{position:relative;height:290px;border-radius:16px;background:#FAFAFA;overflow:hidden}
+.pd{position:absolute;width:7px;height:7px;border-radius:50%;left:0;top:0;transition:transform 1.6s cubic-bezier(.5,0,.2,1),background .8s}
+.funnel{display:flex;flex-direction:column;gap:10px}
+.fn{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid #F0F0F0;padding:8px 0}
+.fn b{font-size:30px;font-weight:800;min-width:70px}.fn span{font-size:15px;color:#444}
+.tt{border-radius:12px;padding:10px 12px;min-height:96px;position:relative}
+.tt b{font-size:24px;font-weight:800;display:block}.tt div{font-size:13px;font-weight:600;line-height:1.25;margin-top:4px}
+.tt em{position:absolute;top:8px;right:8px;font-style:normal;font-size:10px;font-weight:700;background:rgba(255,255,255,.85);border-radius:999px;padding:2px 7px}
+/* mood */
+.tone{display:flex;height:52px;border-radius:12px;overflow:hidden;font-size:14px;font-weight:700}
+.tone>div{width:0;display:flex;align-items:center;padding-left:12px;white-space:nowrap;overflow:hidden;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.bucket{border-radius:16px;padding:16px;position:relative;overflow:hidden;min-height:200px;display:flex;flex-direction:column;justify-content:flex-end}
+.fall{position:absolute;width:8px;height:8px;border-radius:50%;background:rgba(0,0,0,.35);top:-10px;animation:fall 2.4s ease-in infinite}
+@keyframes fall{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(150px);opacity:0}}
+/* score */
+.formula{font-size:24px;font-weight:800;background:#F7F7F7;border-radius:14px;padding:18px 22px;margin:0 0 16px}
+.formula span{display:inline-block;padding:2px 10px;border-radius:8px;animation:hl 4.5s infinite}
+.formula span:nth-of-type(2){animation-delay:1.5s}.formula span:nth-of-type(3){animation-delay:3s}
+@keyframes hl{0%,30%{background:#F6DDD3}34%,100%{background:transparent}}
+.ex{background:#111;color:#FFF;border-radius:16px;padding:22px 26px;margin-top:16px}
+.ex .eq{font-size:40px;font-weight:800;margin:6px 0;display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.ex .eq .op{color:#888;font-weight:500}.ex .eq .res{color:#F4A585}
+.ex p{margin:6px 0 0;font-size:15px;color:#DDD;line-height:1.55}
+.part b{font-size:17px}.part p{font-size:14.5px;color:#444;margin:6px 0 0;line-height:1.5}
+/* rank */
+.tabs{display:flex;gap:8px;margin:6px 0 12px;flex-wrap:wrap}
+.tab{font:inherit;font-size:15px;font-weight:700;border-radius:999px;padding:8px 16px;border:1px solid #DDD;background:#FFF;cursor:pointer}
+.tab.on{background:#111;color:#FFF;border-color:#111}
+.rk{display:grid;grid-template-columns:30px minmax(0,250px) minmax(0,1fr) 60px;gap:10px;align-items:center;padding:8px 6px;border-bottom:1px solid #F2F2F2;font-size:15.5px;border-radius:8px}
+.rk.click{cursor:pointer}.rk.click:hover{background:#FAF6F4}
+.rk .no{font-weight:800;color:#999}.rk .sc{text-align:right;font-weight:800}
+.rk .meta{grid-column:2/5;font-size:13px;color:#777;margin-top:-3px}
+.rk.first .trk>div{background:#C2502E}.rk.grey{color:#999}.rk.grey .trk>div{background:#CCC}
+.subs{padding:4px 0 10px 40px;display:none}.subs.open{display:block;animation:rise .4s ease both}
+.subr{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr) 120px;gap:12px;align-items:center;font-size:14px;color:#333;padding:4px 0}
+.subr .trk{height:9px}.subr .trk>div{background:#888}
+/* trust */
+.ring{width:170px;height:170px;position:relative;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:16}
+.ring .fg{stroke:#C2502E;stroke-linecap:round;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)}
+.ring .lbl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .lbl b{font-size:40px;font-weight:800}.ring .lbl>span{font-size:13px;color:#777}
+.fix{border:1px solid #E8E8E8;border-radius:14px;padding:14px 16px;animation:flip .6s ease both;transform-origin:top}
+@keyframes flip{from{opacity:0;transform:perspective(600px) rotateX(-70deg)}to{opacity:1;transform:none}}
+.fix b{font-size:15.5px}.fix p{font-size:13.5px;margin:6px 0 0;line-height:1.45;color:#444}
+.fix .ai{color:#9A3A22}.fix .ok{color:#2F6B3A}
+/* opps */
+.opp{border-radius:16px;padding:20px;animation:slide .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes slide{from{opacity:0;transform:translateY(40px) rotate(-1.5deg)}to{opacity:1;transform:none}}
+.opp .no{font-size:13px;font-weight:800;color:#555}.opp .nm{font-size:24px;font-weight:800;margin:4px 0 10px}
+.opp .st{display:flex;gap:16px;margin-bottom:10px}.opp .st div b{display:block;font-size:28px;font-weight:800}.opp .st div span{font-size:12.5px;color:#444}
+.opp p{font-size:14.5px;line-height:1.5;margin:0}
+.quote{font-style:italic;font-size:14.5px;color:#333;border-left:3px solid rgba(0,0,0,.2);padding-left:12px;margin-top:12px;line-height:1.5}
+.quote small{display:block;font-style:normal;color:#666;margin-top:4px}
+/* q4 */
+.search{display:flex;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.search input{flex:1;min-width:220px;font:inherit;font-size:16px;padding:10px 14px;border-radius:12px;border:1px solid #DDD}
+.fl{font:inherit;font-size:14px;font-weight:600;border-radius:999px;padding:8px 14px;border:1px solid #DDD;background:#FFF;cursor:pointer}
+.fl.on{background:#111;color:#FFF;border-color:#111}
+.posts{max-height:330px;overflow-y:auto;border:1px solid #EEE;border-radius:14px}
+.post{display:grid;grid-template-columns:minmax(0,1fr) 110px 170px;gap:12px;padding:10px 14px;border-bottom:1px solid #F3F3F3;font-size:14.5px;align-items:center}
+.pill{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;text-align:center}
+.pill.Left{background:#F6DDD3;color:#8A2E16}.pill.Came{background:#DDF0D8;color:#2F6B3A}.pill.Not{background:#F0F0F0;color:#666}
+/* q6 */
+.side{border-radius:16px;padding:18px}
+.side .big{font-size:48px;font-weight:800;line-height:1}
+.drops{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0 12px;min-height:34px}
+.drops i{width:12px;height:12px;border-radius:50%;animation:pop .4s cubic-bezier(.2,1.4,.4,1) both}
+/* q8 */
+.need{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) 120px;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid #F3F3F3}
+.need .nm{font-weight:600;font-size:15px}.need .nm small{display:block;font-weight:400;color:#777;font-size:12.5px;margin-top:2px;line-height:1.35}
+.stack{height:16px;background:#F2F2F2;border-radius:8px;overflow:hidden;position:relative}
+.stack .all,.stack .lv{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:8px;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.stack .all{background:#CFCFCF}.stack .lv{background:#C2502E;transition-delay:.6s}
+/* warn */
+.warn{border:2px solid #C62828;background:#FDECEC;color:#7A1A1A;border-radius:16px;padding:20px 24px}
+.warn p{margin:8px 0;font-size:15px;line-height:1.55}
+.fun{display:flex;flex-direction:column;gap:8px;margin:6px 0 18px}
+.fun>div{display:flex;align-items:center;gap:14px}
+.fun .fbar{height:38px;border-radius:10px;background:#111;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center;padding-left:12px;color:#FFF;font-weight:800;white-space:nowrap}
+.fun span{font-size:14.5px;color:#444}
+.legend{display:flex;gap:16px;font-size:13px;color:#666;margin-top:6px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+@media (max-width:760px){.g2,.g3,.g4{grid-template-columns:1fr}.g6{grid-template-columns:repeat(2,1fr)}h2{font-size:26px}
+ .bar{grid-template-columns:minmax(0,1fr) 54px}.bar .trk{display:none}.post{grid-template-columns:1fr}.keys{display:none}}
+</style></head>
+<body>
+<div class="app" id="app">
+  <div class="top"><div class="brand">Explore in detail<span id="ttl"></span></div><div class="dots" id="dots"></div><div class="cnt" id="cnt"></div></div>
+  <div class="stage" id="stage"><div class="inner" id="inner"></div></div>
+  <div class="nav"><button class="btn" id="back" onclick="go(cur-1)">← Back</button><div class="keys">Tip: use the ← → keys</div><button class="btn pri" id="next" onclick="go(cur+1)">Next →</button></div>
+</div>
+<script>
+const D = __DATA__;
+const E = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const N = x => Number(x).toLocaleString('en-IN');
+const cu = (v, d = 0, dec = 0, suf = '', pre = '') => `<span data-n="${v}" data-d="${d}" data-dec="${dec}" data-suf="${suf}" data-pre="${pre}">${pre}0${suf}</span>`;
+const tr = (pct, d = 0, cls = '') => `<div class="trk ${cls}"><div data-w="${pct}" data-d="${d}"></div></div>`;
+const head = (k, crux, sub) => `<div class="kick">${k}</div><h2>${crux}</h2>${sub ? `<p class="sub">${sub}</p>` : ''}`;
+function bars(list, cls = '', d0 = 200, suf = '') {
+  const mx = Math.max(1, ...list.map(x => x[1]));
+  return list.map((x, i) => `<div class="bar"><div class="nm">${E(x[0])}</div>${tr(100 * x[1] / mx, d0 + i * 120, cls)}<div class="ct">${cu(x[1], d0 + i * 120, 0, suf)}</div></div>`).join('');
+}
+const firstFix = l => (l.rows.find(r => !r.grey) || {}).name || '';
+
+/* ---------------- the pages ---------------- */
+const P = [];
+P.push({t: 'Start', r: () => {
+  const st = ['Collect', 'Clean', 'Themes', 'Mood', 'Score', 'Rank', 'Bias check', 'Check the AI', 'Answers'];
+  return head('The proof behind the engine', 'How the engine reached its answers, <b>one step at a time</b>',
+    'Each page opens with the result in one line, then shows the numbers behind it. Click <b>Next</b> to move on, or jump with the dots above.')
+   + `<div class="pipe"><div class="run"></div>${st.map((s, i) => `<div class="node pop" style="animation-delay:${i * 90}ms"><i>${i + 1}</i>${s}</div>`).join('')}</div>`
+   + `<div class="g3" style="margin-top:40px">${[[N(D.collect.total), 'public posts collected'], [N(D.warn.sc), 'posts read closely and scored'], ['8', 'questions from the brief answered']]
+       .map((x, i) => `<div class="card rise" style="animation-delay:${700 + i * 150}ms"><div style="font-size:34px;font-weight:800">${x[0]}</div><div style="color:#555;font-size:15px">${x[1]}</div></div>`).join('')}</div>`;
+}});
+
+P.push({t: 'Collect', r: () => {
+  const c = D.collect;
+  return head('Step 1 · Collect', `<b>${N(c.total)}</b> public posts, from four sources`,
+    'Each source is a different kind of customer voice: app reviews from current users, community posts from people choosing a provider, and comments under videos. No logins, no private pages.')
+   + `<div class="g4">${c.src.map((s, i) => `<div class="tile pop" style="background:${s.bg};animation-delay:${i * 150}ms"><div class="big">${cu(s.n, i * 150)}</div><div class="nm">${E(s.name)}</div><div class="wh">${E(s.what)}</div></div>`).join('')}</div>`
+   + `<div class="card rise" style="margin-top:18px;background:#F7F7F7;border:none;animation-delay:800ms"><b>Sources we couldn’t use yet, and why</b><ul class="clean">
+      <li><b>Trustpilot:</b> its site rules (robots.txt) don’t allow automated collection, so we respected that.</li>
+      <li><b>X and Instagram:</b> reading posts needs a login or a paid API, and the brief allows public sources only.</li>
+      <li><b>A consumer complaint forum and the company’s shareholder letters:</b> planned next.</li></ul></div>`;
+}});
+
+P.push({t: 'Clean', r: () => {
+  const c = D.clean, tot = c.raw;
+  return head('Step 2 · Clean', `<b>${N(c.clean)}</b> clean posts left after removing copies and spam`,
+    `Copies and junk would inflate the counts, and personal details must never be stored. Phone numbers, emails and usernames were hidden in ${N(c.pii)} posts.`)
+   + `<div class="strip" id="strip"><div style="width:${100 * c.clean / tot}%;background:#111;color:#FFF" >${cu(c.clean, 1700)}&nbsp;clean</div>
+      <div class="cut" style="width:${100 * c.dup / tot}%;background:#F6DDD3;color:#8A2E16">−${N(c.dup)} copies</div>
+      <div class="cut" style="width:${100 * c.spam / tot}%;background:#F4E6C8;color:#7A5B00">−${N(c.spam)} spam</div></div>`
+   + `<div class="flowrow" style="margin-top:16px">
+      <div class="fb rise"><b>${N(c.raw)}</b><span>collected</span></div><div class="arw">→</div>
+      <div class="fb minus rise" style="animation-delay:.3s"><b>−${N(c.dup)}</b><span>duplicates removed</span></div><div class="arw">→</div>
+      <div class="fb minus rise" style="animation-delay:.6s"><b>−${N(c.spam)}</b><span>spam or empty removed</span></div><div class="arw">→</div>
+      <div class="fb dark rise" style="animation-delay:.9s"><b>${N(c.clean)}</b><span>clean posts</span></div></div>`
+   + `<div class="proof" style="margin-top:22px">Clean posts by source</div>${bars(c.by.map(x => [x[0], x[1]]), '', 900)}`;
+}, a: el => setTimeout(() => el.querySelectorAll('.cut').forEach(x => { x.style.width = '0%'; x.style.opacity = '0'; }), 1400)});
+
+P.push({t: 'Themes', r: () => {
+  const t = D.themes, top = t.cl.filter(x => !/^noise|^unnamed/i.test(x[0])).sort((a, b) => b[1] - a[1]).slice(0, 4);
+  return head('Step 3 · Find the themes', `<b>12 themes</b>: suggested by AI, decided by a person`,
+    `BERTopic grouped a sample of ${t.sample} posts by meaning, an AI named the groups, and Aritra reviewed the drafts: three overlapping themes merged into “Trust broken”, four quiet reasons kept as ideas to test, pricing marked out of scope.`)
+   + `<div class="g2" style="grid-template-columns:1.2fr 1fr"><div class="dotbox" id="dotbox"></div>
+      <div class="funnel">${[[t.sample, 'posts sampled from all four sources'], [t.clusters, 'groups found by BERTopic (plus ' + t.unclustered + ' that fit none)'], [t.drafts.length, 'draft themes named by the AI'], [12, 'themes kept after a person’s review']]
+        .map((x, i) => `<div class="fn rise" style="animation-delay:${400 + i * 550}ms"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}
+        <div class="rise" style="animation-delay:2.6s;font-size:13.5px;color:#666">Biggest groups: ${top.map(x => E(x[0]) + ' (' + x[1] + ')').join(' · ')}</div></div></div>`
+   + `<div class="g6" style="margin-top:16px">${t.tiles.map((x, i) => `<div class="tt pop" title="${E(x.what)}" style="background:${x.bg};animation-delay:${2800 + i * 70}ms">${x.badge !== 'Found in posts' ? `<em>${E(x.badge)}</em>` : ''}<b>${x.n}</b><div>${E(x.name)}</div></div>`).join('')}</div>`
+   + `<div class="base">Numbers on the tiles = posts with that theme among the ${N(D.warn.sc)} scored. Hover a tile for its meaning.</div>`;
+}, a: el => {
+  const box = el.querySelector('#dotbox'), t = D.themes, W = box.clientWidth, H = box.clientHeight;
+  const groups = t.cl.slice().sort((a, b) => b[1] - a[1]); const cols = 5, rows = 3;
+  const pal = ['#C2502E', '#3D6FB6', '#C69214', '#7B57A8', '#2F8A5F', '#B5487A', '#4E8FA0', '#8A6D3B', '#D06A4A', '#5868B0', '#9A9A3A', '#A85A5A', '#5A8A5A'];
+  const dots = [];
+  groups.forEach((g, gi) => { for (let k = 0; k < g[1]; k++) dots.push(gi); });
+  for (let k = 0; k < t.unclustered; k++) dots.push(-1);
+  dots.forEach(gi => {
+    const d = document.createElement('div'); d.className = 'pd'; d.style.background = '#BDBDBD';
+    d.style.transform = `translate(${Math.random() * (W - 8)}px,${Math.random() * (H - 8)}px)`; box.appendChild(d);
+    setTimeout(() => {
+      let cx, cy, r;
+      if (gi < 0) { cx = W - 40; cy = H - 34; r = 26; d.style.background = '#DDD'; }
+      else { const c = gi % cols, rr = Math.floor(gi / cols); cx = (c + .5) * W / cols; cy = (rr + .5) * H / rows; r = 9 + Math.sqrt(groups[gi][1]) * 3.2; d.style.background = pal[gi % pal.length]; }
+      const ang = Math.random() * 6.283, rad = Math.sqrt(Math.random()) * r;
+      d.style.transform = `translate(${cx + Math.cos(ang) * rad - 3}px,${cy + Math.sin(ang) * rad - 3}px)`;
+    }, 500 + Math.random() * 400);
+  });
+}});
+
+P.push({t: 'Mood', r: () => {
+  const m = D.mood, T = m.total;
+  return head('Step 4 · Read the mood', `Posts are split into <b>three lenses</b>, so complaints can’t drown out everyone else`,
+    'Unhappy people post far more than happy ones, and people who quietly leave post nothing. So each lens is scored on its own.')
+   + `<div class="card"><b>Model 1 · RoBERTa reads the mood of all ${N(T)} clean posts</b> <span style="color:#777;font-size:14px">(English and Hinglish)</span>
+      <div class="tone" style="margin-top:12px"><div data-w="${100 * m.neg / T}" data-d="200" style="background:#F6DDD3">Negative ${N(m.neg)}</div><div data-w="${100 * m.neu / T}" data-d="500" style="background:#EDEDED">Neutral ${N(m.neu)}</div><div data-w="${100 * m.pos / T}" data-d="800" style="background:#DDF0D8">Positive ${N(m.pos)}</div></div>
+      <div style="margin-top:14px"><b>Model 2 · BART</b> <span style="color:#555;font-size:15px">spots Reddit posts asking “who should I call for this?”, whatever their mood. These people have a need and are choosing a provider: our stand-in for customers who leave without a trace.</span></div></div>`
+   + `<div class="g3" style="margin-top:16px">${m.lenses.map((l, i) => `<div class="bucket pop" style="background:${l.bg};animation-delay:${1100 + i * 200}ms">${Array.from({length: 7}, (_, k) => `<i class="fall" style="left:${10 + k * 13}%;animation-delay:${(k * 0.33 + i * 0.2).toFixed(2)}s"></i>`).join('')}
+        <div style="font-size:44px;font-weight:800;line-height:1">${cu(l.n, 1300 + i * 200)}</div><div style="font-size:18px;font-weight:700;margin-top:6px">${E(l.name)}</div><div style="font-size:13.5px;color:#444">${E(l.rule)} · posts analysed</div></div>`).join('')}</div>`;
+}});
+
+P.push({t: 'Score', r: () => {
+  const s = D.score;
+  return head('Step 5 · Score', `A problem ranks high only if it is <b>common, serious and tied to leaving</b>`,
+    'Counting complaints only says what annoys people. The score asks which problem also shows up among people who actually stopped using the app.')
+   + `<div class="formula">Score = <span>How often</span> × <span>How serious</span> × <span>Link to leaving</span></div>`
+   + `<div class="g3">${[['How often', 'The theme’s share of posts in its lens. Big sources count a little less: a Play Store post counts 0.76, a YouTube comment 2.16.'],
+       ['How serious', 'The AI rates each post 1 to 3: mild annoyance, real problem, or lost money, damage or safety. We take the average.'],
+       ['Link to leaving', 'How much more common the theme is among people who say they stopped. Above 1 means it is tied to leaving.']]
+       .map((x, i) => `<div class="card part rise" style="animation-delay:${i * 150}ms"><b>${x[0]}</b><p>${x[1]}</p></div>`).join('')}</div>`
+   + (s ? `<div class="ex rise" style="animation-delay:.5s"><div style="font-size:14px;color:#AAA;font-weight:700">WORKED EXAMPLE · TRUST BROKEN, IN “SOMETHING WENT WRONG”</div>
+      <div class="eq">${cu(s.freq, 900, 3)}<span class="op">×</span>${cu(s.sev, 1500, 2)}<span class="op">×</span>${cu(s.link, 2100, 2)}<span class="op">=</span><span class="res">${cu(s.score, 2800, 2)}</span></div>
+      <p>It covers ${Math.round(s.freq * 100)}% of that lens, averages ${s.sev.toFixed(1)} out of 3 for seriousness, and is ${s.link.toFixed(1)}× more common among people who left. That makes it #1 in the lens.</p></div>` : '');
+}});
+
+let rankTab = 0;
+function rankBody(i) {
+  const l = D.rank[i]; let fx = 0;
+  return l.rows.map((r, j) => {
+    if (!r.grey) fx++;
+    const cls = 'rk' + (r.grey ? ' grey' : fx === 1 && !r.grey ? ' first' : '') + (r.subs.length ? ' click' : '');
+    const subs = r.subs.length ? `<div class="subs" id="sub${j}">${(() => { const m = Math.max(...r.subs.map(x => x[1])); return r.subs.map(x => `<div class="subr"><span>${E(x[0])}</span><div class="trk"><div style="width:${100 * x[1] / m}%"></div></div><span style="text-align:right">${x[1]} posts · ${x[2]} left</span></div>`).join(''); })()}</div>` : '';
+    return `<div class="${cls}" ${r.subs.length ? `onclick="document.getElementById('sub${j}').classList.toggle('open')"` : ''}><span class="no">${r.no}</span><span>${E(r.name)}${r.subs.length ? ' <span style="color:#C2502E">▸</span>' : ''}</span>${tr(r.pct, 150 + j * 90)}<span class="sc">${cu(r.score, 150 + j * 90, 2)}</span>
+      <span class="meta">${r.n} posts · ${r.left} left · how often ${r.freq} × serious ${r.sev} × link ${r.link} = ${r.score}</span></div>${subs}`;
+  }).join('');
+}
+function setRank(i) { rankTab = i; document.querySelectorAll('.tab').forEach((t, k) => t.classList.toggle('on', k === i)); const b = document.getElementById('rkb'); b.innerHTML = rankBody(i); animate(b); }
+P.push({t: 'Rank', r: () => {
+  const A = D.rank[0];
+  return head('Step 6 · Rank', `<b>${E(firstFix(A))}</b> is the #1 thing to fix among unhappy customers`,
+    'Each lens gets its own ranking. Click a theme marked ▸ to see its specific reasons, how many posts mention each, and how many of those people left. Grey = out of scope (pricing) or not a problem.')
+   + `<div class="tabs">${D.rank.map((l, i) => `<button class="tab ${i === rankTab ? 'on' : ''}" onclick="setRank(${i})">${E(l.name)} · ${l.n} posts</button>`).join('')}</div>`
+   + `<div id="rkb">${rankBody(rankTab)}</div>`;
+}});
+
+P.push({t: 'Biases', r: () => {
+  const b = D.bias;
+  return head('Bias check', `We count <b>who left</b>, not who shouted`,
+    'Two biases in public posts, and what the engine does about each.')
+   + `<div class="g2"><div class="card wide-ct"><div style="font-size:19px;font-weight:800">Bias 1 · Unhappy people post more</div>
+       <div class="proof" style="margin-top:12px">Share of complaints</div>
+       <div class="bar" style="grid-template-columns:150px 1fr 60px"><div class="nm">All clean posts</div>${tr(b.neg, 200, 'gry')}<div class="ct">${b.neg}%</div></div>
+       <div class="bar" style="grid-template-columns:150px 1fr 60px"><div class="nm">Posts we tagged</div>${tr(b.negA, 900, 'acc')}<div class="ct">${cu(b.negA, 900, 0, '%')}</div></div>
+       <div class="proof" style="margin-top:14px">Most posts vs. most tied to leaving</div>
+       <div class="bar" style="grid-template-columns:150px 1fr 60px"><div class="nm">App &amp; support</div>${tr(100 * b.app_posts / Math.max(b.app_posts, b.trust_posts), 1500, 'gry')}<div class="ct">${b.app_posts} posts</div></div>
+       <div class="bar" style="grid-template-columns:150px 1fr 60px"><div class="nm">Trust broken</div>${tr(100 * b.trust_posts / Math.max(b.app_posts, b.trust_posts), 1600, 'gry')}<div class="ct">${b.trust_posts} posts</div></div>
+       <p style="font-size:15px;margin:10px 0 0;line-height:1.5">But Trust broken is <b>${cu(b.rl_trust, 2200, 1, '×')}</b> more common among leavers, vs <b>${b.rl_app}×</b> for App &amp; support, so it ranks #1. Each lens is ranked on its own, and big sources count a little less.</p></div>
+     <div class="card"><div style="font-size:19px;font-weight:800">Bias 2 · People who quietly leave post nothing</div>
+       <ul class="clean"><li class="rise" style="animation-delay:.4s"><b>${cu(b.lensC, 400)} “who should I call?” posts:</b> people asking their community for a provider, mostly without complaining. Each is a repeat booking the app could have won.</li>
+       <li class="rise" style="animation-delay:.8s"><b>Four quiet reasons kept as ideas to test</b> (need is rare, forgot the app, went direct to the pro, a friend recommended someone), even with few posts.</li>
+       <li class="rise" style="animation-delay:1.2s"><b>Part 2 interviews</b> test these quiet reasons directly with customers who stopped booking.</li></ul></div></div>`
+   + `<div class="card rise" style="margin-top:16px;border:2px dashed #C2502E;animation-delay:1.5s"><b>Known weak spot:</b> when the lenses are merged into one list, each counts by its share of people who left, so the merged list still leans toward complaints. That is why each lens is shown separately.
+      <div class="tone" style="margin-top:10px;height:36px">${b.churn.map((c, i) => `<div data-w="${c[1]}" data-d="${1800 + i * 250}" style="background:${c[2]}">${c[1] >= 8 ? E(c[0]) + ' ' + c[1] + '%' : ''}</div>`).join('')}</div></div>`;
+}});
+
+P.push({t: 'Opportunities', r: () => {
+  const o = D.opps;
+  return head('Step 7 · Opportunities', `Top 3: <b>${o.map(x => E(x.name)).join(', ')}</b>`,
+    'Sized with the score: how many posts, how many of those people left, and how strongly each is tied to leaving.')
+   + `<div class="g3">${o.map((x, i) => `<div class="opp" style="background:${x.bg};animation-delay:${i * 250}ms"><div class="no">#${i + 1} OPPORTUNITY</div><div class="nm">${E(x.name)}</div>
+      <div class="st"><div><b>${cu(x.posts, 400 + i * 250)}</b><span>posts</span></div><div><b>${cu(x.left, 400 + i * 250)}</b><span>left the app</span></div><div><b>${cu(x.rl, 400 + i * 250, 1, '×')}</b><span>tied to leaving</span></div></div>
+      <p>${x.sub ? `Biggest reason: <b>${E(x.sub.toLowerCase())}</b> (${x.subn} posts). ` : ''}${x.cat ? `Hits <b>${E(x.cat)}</b> hardest. ` : ''}${x.alt ? `They turn to <b>${E(x.alt)}</b>.` : ''}</p>
+      ${x.quote ? `<div class="quote">“${E(x.quote)}”<small>${E(x.src)}</small></div>` : ''}</div>`).join('')}</div>`;
+}});
+
+P.push({t: 'Check the AI', r: () => {
+  const t = D.trust, C = 2 * Math.PI * 70;
+  return head('Step 8 · Check the AI', `The AI matched a person on <b>${t.overall}%</b> of answers`,
+    `Aritra tagged ${t.n} posts blind, without seeing the AI’s answers, and compared field by field.`)
+   + `<div class="g2" style="grid-template-columns:1.25fr 1fr"><div class="card" style="display:flex;gap:22px;align-items:center">
+       <div class="ring"><svg width="170" height="170"><circle cx="85" cy="85" r="70" stroke="#F2F2F2"/><circle class="fg" id="ringfg" cx="85" cy="85" r="70" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><div class="lbl"><b style="font-size:40px;font-weight:800">${cu(t.overall, 200, 0, '%')}</b><span>overall match</span></div></div>
+       <div style="flex:1" class="narrow">${bars(t.fields.map(f => [f[0], f[1]]), 'acc', 500, '%')}</div></div>
+     <div class="card"><b style="font-size:17px">Where the AI slips</b><ul class="clean">
+       <li class="rise" style="animation-delay:.6s"><b>Main theme:</b> 4 of its 7 misses put a post under “App &amp; support” that a person saw as poor work or off-topic.</li>
+       <li class="rise" style="animation-delay:.9s"><b>Mood:</b> twice it read a complaint as positive (sarcasm).</li>
+       <li class="rise" style="animation-delay:1.2s"><b>Did they come back:</b> said “not stated” 3 times when the person had said, so leavers are slightly undercounted.</li>
+       <li class="rise" style="animation-delay:1.5s"><b>Second opinion:</b> BERTopic’s groups match the AI’s themes on ${t.bt}% of ${t.btn} posts, which is why a person makes the final call on themes.</li></ul></div></div>`;
+}, a: el => setTimeout(() => { const f = el.querySelector('#ringfg'); if (f) f.style.strokeDashoffset = 2 * Math.PI * 70 * (1 - D.trust.overall / 100); }, 120)});
+
+P.push({t: 'Fixes', r: () => {
+  const c = D.trust.corr;
+  return head('Step 8 · Corrections log', `<b>${c.length} AI mistakes</b> caught and fixed, all logged`,
+    'Every time a person overruled the AI, the AI’s answer, the fix and the reason were written down.')
+   + `<div class="g3">${c.map((x, i) => `<div class="fix" style="animation-delay:${i * 180}ms"><b>${E(x.title)}</b><p class="ai"><b>AI said:</b> ${E(x.ai)}</p><p class="ok"><b>Fixed to:</b> ${E(x.fixed)}</p><p style="color:#777">Why: ${E(x.why)}</p></div>`).join('')}</div>`;
+}});
+
+function qhead(q) {
+  return `<div class="kick">Question ${E(q.no)}${q.base < 20 ? '<span class="thin">Too few posts to be sure · test in interviews</span>' : ''}</div><p class="q">${E(q.q)}</p><h2>${q.crux}</h2><p class="sub">${q.sub}</p>`;
+}
+let q4f = 'known', q4s = '';
+function q4list() {
+  const q = D.q.find(x => x.no === '4'); let r = q.posts;
+  if (q4s) r = r.filter(p => p[0].toLowerCase().includes(q4s.toLowerCase()));
+  else if (q4f === 'known') r = r.filter(p => p[1] !== 'Not said');
+  if (q4f === 'Left' || q4f === 'Came back') r = r.filter(p => p[1] === q4f);
+  const el = document.getElementById('q4l'); if (!el) return;
+  document.getElementById('q4n').textContent = r.length + ' posts';
+  el.innerHTML = r.map((p, i) => `<div class="post ${i < 14 ? 'rise' : ''}" style="animation-delay:${Math.min(i, 14) * 60}ms"><span>“${E(p[0])}”</span><span class="pill ${p[1].split(' ')[0]}">${E(p[1])}</span><span style="color:#666;font-size:13.5px">${E(p[2])}</span></div>`).join('') || '<div class="post">No posts match.</div>';
+}
+function q4filter(f) { q4f = f; q4s = ''; const i = document.getElementById('q4in'); if (i) i.value = ''; document.querySelectorAll('.fl').forEach(b => b.classList.toggle('on', b.dataset.f === f)); q4list(); }
+D.q.forEach(q => P.push({t: 'Question ' + q.no, r: () => {
+  let body = '';
+  if (q.no === '4') body = `<div class="search"><input id="q4in" placeholder="Search: warranty, refund, cancel, AC…" oninput="q4s=this.value;q4list()">
+      ${[['known', 'Said if they came back'], ['Left', 'Left'], ['Came back', 'Came back']].map(f => `<button class="fl ${q4f === f[0] ? 'on' : ''}" data-f="${f[0]}" onclick="q4filter('${f[0]}')">${f[1]}</button>`).join('')}<span id="q4n" style="align-self:center;color:#777;font-size:14px"></span></div><div class="posts" id="q4l"></div>`;
+  else if (q.split) { const s = q.split;
+    body = `<div class="g2">${[['Left the app', s.left, s.lb, '#F6DDD3', '#C2502E', 'acc', 'Why they left'], ['Came back', s.came, s.cb, '#DDF0D8', '#4E9A5B', 'grn', 'What they praise']].map((x, k) =>
+      `<div class="side" style="background:${x[3]}55;border:1px solid ${x[3]}"><div class="big">${cu(x[1], 100 + k * 300)}</div><div style="font-weight:700;font-size:17px">${x[0]}</div>
+       <div class="drops">${Array.from({length: x[1]}, (_, i) => `<i style="background:${x[4]};animation-delay:${300 + k * 300 + i * 25}ms"></i>`).join('')}</div>
+       <div class="proof">${x[6]}</div>${bars(x[2], x[5], 900 + k * 200)}</div>`).join('')}</div>`; }
+  else if (q.svc) { const m = Math.max(...q.svc.map(x => x[3]));
+    body = `<div class="proof">Top problem in each service</div>${q.svc.map((x, i) => `<div class="bar" style="grid-template-columns:minmax(0,200px) minmax(0,1fr) minmax(0,300px)"><div class="nm">${E(x[0])}</div>${tr(100 * x[3] / m, 150 + i * 110)}<div style="font-size:14.5px">#1 <b>${E(x[1])}</b> <span style="color:#777">(${x[2]} of ${x[3]})</span></div></div>`).join('')}
+      <div class="g2" style="margin-top:16px"><div><div class="proof">By city · ${q.cityn} posts</div>${bars(q.city, 'gry', 900)}</div><div><div class="proof">How they found the app · ${q.foundn} posts</div>${bars(q.found, 'gry', 1100)}</div></div>`; }
+  else if (q.needs) { const m = Math.max(...q.needs.map(x => x.posts));
+    body = `<div class="proof">Need · posts (grey) and people who left (orange)</div>${q.needs.map((x, i) => `<div class="need" title="${E(x.what)}"><div class="nm">${E(x.name)}</div><div class="stack"><div class="all" data-w="${100 * x.posts / m}" data-d="${150 + i * 120}"></div><div class="lv" data-w="${100 * x.left / m}" data-d="${150 + i * 120}"></div></div><div style="text-align:right;font-size:14.5px"><b>${cu(x.posts, 150 + i * 120)}</b> posts · ${x.left} left</div></div>`).join('')}
+      <div class="legend"><span><i style="background:#CFCFCF"></i>All posts with the need</span><span><i style="background:#C2502E"></i>From people who left</span></div>`; }
+  else body = `<div class="proof">Proof</div>${bars(q.bars, 'acc')}`;
+  return qhead(q) + body + `<div class="base"><b>Base:</b> ${E(q.basetxt)}</div>`;
+}, a: q.no === '4' ? () => q4list() : null}));
+
+P.push({t: 'Read this', r: () => {
+  const w = D.warn, st = [[w.clean, 'clean posts, all read by the two mood models'], [w.lab, 'tagged in detail by the AI (a free service caps requests per day)'], [w.rel, 'actually about home services'], [w.sc, 'scored (InstaHelp posts removed: the 90-day metric excludes it)'], [w.left, 'say outright that the person stopped using the app']];
+  return head('Before you trust the numbers', `<b>${N(w.sc)}</b> posts drive the rankings, and only <b>${w.left}</b> are from people who said they left`,
+    'Enough to rank themes, not to size them exactly. Anything based on fewer than 20 posts is a lead for the Part 2 interviews, not a finding.')
+   + `<div class="fun">${st.map((x, i) => `<div><div class="fbar" data-w="${Math.max(7, 100 * Math.sqrt(x[0] / st[0][0]))}" data-d="${200 + i * 450}" style="max-width:60%;${i === 4 ? 'background:#C2502E' : ''}">${N(x[0])}</div><span class="rise" style="animation-delay:${400 + i * 450}ms">${x[1]}</span></div>`).join('')}</div>`
+   + `<div class="warn rise" style="animation-delay:2.4s"><p><b>Why only ${N(w.lab)} tagged:</b> the 14-field tagging runs on a free AI service with a daily cap. The ${N(w.lab)} were picked as roughly a third per lens so complaints would not dominate.</p>
+      <p><b>How good is the tagging:</b> the AI agreed with a human on ${w.gold}% of fields in a 20-post blind check. Mistakes we found are in the corrections log.</p></div>
+      <div style="text-align:center;margin-top:18px"><button class="btn pri" onclick="toTop()">↑ Back to the engine</button></div>`;
+}});
+
+/* ---------------- runtime ---------------- */
+let cur = 0;
+function animate(root) {
+  root.querySelectorAll('[data-w]').forEach(el => setTimeout(() => el.style.width = el.dataset.w + '%', 60 + (+el.dataset.d || 0)));
+  root.querySelectorAll('[data-n]').forEach(el => {
+    const v = +el.dataset.n, dec = +el.dataset.dec || 0, suf = el.dataset.suf || '', pre = el.dataset.pre || '', t0 = performance.now() + (+el.dataset.d || 0), dur = 1000;
+    const f = now => { const p = Math.min(1, Math.max(0, (now - t0) / dur)), e = 1 - Math.pow(1 - p, 3), x = v * e;
+      el.textContent = pre + (dec ? x.toFixed(dec) : Math.round(x).toLocaleString('en-IN')) + suf; if (p < 1) requestAnimationFrame(f); };
+    requestAnimationFrame(f);
+  });
+}
+function go(i) {
+  if (i < 0 || i >= P.length) return;
+  const dir = i >= cur ? 'in-r' : 'in-l'; cur = i;
+  const inner = document.getElementById('inner');
+  inner.className = 'inner'; void inner.offsetWidth;
+  inner.innerHTML = P[i].r(); inner.className = 'inner ' + dir;
+  document.getElementById('stage').scrollTop = 0;
+  animate(inner); if (P[i].a) P[i].a(inner); fitInner();
+  document.getElementById('dots').innerHTML = P.map((p, k) => `<button class="dot ${k === i ? 'on' : k < i ? 'done' : ''}" title="${E(p.t)}" onclick="go(${k})"></button>`).join('');
+  document.getElementById('cnt').textContent = (i + 1) + ' / ' + P.length;
+  document.getElementById('ttl').textContent = '· ' + P[i].t;
+  document.getElementById('back').disabled = i === 0;
+  const nx = document.getElementById('next'); nx.disabled = i === P.length - 1;
+  nx.textContent = i === 0 ? 'Start →' : 'Next →';
+}
+function fitInner() {
+  const st = document.getElementById('stage'), inner = document.getElementById('inner');
+  inner.style.zoom = 1; const z = Math.max(.74, Math.min(1, (st.clientHeight - 4) / inner.scrollHeight));
+  inner.style.zoom = z;
+}
+function toTop() {
+  try { const d = window.parent.document; const m = d.querySelector('[data-testid="stMain"]') || d.querySelector('section.main'); if (m) m.scrollTo({top: 0, behavior: 'smooth'}); window.parent.scrollTo({top: 0, behavior: 'smooth'}); } catch (e) {}
+}
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  if (e.key === 'ArrowRight') go(cur + 1); else if (e.key === 'ArrowLeft') go(cur - 1);
+});
+function fit() {
+  const W = window.innerWidth, H = window.innerHeight;
+  let z = Math.min(W / 1180, H / 720); z = Math.max(.55, Math.min(1.6, z)); if (W < 760) z = 1;
+  document.body.style.zoom = z;
+  const app = document.getElementById('app'); app.style.height = (H / z) + 'px';
+}
+window.addEventListener('resize', () => { fit(); fitInner(); }); fit(); go(0);
+setTimeout(() => { try { window.frameElement && window.frameElement.scrollIntoView({behavior: 'smooth', block: 'start'}); } catch (e) {} }, 350);
+</script>
+</body></html>
