@@ -569,18 +569,24 @@ if len(S):
             f'<div><b>Household type</b> <span class="hint">({int(house.sum())} posts)</span><p class="hint">Too few posts mention it. '
             'This goes to the Part 2 interviews.</p></div></div>')
     html(qpanel(7, "How do these patterns differ by service, city, household and how customers found UC?",
-                "; ".join(f'<b>{esc(CATL.get(c, c))}</b> is led by {esc(pname(cs[cs.category == c].theme.value_counts().index[0]).lower())}'
-                          for c in bigc.index[:4]) + '. The top problem changes by service, so one fix won’t suit every service. '
-                'City, household and how people found UC are rarely mentioned in public posts.',
+                'The main problem changes by service: repairs lose trust, while cleaning, water purifiers and the app '
+                'lose people to support problems. City, household and how people found the app are rarely mentioned, so they go to interviews.',
                 '<div class="hint" style="margin-bottom:4px">Top problem in each service</div>' + rows7 + sub3,
                 int(bigc.sum()), "Services with fewer than 8 on-topic posts are left out."))
     # Q8
     needs = jload("unmet_needs.json")
     if needs and needs.get("needs"):
-        nd = pd.Series({x["name"]: x["posts"] for x in needs["needs"]})
+        nl = needs["needs"]
+        nd = pd.Series({f'{x["name"]} · {x["leavers"]} left': x["posts"] for x in nl})
+        hot = max(nl, key=lambda x: (x["leavers"] / max(x["posts"], 1), x["leavers"]))
+        crux = (f'A booking that stays booked, with no surprises. “{esc(nl[0]["name"])}” comes up most ({nl[0]["posts"]} posts), '
+                f'then “{esc(nl[1]["name"])}” ({nl[1]["posts"]}). “{esc(hot["name"])}” is the need most tied to leaving: '
+                f'{hot["leavers"]} of its {hot["posts"]} posts are from people who left.')
         body8 = bars(nd) + "".join(
-            f'<div class="hint" style="margin-top:4px"><b>{esc(x["name"])}:</b> {esc(x.get("what", ""))}</div>' for x in needs["needs"][:6])
-        html(qpanel(8, "What unmet needs come up again and again?", esc(needs.get("summary", "")), body8,
+            f'<div class="hint" style="margin-top:4px"><b>{esc(x["name"])}:</b> {esc(x.get("what", ""))}</div>' for x in nl[:6]) + (
+            '<p class="hint" style="margin-top:8px">“Upfront pricing” here means no hidden or surprise charges, not lower prices '
+            '(price changes are out of scope).</p>')
+        html(qpanel(8, "What unmet needs come up again and again?", crux, body8,
                     int(needs.get("n_posts", 0)), f'{needs.get("n_posts", 0)} posts state an expectation or reason.'))
     else:
         html(qpanel(8, "What unmet needs come up again and again?",

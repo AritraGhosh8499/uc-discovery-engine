@@ -1,0 +1,124 @@
+{
+  "summary": "The needs that come up most: “Stable and confirmable booking slots” (51 posts) and “Transparent and upfront pricing” (45 posts).",
+  "n_posts": 263,
+  "n_statements": 321,
+  "needs": [
+    {
+      "id": "stable_booking_slots",
+      "name": "Stable and confirmable booking slots",
+      "what": "Customers need the ability to book a slot that will not be arbitrarily rescheduled or cancelled without their consent.",
+      "posts": 51,
+      "leavers": 6,
+      "examples": [
+        "They book it and cancel at last minute",
+        "no one turned up and service cancelled",
+        "Cancelled at last moment"
+      ]
+    },
+    {
+      "id": "transparent_pricing",
+      "name": "Transparent and upfront pricing",
+      "what": "Customers need clear, itemised cost estimates with no hidden or surprise charges after the service.",
+      "posts": 45,
+      "leavers": 5,
+      "examples": [
+        "They charge more and ignore warranty",
+        "No services, offers not applied",
+        "Charged 147 but extra work not billed"
+      ]
+    },
+    {
+      "id": "professional_behavior",
+      "name": "Professional and courteous staff",
+      "what": "Customers expect service personnel to behave respectfully, avoid rudeness, and follow through on the agreed work.",
+      "posts": 29,
+      "leavers": 5,
+      "examples": [
+        "Unprofessional, will not use UC",
+        "Salon service incomplete, harassment",
+        "professional incompetent, no resolution"
+      ]
+    },
+    {
+      "id": "consistent_service_quality",
+      "name": "Consistently good repair work",
+      "what": "Customers expect the work performed to be of professional quality and to remain fixed after the visit.",
+      "posts": 29,
+      "leavers": 2,
+      "examples": [
+        "Defective, delayed, no support",
+        "tried urban company but didnt work"
+      ]
+    },
+    {
+      "id": "responsive_customer_support",
+      "name": "Responsive customer support",
+      "what": "Customers want quick, reachable assistance (phone, chat, or in‑app) when issues arise, without endless loops or unhelpful bots.",
+      "posts": 28,
+      "leavers": 5,
+      "examples": [
+        "AI bot useless",
+        "Plumber disappeared, no follow‑up",
+        "Professional cancelled, support unresponsive"
+      ]
+    },
+    {
+      "id": "warranty_honoring",
+      "name": "Warranty claims honored",
+      "what": "Customers expect that any warranty offered on repairs or parts is respected and processed without undue hassle.",
+      "posts": 19,
+      "leavers": 6,
+      "examples": [
+        "plumber caused burns, support ignored",
+        "They lied about warranty and forced me to buy new unit",
+        "cheated, refused warranty"
+      ]
+    },
+    {
+      "id": "accurate_diagnosis_and_parts",
+      "name": "Accurate diagnosis and correct parts",
+      "what": "Customers expect technicians to correctly identify issues and use the right parts, avoiding unnecessary replacements or damage.",
+      "posts": 18,
+      "leavers": 3,
+      "examples": [
+        "Technician lied and took wrong parts",
+        "Technician never returned part",
+        "Failed diagnosis, unresolved issue"
+      ]
+    },
+    {
+      "id": "clear_refund_process",
+      "name": "Clear and timely refunds",
+      "what": "Customers want a straightforward refund process when services are cancelled, no‑show, or unsatisfactory.",
+      "posts": 16,
+      "leavers": 9,
+      "examples": [
+        "Spilled acid and damaged tiles",
+        "cleaners stole items",
+        "Advance payment, no-show, extra charges"
+      ]
+    },
+    {
+      "id": "reliable_on_time_arrival",
+      "name": "On‑time professional arrival",
+      "what": "Customers want service professionals to arrive at the scheduled time without last‑minute delays or cancellations.",
+      "posts": 15,
+      "leavers": 5,
+      "examples": [
+        "No one turned up till 6:15 PM",
+        "Technician never showed up",
+        "Late, random, high charges"
+      ]
+    },
+    {
+      "id": "effective_app_functionality",
+      "name": "Reliable app experience",
+      "what": "Customers require the app to work smoothly for booking, tracking, and rating without bugs, forced ratings, or missing features.",
+      "posts": 13,
+      "leavers": 1,
+      "examples": [
+        "app glitch, cancellation fee"
+      ]
+    }
+  ]
+}

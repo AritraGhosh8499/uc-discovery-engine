@@ -489,5 +489,37 @@
       }
     ],
     "note": ""
+  },
+  "9_needs": {
+    "status": "done",
+    "at": "2026-11-30T19:24:38+00:00",
+    "stats": {
+      "statements": 321,
+      "with_need": 263,
+      "needs": 10
+    },
+    "samples": [
+      {
+        "source": "need",
+        "text": "Stable and confirmable booking slots",
+        "note": "51 posts · 6 left"
+      },
+      {
+        "source": "need",
+        "text": "Transparent and upfront pricing",
+        "note": "45 posts · 5 left"
+      },
+      {
+        "source": "need",
+        "text": "Professional and courteous staff",
+        "note": "29 posts · 5 left"
+      },
+      {
+        "source": "need",
+        "text": "Consistently good repair work",
+        "note": "29 posts · 2 left"
+      }
+    ],
+    "note": ""
   }
 }
