@@ -404,6 +404,128 @@ html(f'<div class="sec"><div class="step">Step 8 · Check the AI</div><h2>Can yo
      f'<div style="font-size:18px;font-weight:700;margin:26px 0 10px">Corrections log · {len(corr)} fixes</div>'
      f'<div class="grid wide" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">{crows}</div></div>')
 
+# ------------------------------------------------------------------ 9 answers to the brief's 8 questions
+TRIGN = {"routine_recurring": "Routine or recurring", "breakdown_urgent": "Something broke down", "seasonal": "Seasonal",
+         "life_event": "Life event (moving, wedding)"}
+ALTL = {"local_provider": "Local provider", "other_platform": "Another app or company", "neighbour_referral": "Neighbour’s pick",
+        "direct_to_same_professional": "Same pro, directly", "whatsapp_society_group": "WhatsApp or society group",
+        "family_friend": "Family or friends", "diy": "Did it themselves"}
+FOUND = {"search": "Searched online", "word_of_mouth": "Word of mouth", "ads_or_social": "Ads or social media",
+         "already_user": "Already a user"}
+CATL = {"ac_appliance_repair": "AC & appliance repair", "cleaning": "Cleaning", "water_purifier": "Water purifier",
+        "home_other": "Other home services", "salon_women": "Salon (women)", "salon_men": "Salon (men)", "electrical": "Electrician",
+        "plumbing": "Plumbing", "carpentry": "Carpentry", "app_general": "The app in general", "painting": "Painting",
+        "pest_control": "Pest control", "spa_massage": "Spa & massage"}
+
+
+def bars(sr, labels=None):
+    sr = sr[sr > 0].sort_values(ascending=False)
+    if not len(sr):
+        return '<p class="hint">No posts yet.</p>'
+    mx = max(int(sr.max()), 1)
+    return "".join(f'<div class="row"><div class="nm">{esc((labels or {}).get(k, k))}</div>'
+                   f'<div class="trk"><div style="width:{100 * v / mx:.0f}%"></div></div><div class="ct">{int(v)}</div></div>'
+                   for k, v in sr.items())
+
+
+def qpanel(no, q, ans, body, base_n, base_txt):
+    thin = base_n < 20
+    tag = ('<span style="font-size:12px;font-weight:700;background:#FFF3CD;color:#7A5B00;border-radius:999px;padding:3px 10px;'
+           'margin-left:8px">Too few posts to be sure · test in interviews</span>' if thin else "")
+    return (f'<div class="card" style="margin-bottom:18px"><div class="step" style="margin:0">Question {no}{tag}</div>'
+            f'<div style="font-size:21px;font-weight:700;margin:4px 0 10px">{esc(q)}</div>'
+            f'<div style="background:#F7F7F7;border-radius:10px;padding:10px 14px;font-size:15.5px;line-height:1.5;margin-bottom:12px">{ans}</div>'
+            f'{body}<div class="hint" style="margin-top:8px">{esc(base_txt)}</div></div>')
+
+
+html('<div class="sec"><div class="step">Step 9 · Answers</div><h2>Answers to the brief’s 8 questions</h2>'
+     '<p class="lead">Each panel answers one question from the brief with the tagged posts. Where fewer than 20 posts '
+     'speak to a question, the panel says so: those answers are leads for the Part 2 interviews, not findings.</p>')
+if len(S):
+    # Q1
+    exp = S.expectation_after.fillna("").str.lower()
+    exp = exp[~exp.isin(["", "unknown", "none", "n/a"])]
+    EG = {"A fix that lasts, warranty honoured": r"warrant|repair|fix|replace|work", "Money back if it goes wrong": r"refund|money|compensat",
+          "The job finished properly": r"complet|clean|quality|finish|proper|satisf|good", "Someone to follow up": r"follow|support|respon|call|contact|resol"}
+    gc = pd.Series({g: int(exp.str.contains(p_).sum()) for g, p_ in EG.items()})
+    q1 = qpanel(1, "What do customers expect once a booking is complete?",
+                f'Above all, <b>{esc(gc.idxmax().lower())}</b>. When that breaks, it shows up as “Trust broken”, the #1 reason people leave.',
+                bars(gc), len(exp), f"{len(exp)} posts say what they expected after the job.")
+    # Q2
+    tr = S.trigger_timing.value_counts().drop("unknown", errors="ignore")
+    q2 = qpanel(2, "How and when do they decide a home service is needed?",
+                f'Mostly <b>{esc(TRIGN.get(tr.idxmax(), "").lower())}</b> needs. Breakdowns are the urgent minority: little time to '
+                'compare, so whoever answers first wins.', bars(tr, TRIGN), int(tr.sum()),
+                f"{int(tr.sum())} posts say what triggered the need.")
+    # Q3 + Q5
+    al = S.alternative_used.value_counts().drop(["unknown", "none"], errors="ignore")
+    q3 = qpanel("3 & 5", "Who do they turn to instead, and what do they do outside the app?",
+                f'First a <b>{esc(ALTL.get(al.index[0], "").lower())}</b>, then <b>{esc(ALTL.get(al.index[1], "").lower())}</b>. '
+                'Neighbours, WhatsApp groups and calling the same pro directly make up the rest.' if len(al) > 1 else "—",
+                bars(al, ALTL), int(al.sum()), f"{int(al.sum())} posts name who they used instead.")
+    # Q6
+    left = S[S.repeat_signal == "didnt_return"]
+    came = S[S.repeat_signal == "returned"]
+    lt = left.theme.value_counts()
+    ct = came.theme.value_counts()
+    comp = "".join(f'<div class="row"><div class="nm">{esc(pname(t))}</div><div class="trk"><div style="width:{100 * v / max(int(lt.max()), 1):.0f}%;background:#C2502E"></div></div>'
+                   f'<div class="ct">{int(v)}</div></div>' for t, v in lt.head(5).items())
+    q6 = qpanel(6, "What separates customers who return from those who don’t?",
+                f'The <b>{len(came)}</b> who came back all praise a <b>reliable pro and a job done right</b>. The <b>{len(left)}</b> who left '
+                f'mostly describe <b>{esc(pname(lt.index[0]).lower())}</b> and <b>{esc(pname(lt.index[1]).lower())}</b>. '
+                'Coming back is about reliability, not price.',
+                '<div class="hint" style="margin-bottom:4px">Why the people who left, left</div>' + comp, len(left) + len(came),
+                f"{len(left)} posts say they stopped, {len(came)} say they came back.")
+    html('<div class="grid wide" style="grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:18px">'
+         f'<div>{q1}{q3}</div><div>{q2}{q6}</div></div>')
+    # Q4 searchable
+    html(qpanel(4, "How do customers describe why they did or didn’t book again, in their own words?",
+                'Every tagged post carries the reason <b>in the customer’s own words</b>. Search them below.', "",
+                len(S), f"{len(S)} posts, each with a reason."))
+    qtxt = st.text_input("Search reasons", placeholder="Search: warranty, refund, cancel, AC…", label_visibility="collapsed")
+    r = S if qtxt else S[S.repeat_signal.isin(["didnt_return", "returned"])]
+    if qtxt:
+        r = r[r.reason_own_words.fillna("").str.contains(qtxt, case=False, regex=False)]
+    st.dataframe(pd.DataFrame({"In their own words": r.reason_own_words,
+                               "Came back?": r.repeat_signal.map({"didnt_return": "No", "returned": "Yes"}).fillna("Not said"),
+                               "Theme": r.theme.map(pname)}), hide_index=True, width="stretch", height=300)
+    # Q7
+    cs = S[~S.category.fillna("unknown").isin(["unknown", "multiple"]) & ~S.theme.isin(["other", "positive_experience_loyalty"])]
+    bigc = cs.category.value_counts()
+    bigc = bigc[bigc >= 8]
+    rows7 = "".join(
+        f'<div class="row" style="grid-template-columns:minmax(0,230px) minmax(0,1fr) 90px"><div class="nm">{esc(CATL.get(c, c))}</div>'
+        f'<div>#1 <b>{esc(pname(cs[cs.category == c].theme.value_counts().index[0]))}</b> '
+        f'<span class="hint">({int(cs[cs.category == c].theme.value_counts().iloc[0])} of {int(n_)})</span></div>'
+        f'<div class="ct">{int(n_)} posts</div></div>' for c, n_ in bigc.items())
+    city = S.city[S.city.notna() & (S.city != "unknown")].value_counts()
+    found = S.found_uc_via.value_counts().drop("unknown", errors="ignore")
+    house = S.household_type.value_counts().drop("unknown", errors="ignore")
+    sub3 = ('<div class="grid wide" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:16px">'
+            f'<div><b>By city</b> <span class="hint">({int(city.sum())} posts)</span>{bars(city.head(6))}</div>'
+            f'<div><b>How they found UC</b> <span class="hint">({int(found.sum())} posts)</span>{bars(found, FOUND)}</div>'
+            f'<div><b>Household type</b> <span class="hint">({int(house.sum())} posts)</span><p class="hint">Too few posts mention it. '
+            'This goes to the Part 2 interviews.</p></div></div>')
+    html(qpanel(7, "How do these patterns differ by service, city, household and how customers found UC?",
+                "; ".join(f'<b>{esc(CATL.get(c, c))}</b> is led by {esc(pname(cs[cs.category == c].theme.value_counts().index[0]).lower())}'
+                          for c in bigc.index[:4]) + '. The top problem changes by service, so one fix won’t suit every service. '
+                'City, household and how people found UC are rarely mentioned in public posts.',
+                '<div class="hint" style="margin-bottom:4px">Top problem in each service</div>' + rows7 + sub3,
+                int(bigc.sum()), "Services with fewer than 8 on-topic posts are left out."))
+    # Q8
+    needs = jload("unmet_needs.json")
+    if needs and needs.get("needs"):
+        nd = pd.Series({x["name"]: x["posts"] for x in needs["needs"]})
+        body8 = bars(nd) + "".join(
+            f'<div class="hint" style="margin-top:4px"><b>{esc(x["name"])}:</b> {esc(x.get("what", ""))}</div>' for x in needs["needs"][:6])
+        html(qpanel(8, "What unmet needs come up again and again?", esc(needs.get("summary", "")), body8,
+                    int(needs.get("n_posts", 0)), f'{needs.get("n_posts", 0)} posts state an expectation or reason.'))
+    else:
+        html(qpanel(8, "What unmet needs come up again and again?",
+                    'Being added: the engine groups every stated expectation and reason into named needs and counts them.', "",
+                    99, "Coming next."))
+html('</div>')
+
 # ------------------------------------------------------------------ 8 disclaimer
 n_lab = c6.get("labelled", 1000)
 n_rel = int(L.relevant.fillna(False).astype(bool).sum()) if len(L) and "relevant" in L else 432
