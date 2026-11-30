@@ -1,0 +1,282 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Engine run demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.rs{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;font-size:14px;font-weight:600;transition:all .3s}
+.dot{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex:none;transition:all .3s}
+.tile{border-radius:14px;padding:14px;text-align:center;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.big{font-size:34px;font-weight:800;line-height:1}
+.sm{font-size:12.5px;color:#444;margin-top:4px}
+.chip{border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;transition:all .35s}
+.bar{height:14px;border-radius:7px;background:#F0F0F0;overflow:hidden}
+.bar div{height:100%;border-radius:7px;transition:width .25s linear}
+.ic{border-radius:14px;padding:14px 15px;display:flex;flex-direction:column;gap:6px;transition:all .45s;min-width:0}
+.ih{font-size:16px;font-weight:800;line-height:1.2}
+.ib{font-size:12.5px;line-height:1.45;color:#333}
+.qt{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#777}
+</style>
+</head><body>
+<template id="tpl">
+<div style="width: 1280px; width: 100%; max-width: 1280px; min-height: 860px; border: 1px solid #EAEAEA; border-radius: 18px; overflow: hidden; box-sizing: border-box; background: #FFFFFF; font-family: Inter, sans-serif; color: #111; display: flex; flex-direction: column">
+  <div style="display: flex; align-items: center; justify-content: space-between; padding: 16px 28px; border-bottom: 1px solid #EAEAEA">
+    <div>
+      <div style="font-size: 18px; font-weight: 800">Repeat-booking discovery engine</div>
+      <div style="font-size: 13px; color: #666">Why don’t home-service customers book again within 90 days?</div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 14px">
+      <span style="{{pillStyle}}">{{pill}}</span>
+      <button onClick="{{toggleQ}}" style="border: 1px solid #DDD; background: #FFF; border-radius: 999px; padding: 8px 14px; font: 600 13px Inter, sans-serif; cursor: pointer">{{qLabel}}</button>
+      <button onClick="{{start}}" style="border: none; background: #111; color: #FFF; border-radius: 999px; padding: 10px 22px; font: 700 15px Inter, sans-serif; cursor: pointer">{{btn}}</button>
+    </div>
+  </div>
+
+  <div style="display: flex; flex: 1; min-height: 0">
+    <div style="width: 230px; flex: none; border-right: 1px solid #F0F0F0; padding: 16px 12px; display: flex; flex-direction: column; gap: 3px">
+      <sc-for list="{{rail}}" as="r" hint-placeholder-count="8">
+        <div class="rs" style="{{r.st}}"><span class="dot" style="{{r.dst}}">{{r.mark}}</span><span>{{r.name}}<span style="display: block; font-size: 11px; font-weight: 500; color: {{r.wc}}">{{r.who}}</span></span></div>
+      </sc-for>
+    </div>
+
+    <div style="flex: 1; min-width: 0; padding: 18px 26px; display: flex; flex-direction: column; gap: 16px">
+      <div style="border: 1px solid #EAEAEA; border-radius: 16px; padding: 18px 22px; height: 400px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; background: #FCFCFC">
+        <div style="display: flex; justify-content: space-between; align-items: baseline">
+          <div><span style="font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #777">{{stepNo}}</span>
+          <div style="font-size: 22px; font-weight: 800; margin-top: 2px">{{title}}</div></div>
+          <span style="{{whoStyle}}">{{whoTag}}</span>
+        </div>
+        <div style="font-size: 14px; color: #444; margin-top: -6px">{{what}}</div>
+
+        <div style="{{v0}}; flex: 1; align-items: center; justify-content: center; flex-direction: column; gap: 10px; color: #777">
+          <div style="font-size: 44px">▶</div><div style="font-size: 15px">Press Start to watch the engine read public posts and turn them into findings.</div>
+        </div>
+
+        <div style="{{v1}}; gap: 14px; flex: 1">
+          <sc-for list="{{srcs}}" as="s" hint-placeholder-count="4">
+            <div class="tile" style="flex: 1; background: {{s.bg}}"><div class="big">{{s.v}}</div><div class="sm">{{s.n}}</div></div>
+          </sc-for>
+        </div>
+
+        <div style="{{v2}}; flex: 1; align-items: center; gap: 26px">
+          <div class="tile" style="background: #111; color: #FFF; width: 220px; height: 150px"><div class="big" style="font-size: 44px">{{cleanN}}</div><div class="sm" style="color: #DDD">posts</div></div>
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <sc-for list="{{cleanChips}}" as="c" hint-placeholder-count="3"><span class="chip" style="{{c.st}}">{{c.t}}</span></sc-for>
+          </div>
+        </div>
+
+        <div style="{{v3}}; flex: 1; flex-wrap: wrap; align-content: flex-start; gap: 9px">
+          <sc-for list="{{themes}}" as="t" hint-placeholder-count="12"><span class="chip" style="{{t.st}}">{{t.n}}</span></sc-for>
+        </div>
+
+        <div style="{{v4}}; flex: 1; flex-direction: column; gap: 14px">
+          <div style="display: flex; height: 40px; border-radius: 10px; overflow: hidden; font-size: 13px; font-weight: 700">
+            <div style="width: {{mood.a}}%; background: #F6DDD3; display: flex; align-items: center; padding-left: 10px; white-space: nowrap; overflow: hidden; transition: width .25s">Unhappy {{mood.an}}</div>
+            <div style="width: {{mood.b}}%; background: #EDEDED; display: flex; align-items: center; padding-left: 10px; white-space: nowrap; overflow: hidden; transition: width .25s">Neutral {{mood.bn}}</div>
+            <div style="width: {{mood.c}}%; background: #DDF0D8; display: flex; align-items: center; padding-left: 10px; white-space: nowrap; overflow: hidden; transition: width .25s">Happy {{mood.cn}}</div>
+          </div>
+          <div style="display: flex; gap: 14px; flex: 1">
+            <sc-for list="{{lenses}}" as="l" hint-placeholder-count="3">
+              <div class="tile" style="flex: 1; {{l.st}}"><div class="big">{{l.v}}</div><div class="sm" style="font-weight: 600; color: #111">{{l.n}}</div><div class="sm">{{l.d}}</div></div>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="{{v5}}; flex: 1; flex-direction: column; justify-content: center; gap: 14px">
+          <div style="display: flex; align-items: stretch; gap: 12px; font-weight: 800">
+            <sc-for list="{{formula}}" as="f" hint-placeholder-count="7">
+              <div style="{{f.st}}"><div style="font-size: 30px">{{f.v}}</div><div style="font-size: 12px; font-weight: 600; color: #666; margin-top: 4px">{{f.l}}</div></div>
+            </sc-for>
+          </div>
+          <div style="font-size: 13.5px; color: #555">Worked example: “Trust broken”. Common, very serious, and 3× more common among people who stopped booking.</div>
+        </div>
+
+        <div style="{{v6}}; flex: 1; flex-direction: column; justify-content: center; gap: 9px">
+          <sc-for list="{{ranks}}" as="k" hint-placeholder-count="5">
+            <div style="display: grid; grid-template-columns: 24px 220px minmax(0, 1fr) 50px; gap: 10px; align-items: center; font-size: 14.5px">
+              <span style="font-weight: 700; color: #999">{{k.i}}</span><span style="font-weight: 600">{{k.n}}</span>
+              <div class="bar"><div style="width: {{k.w}}%; background: {{k.c}}"></div></div><span style="text-align: right; font-weight: 800">{{k.s}}</span>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="{{v7}}; flex: 1; gap: 14px">
+          <sc-for list="{{checks}}" as="c" hint-placeholder-count="3">
+            <div class="tile" style="flex: 1; {{c.st}}"><div class="big">{{c.v}}</div><div class="sm" style="font-weight: 600; color: #111">{{c.n}}</div><div class="sm">{{c.d}}</div></div>
+          </sc-for>
+        </div>
+
+        <div style="{{v8}}; flex: 1; gap: 20px; min-height: 0">
+          <div style="flex: 1.15; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+            <div style="font-size: 12.5px; color: #777">Top 5 themes by score (409 posts). Click a theme to read real posts.</div>
+            <sc-for list="{{race}}" as="r" hint-placeholder-count="5">
+              <button onClick="{{r.pick}}" style="{{r.st}}">
+                <span style="font-weight: 800; color: #999">{{r.i}}</span>
+                <span style="text-align: left"><b style="font-size: 14.5px">{{r.n}}</b><span style="display: block; font-size: 11.5px; color: #777">{{r.m}}</span></span>
+                <span class="bar" style="height: 12px"><span style="display: block; height: 100%; border-radius: 6px; width: {{r.w}}%; background: {{r.c}}; transition: width .25s linear"></span></span>
+                <span style="text-align: right; font-weight: 800">{{r.s}}</span>
+              </button>
+            </sc-for>
+          </div>
+          <div style="flex: 1; min-width: 0; border-left: 1px solid #EAEAEA; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; min-height: 0">
+            <div style="font-size: 15px; font-weight: 800">{{selName}} <span style="font-size: 12px; font-weight: 600; color: #777">{{selMeta}}</span></div>
+            <div style="overflow-y: auto; display: flex; flex-direction: column; gap: 8px; max-height: 238px; padding-right: 6px">
+              <sc-for list="{{reader}}" as="q" hint-placeholder-count="4">
+                <div style="background: #FFF; border: 1px solid #EEE; border-radius: 10px; padding: 9px 11px; font-size: 12.5px; line-height: 1.45; color: #222">“{{q.t}}”<div style="font-size: 11px; color: #888; margin-top: 4px">{{q.src}}</div></div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding-bottom: 8px">
+        <sc-for list="{{cards}}" as="c" hint-placeholder-count="9">
+          <div class="ic" style="{{c.st}}">
+            <span class="qt" style="{{c.qst}}">{{c.q}}</span>
+            <div class="ih">{{c.h}}</div>
+            <div style="font-size: 11.5px; font-weight: 700; {{c.kst}}">{{c.k}}</div>
+            <div class="ib" style="white-space: pre-line; {{c.bst}}">{{c.b}}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</div>
+</template><div id="root"></div>
+<script>
+class DCLogic{constructor(p){this.props=p;this.state={}}setState(o){Object.assign(this.state,o);render()}}
+const TPL=document.getElementById('tpl').innerHTML;let FN=[];
+function get(o,p){return p.split('.').reduce((a,k)=>a==null?a:a[k],o)}
+function sub(t,ctx){return t.replace(/\{\{\s*([\w.]+)\s*\}\}/g,(m,p)=>{const v=get(ctx,p);if(typeof v==='function'){FN.push(v);return '__f('+(FN.length-1)+')'}return v==null?'':String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;')})}
+function __f(i){FN[i]()}
+let comp;
+function render(){FN=[];const v=comp.renderVals();let h=TPL.replace(/<sc-for list="\{\{(\w+)\}\}" as="(\w+)"[^>]*>([\s\S]*?)<\/sc-for>/g,(m,l,a,body)=>(v[l]||[]).map(it=>sub(body,Object.assign({},v,{[a]:it}))).join(''));
+h=sub(h,v).replace(/onClick="__f\((\d+)\)"/g,'onclick="__f($1)"');document.getElementById('root').innerHTML=h}
+
+
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { t: -1, showQ: false, sel: 0 }; this.timer = null; }
+  renderVals() {
+    var self = this, t = this.state.t;
+    var STEP = 24, NSTEP = 7, CARD = 9, NCARD = 9, RACE = 18, END = STEP * NSTEP + RACE + CARD * NCARD + 6;
+    var stage = t < 0 ? 0 : Math.min(8, Math.floor(t / STEP) + 1);
+    var p = t < 0 ? 0 : (stage <= 7 ? Math.min(1, (t - (stage - 1) * STEP) / (STEP * 0.75)) : 1);
+    var ease = function (x) { return 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3); };
+    var nf = function (x) { return Math.round(x).toLocaleString('en-IN'); };
+    var WHO = { ai: ['AI', '#1F5C8B', '#E4EDF4'], person: ['Person', '#C2502E', '#FBF1EC'], code: ['Code', '#6A6862', '#F2F1EE'] };
+    var ST = [
+      ['Collect', 'code', 'Reading public posts from app stores, Reddit and YouTube. No logins, no private pages.'],
+      ['Clean', 'code', 'Removing copies and spam, hiding phone numbers and emails.'],
+      ['Find themes', 'ai', 'BERTopic groups 300 sample posts, gpt-oss-120b names 14 themes, a person keeps 12.'],
+      ['Read the mood', 'ai', 'RoBERTa reads the mood of every post. BART spots “who should I call?” posts.'],
+      ['Score', 'code', 'How often × how serious × how linked to leaving. Counting who left, not who shouted.'],
+      ['Rank', 'code', 'Problems ranked by score in the “something went wrong” lens.'],
+      ['Check the AI', 'person', 'A person tags 20 posts blind and compares. Mistakes are fixed and logged.'],
+      ['Findings', 'code', 'The themes that won, and what the posts tell us. Each finding shows posts read → spoke about it → said this.']
+    ];
+    var running = t >= 0 && t < END;
+    var rail = ST.map(function (s, i) {
+      var n = i + 1, done = stage > n || (t >= END), on = stage === n && !done, w = WHO[s[1]];
+      return {
+        name: s[0], who: w[0], wc: w[1], mark: done ? '✓' : String(n),
+        st: on ? 'background:' + w[2] + ';' : (done ? '' : 'color:#AAA;'),
+        dst: done ? 'background:#111;color:#FFF;' : (on ? 'background:' + w[1] + ';color:#FFF;box-shadow:0 0 0 5px ' + w[2] + ';' : 'background:#F0F0F0;color:#AAA;')
+      };
+    });
+    var show = function (k, disp) { return 'display:' + (stage === k ? (disp || 'flex') : 'none'); };
+    var cur = stage ? ST[stage - 1] : null, cw = cur ? WHO[cur[1]] : null;
+
+    var srcs = [['Google Play', 2800, '#DDEFE1'], ['App Store', 1000, '#E3E8F6'], ['Reddit', 2351, '#FBE3D6'], ['YouTube', 1510, '#F6DCDD']]
+      .map(function (s) { return { n: s[0] + ' posts', v: nf(s[1] * ease(p)), bg: s[2] }; });
+    var cleanChips = [['−729 copies removed', .2], ['−390 spam or empty removed', .45], ['129 posts: personal details hidden', .7]]
+      .map(function (c) { return { t: c[0], st: p >= c[1] ? 'background:#F2F2F2;opacity:1' : 'opacity:0;transform:translateX(-12px)' }; });
+    var TH = [['Trust broken', 'f'], ['App & support problems', 'f'], ['Last-minute cancellations', 'f'], ['Poor work or rude pros', 'f'],
+      ['Not enough pros', 'f'], ['Prices & hidden fees', 'x'], ['Happy, will come back', 'f'], ['Only need it rarely', 'i'],
+      ['Forgot the app', 'i'], ['Went direct to the pro', 'i'], ['Neighbour or WhatsApp tip', 'i'], ['Other', 'f']];
+    var themes = TH.map(function (h, i) {
+      var vis = p * 13 > i + 0.5;
+      var st = h[1] === 'i' ? 'border:1.5px dashed #999;background:#FFF' : (h[1] === 'x' ? 'background:#EEE;color:#888' : 'background:#E4EDF4;color:#123E60');
+      if (i === 0) st = 'background:#C2502E;color:#FFF';
+      return { n: h[0] + (h[1] === 'i' ? ' (to test)' : h[1] === 'x' ? ' (out of scope)' : ''), st: vis ? st : 'opacity:0;transform:scale(.8)' };
+    });
+    var mp = ease(p / 0.6), tot = 6428;
+    var mood = { a: (3773 / tot * 100 * mp).toFixed(1), b: (1336 / tot * 100 * mp).toFixed(1), c: (1319 / tot * 100 * mp).toFixed(1),
+      an: nf(3773 * mp), bn: nf(1336 * mp), cn: nf(1319 * mp) };
+    var lenses = [['Something went wrong', 222, 'unhappy posts', '#F6DDD3'], ['Nothing went wrong', 104, 'neutral or happy posts', '#DDF0D8'], ['Asking who to call', 83, 'quiet leavers’ trace', '#E4EDF4']]
+      .map(function (l, i) { var on = p > 0.6 + i * 0.12; return { n: l[0], v: l[1], d: l[2], st: on ? 'background:' + l[3] : 'opacity:0;background:' + l[3] }; });
+    var F = [['0.16', 'How often', .15], ['×', '', .3], ['2.94', 'How serious (of 3)', .35], ['×', '', .5], ['3.00', 'Link to leaving', .55], ['=', '', .75], ['1.42', 'Score', .8]];
+    var formula = F.map(function (f) {
+      var box = f[1] ? 'border-radius:12px;padding:12px 18px;background:' + (f[1] === 'Score' ? '#111;color:#FFF' : '#F2F2F2') + ';' : 'display:flex;align-items:center;font-size:26px;color:#999;';
+      return { v: f[0], l: f[1], st: box + (p >= f[2] ? 'opacity:1' : 'opacity:0') };
+    });
+    var R = [['Trust broken', 1.42], ['Last-minute cancellations', 0.76], ['App & support problems', 0.70], ['Poor work or rude pros', 0.54], ['Not enough pros', 0.15]];
+    var ranks = R.map(function (r, i) { var e = ease(p * 1.2 - i * 0.08); return { i: i + 1, n: r[0], w: (r[1] / 1.42 * 100 * e).toFixed(0), s: (r[1] * e).toFixed(2), c: i === 0 ? '#C2502E' : '#111' }; });
+    var checks = [[nf(74 * ease(p)) + '%', 'AI agrees with a person', '20 posts tagged blind', '#E4EDF4', 0], [String(Math.round(6 * ease(p * 1.3 - .3))), 'mistakes fixed and logged', 'e.g. AI invented quotes', '#FBF1EC', .3],
+      ['59% → 37%', 'complaints in what the AI read', 'picked fairly across lenses', '#F2F1EE', .55]]
+      .map(function (c) { return { v: c[0], n: c[1], d: c[2], st: p >= c[4] ? 'background:' + c[3] : 'opacity:0;background:' + c[3] }; });
+
+    var C = [
+      ['Expectations', 'Customers judge the job by whether it lasts', '409 read → 67 said what they expected', '29 (43%) want the repair to hold or the warranty honoured.\n12 (18%) want their money back if it fails.', '#FBF1EC'],
+      ['When the need arises', 'The need comes back on its own', '409 read → 64 said what triggered it', '41 (64%) routine · 16 (25%) something broke · 6 (9%) seasonal.\nThe next booking is predictable.', '#F2F6FA'],
+      ['Who they turn to', 'Leavers switch provider; they don’t stop the service', '409 read → 36 named who they used instead', 'Local provider 14 (39%) · another app 10 (28%) · neighbour’s pick 5 · same pro directly 5 · WhatsApp group 2.', '#F2F6FA'],
+      ['In their own words', 'Leavers name the exact moment they gave up', '409 read → 51 from people who left', '“No one showed up, wasted coupon”\n“Technician overcharged and damaged unit”\n“The AI bot… will be why I never book through UC again”', '#F7F7F7'],
+      ['Outside the app', 'Before booking, people ask their community', '409 read → 83 (20%) ask “who should I call?”', '“Any good affordable vacuum cleaning services in Hyd? I see options in Urban Company, but…”\nThe app is one option among neighbours’ tips.', '#F7F7F7'],
+      ['Who returns vs who leaves', 'Reliability decides who comes back', '409 read → 68 said if they came back → 17 back, 51 left', 'Came back (17): all praise the pro, e.g. “Best and on time service with good professionals”.\nLeft (51): felt cheated 17 (33%) · couldn’t get help 13 (25%) · pro cancelled 10 (20%) · poor work 6 (12%).\nThe split is the first job going right, not price.', '#FBF1EC'],
+      ['By service', 'Each service breaks in a different place', 'Posts per service: AC 38 · cleaning 54 · purifier 31', 'AC repair → trust broken 12 (32%).\nCleaning → support problems 13 (24%).\nWater purifier → support problems 17 (55%).', '#F2F6FA'],
+      ['Unmet need', 'Customers want a booking that stays booked', '321 stated a need or reason → 263 matched one', 'Stable, confirmed slots 51 (19%) · no hidden charges 45 (17%) · courteous pros 29 · a repair that lasts 29 · reachable support 28.\nMost tied to leaving: refunds, 9 of 16 (56%) left; warranty honoured, 6 of 19 (32%).', '#FBF1EC'],
+      ['Biggest opportunity', 'Protect trust after the job', 'Trust broken: 10% of all posts → 35% of leavers’ posts', 'About 3× more common among people who left.\nScore 1.13, almost twice the next theme.', '#111']
+    ];
+    var shown = t < 0 ? 0 : Math.max(0, Math.floor((t - STEP * NSTEP - RACE) / CARD) + 1);
+    var cards = C.map(function (c, i) {
+      var on = i < shown, dark = c[4] === '#111';
+      return {
+        q: c[0], h: on ? c[1] : '', k: on ? c[2] : '', kst: dark ? 'color:#F0A58A' : 'color:#8E3A20', b: on ? c[3] : 'Waiting for the engine…',
+        bst: on && dark ? 'color:#E8E8E8' : '',
+        qst: self.state.showQ ? (dark ? 'color:#F0A58A' : '') : 'visibility:hidden',
+        st: on ? 'background:' + c[4] + ';' + (dark ? 'color:#FFF;' : '') + (dark ? '' : 'border:1px solid transparent') : 'background:#FAFAFA;border:1px dashed #E0E0E0;color:#BBB'
+      };
+    });
+
+    var POSTS = {"trust_broken": [{"t": "Pathetic service. I opted for washing machine deep cleaning and now washing machine started to give noise. And uc guys are not helping in any way. And service center gave issue of barring abd it will take charge of 4000 rs. and this barring issue camd after UC guy servicing. Total fraud guy they have now", "s": "app_store", "l": 1}, {"t": "Fraud- 3 Service pack is scam. I have booked 3 Service package but after 1 Service 2 booking not available, I shared payment details so many times, Costumer support is worst experience they will not receive call, and on chat they are asking same thing again and again. They don't even deserve 1 star", "s": "app_store", "l": 0}, {"t": "fraud app. once you buy package, service provider will not be available. once package expires they do.", "s": "play_store", "l": 0}, {"t": "horrible for paint services... I paid advance so they start my house's paint work but now the painter has stopped answering my call and UC is not returning my refund.", "s": "play_store", "l": 0}], "app_and_support_issues": [{"t": "Customer service is terrible. The AI bot is most useless addition to this app and will be why i never book through UC again", "s": "app_store", "l": 1}, {"t": "Need human customer care instead of Ai. I hate AI customer service who can't understand human emotions but just words. Put humans back on customer calls. Or I will not renew next time with you.", "s": "app_store", "l": 1}, {"t": "installed the app, didn't find a valuable service, deleted it, then they sent an offer on WhatsApp, I installed it again, but for all services, either the cart amount was low for the coupon or it wasn't applicable. So I uninstalled it again. what a waste of time", "s": "play_store", "l": 1}, {"t": "Worst service. Cant handle technology wont rectify your problems even if it is more than a month.worst service dont buy and get trapped", "s": "app_store", "l": 0}], "last_minute_cancellations": [{"t": "Worst service. They book it and cancel at last minute- do not rely on this urban company", "s": "app_store", "l": 1}, {"t": "Third class application my service got canceled twice with fake reasons like machine not working and personal emergency of person....shame on you Urban. I have paid full amount of Rs. 5k, but not refunded yet", "s": "play_store", "l": 1}, {"t": "Unprofessional. Starting to think of these guys are frauds. Booked a house help didn't turn up. . Booked a carpenter he cancelled. . Booked another he didn't turn up. . And did not get refumd for any of the cancellations", "s": "app_store", "l": 0}, {"t": "Would not recommend UC. Agents simply cancel in the last min and the chat bot is pathetic.", "s": "play_store", "l": 0}], "poor_service_quality": [{"t": "worst experience..used for for first time bad..given money which I paid for their fault. ..don't use this service", "s": "play_store", "l": 1}, {"t": "Unethical service. The cleaning person spilled over excess cleaning acid over the bathroom tiles and damaged tiles. In compensation UC promised to provide Cashback of money paid for the service to my Card, but silently transferred to wallet and that got expired.", "s": "app_store", "l": 1}, {"t": "Today I booked a three bathroom cleaning package but the service person had cleaned only one bathroom stating that he has other places to visit, now the UC Assistant Riya is not providing me further booking options at the app. what should I do?", "s": "play_store", "l": 0}, {"t": "Beware! There are hidden cost. After booking the slot you will get to know high labour charges and high taxes. Cheating customers!", "s": "play_store", "l": 0}], "professional_availability_constraints": [{"t": "Alternative apps for Urban company Please suggest any alternative apps for Urban company which offer parlour and salon related services. Tried urban company twice and they always cancel even if booked in advance.", "s": "reddit", "l": 1}, {"t": "Excellent. In future I won't go to any parlour outside. I will call UC only .", "s": "app_store", "l": 0}, {"t": "Bhai snabbit use kr lo esse bdhiya service h mai prepay kr di 3 booking ka ek toh us time aa gya then 2nd booking do din se kr rhi bar bar reschedule ka option aata unavailable show krta instant booking toh unavailable h hi mai ek din baad ka schedule ki wo bhi cancel kr diya aur bolta reschedule kro!! disgusting", "s": "play_store", "l": 0}, {"t": "In an emergency there is no help available...I have on leave but no professional available according to my time", "s": "play_store", "l": 0}]};
+    var SRCN = { play_store: 'Google Play', app_store: 'App Store', reddit: 'Reddit', youtube: 'YouTube' };
+    var RC = [['Trust broken', 'trust_broken', 1.13, 40, 17], ['App & support problems', 'app_and_support_issues', 0.63, 83, 13],
+      ['Last-minute cancellations', 'last_minute_cancellations', 0.48, 40, 10], ['Poor work or rude pros', 'poor_service_quality', 0.37, 45, 6],
+      ['Not enough pros', 'professional_availability_constraints', 0.11, 25, 3]];
+    var rp = stage === 8 ? Math.min(1, (t - STEP * NSTEP) / RACE) : 0;
+    if (t >= END) rp = 1;
+    var race = RC.map(function (r, i) {
+      var e = ease(rp * 1.25 - i * 0.06), on = self.state.sel === i;
+      return { i: i + 1, n: r[0], m: r[3] + ' posts · ' + r[4] + ' from people who left', w: (r[2] / 1.13 * 100 * e).toFixed(0), s: (r[2] * e).toFixed(2),
+        c: i === 0 ? '#C2502E' : '#111', pick: function () { self.setState({ sel: i }); },
+        st: 'display:grid;grid-template-columns:22px 210px minmax(0,1fr) 44px;gap:10px;align-items:center;width:100%;cursor:pointer;font:inherit;color:inherit;text-align:left;border-radius:10px;padding:6px 8px;border:1.5px solid ' + (on ? '#111' : 'transparent') + ';background:' + (on ? '#FFF' : 'transparent') };
+    });
+    var sr = RC[self.state.sel];
+    var reader = (POSTS[sr[1]] || []).map(function (q) { return { t: q.t, src: (SRCN[q.s] || q.s) + (q.l ? ' · this person stopped using the app' : '') }; });
+    var tick = function () {
+      var nt = self.state.t + 1;
+      if (nt >= END) { clearInterval(self.timer); self.timer = null; }
+      self.setState({ t: nt });
+    };
+    var start = function () {
+      if (self.timer) clearInterval(self.timer);
+      self.setState({ t: 0 });
+      self.timer = setInterval(tick, 110);
+    };
+    var finished = t >= END;
+    var pill = t < 0 ? 'Ready' : (finished ? 'Done · 9 findings' : (stage <= 7 ? 'Running · step ' + stage + ' of 8' : 'Writing findings'));
+    return {
+      rail: rail, race: race, reader: reader, selName: sr[0], selMeta: '· ' + sr[3] + ' posts, ' + sr[4] + ' left', srcs: srcs, cleanChips: cleanChips, cleanN: nf(7661 - (7661 - 6428) * ease(p)), themes: themes, mood: mood, lenses: lenses,
+      formula: formula, ranks: ranks, checks: checks, cards: cards,
+      v0: show(0), v1: show(1), v2: show(2), v3: show(3), v4: show(4), v5: show(5), v6: show(6), v7: show(7), v8: show(8),
+      stepNo: stage ? 'Step ' + stage + ' of 8' : 'Not started', title: cur ? cur[0] : 'Ready to run',
+      what: cur ? cur[2] : '7,661 public posts · 4 sources · 3 AI models · 1 person checking',
+      whoTag: cw ? cw[0] : '', whoStyle: cw ? 'font-size:12px;font-weight:700;border-radius:999px;padding:4px 12px;background:' + cw[2] + ';color:' + cw[1] : 'display:none',
+      doneTitle: finished ? '409 on-topic posts became 8 findings' : 'Writing findings…',
+      doneSub: 'Each card below is one finding, built from the numbers above. Toggle “Show questions” to see which part of the brief each one answers.',
+      pill: pill, pillStyle: 'font-size:13px;font-weight:700;border-radius:999px;padding:6px 12px;' + (finished ? 'background:#DDF0D8;color:#1E5B2A' : running ? 'background:#FBF1EC;color:#8E3A20' : 'background:#F2F2F2;color:#555'),
+      btn: t < 0 ? '▶  Start' : (finished ? '↺  Replay' : '↺  Restart'), start: start,
+      qLabel: self.state.showQ ? 'Hide questions' : 'Show questions', toggleQ: function () { self.setState({ showQ: !self.state.showQ }); }
+    };
+  }
+}
+
+comp=new Component({});render();</script></body></html>
