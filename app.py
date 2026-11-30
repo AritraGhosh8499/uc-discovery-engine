@@ -101,6 +101,7 @@ def n(x):
 
 html("""<style>
 .block-container{max-width:1240px!important;padding-top:.8rem;padding-bottom:4rem}
+.block-container{max-width:1400px!important;padding-top:.5rem!important}
 header[data-testid="stHeader"]{display:none}
 h1,h2,h3{letter-spacing:-.01em}
 .top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #EAEAEA;padding:6px 0 14px;margin-bottom:28px}
