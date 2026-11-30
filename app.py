@@ -210,8 +210,10 @@ def badge(t):
 
 c3 = run.get("3_discover", {}).get("stats", {})
 html(f'<div class="sec"><div class="step">Step 3 · Find the themes</div><h2>The 12 themes</h2>'
-     f'<p class="lead"><b>What the AI found:</b> BERTopic (with the paraphrase-multilingual-MiniLM model) grouped '
-     f'{c3.get("sample_size", 300)} sample posts into {c3.get("bertopic_clusters", 13)} clusters, and gpt-oss-120b named them: '
+     f'<p class="lead"><b>Posts used:</b> {c3.get("sample_size", 300)} posts, sampled from the {n(c2.get("clean_total", 0))} clean posts '
+     '(' + ", ".join(f'{SRC[k][0]} {v}' for k, v in c3.get("sample_by_source", {}).items() if k in SRC) + ').<br>'
+     f'<b>What the AI found:</b> BERTopic (with the paraphrase-multilingual-MiniLM model) grouped '
+     f'these {c3.get("sample_size", 300)} posts into {c3.get("bertopic_clusters", 13)} clusters, and gpt-oss-120b named them: '
      '14 draft themes.<br><b>The final call:</b> Aritra reviewed them and kept 12. Three overlapping themes were merged '
      'into “Trust broken”, four with no real posts behind them were kept as ideas to test, and pricing was marked out of scope.</p>'
      '<div class="grid">' + "".join(
