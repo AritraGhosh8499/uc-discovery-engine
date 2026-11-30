@@ -494,7 +494,8 @@ def qpanel(no, q, ans, body, base_n, base_txt):
            'margin-left:8px">Too few posts to be sure · test in interviews</span>' if thin else "")
     return (f'<div class="card" style="margin-bottom:18px"><div class="step" style="margin:0">Question {no}{tag}</div>'
             f'<div style="font-size:21px;font-weight:700;margin:4px 0 10px">{esc(q)}</div>'
-            f'<div style="background:#F7F7F7;border-radius:10px;padding:10px 14px;font-size:15.5px;line-height:1.5;margin-bottom:12px">{ans}</div>'
+            f'<div style="background:#F7F7F7;border-radius:10px;padding:10px 14px;font-size:16.5px;font-weight:700;line-height:1.45;margin-bottom:12px">{ans}</div>'
+            + ('<div class="step" style="margin:0 0 4px">Proof</div>' if body else '') +
             f'{body}<div class="hint" style="margin-top:8px">{esc(base_txt)}</div></div>')
 
 
