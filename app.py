@@ -168,7 +168,7 @@ html('<div class="hero"><h1>Why don’t home-service customers book again within
 _demo = Path(__file__).parent / "assets" / "run_demo.html"
 if _demo.exists():
     html('<div class="sec" style="margin-top:32px"><div class="step">Press Start</div><h2>Watch the engine run</h2><p class="lead">The whole engine in 25 seconds: eight steps, then what it found. Scroll down for every step in detail.</p></div>')
-    components.html(_demo.read_text(encoding="utf-8"), height=880, scrolling=False)
+    components.html(_demo.read_text(encoding="utf-8"), height=1180, scrolling=True)
 
 # ------------------------------------------------------------------ 1 collected
 by = c1.get("by_source", {})

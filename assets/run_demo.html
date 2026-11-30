@@ -18,7 +18,7 @@ body{margin:0}
 </style>
 </head><body>
 <template id="tpl">
-<div style="width: 100%; max-width: 1280px; height: 860px; border: 1px solid #EAEAEA; border-radius: 18px; overflow: hidden; box-sizing: border-box; background: #FFFFFF; font-family: Inter, sans-serif; color: #111; display: flex; flex-direction: column">
+<div style="width: 1280px; width: 100%; max-width: 1280px; min-height: 860px; border: 1px solid #EAEAEA; border-radius: 18px; overflow: hidden; box-sizing: border-box; background: #FFFFFF; font-family: Inter, sans-serif; color: #111; display: flex; flex-direction: column">
   <div style="display: flex; align-items: center; justify-content: space-between; padding: 16px 28px; border-bottom: 1px solid #EAEAEA">
     <div>
       <div style="font-size: 18px; font-weight: 800">Repeat-booking discovery engine</div>
@@ -39,7 +39,7 @@ body{margin:0}
     </div>
 
     <div style="flex: 1; min-width: 0; padding: 18px 26px; display: flex; flex-direction: column; gap: 16px">
-      <div style="border: 1px solid #EAEAEA; border-radius: 16px; padding: 18px 22px; height: 300px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; background: #FCFCFC">
+      <div style="border: 1px solid #EAEAEA; border-radius: 16px; padding: 18px 22px; height: 400px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; background: #FCFCFC">
         <div style="display: flex; justify-content: space-between; align-items: baseline">
           <div><span style="font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #777">{{stepNo}}</span>
           <div style="font-size: 22px; font-weight: 800; margin-top: 2px">{{title}}</div></div>
@@ -105,18 +105,36 @@ body{margin:0}
           </sc-for>
         </div>
 
-        <div style="{{v8}}; flex: 1; align-items: center; gap: 20px">
-          <div style="font-size: 56px">✓</div>
-          <div><div style="font-size: 20px; font-weight: 800">{{doneTitle}}</div><div style="font-size: 14px; color: #555; margin-top: 4px">{{doneSub}}</div></div>
+        <div style="{{v8}}; flex: 1; gap: 20px; min-height: 0">
+          <div style="flex: 1.15; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+            <div style="font-size: 12.5px; color: #777">Top 5 themes by score (409 posts). Click a theme to read real posts.</div>
+            <sc-for list="{{race}}" as="r" hint-placeholder-count="5">
+              <button onClick="{{r.pick}}" style="{{r.st}}">
+                <span style="font-weight: 800; color: #999">{{r.i}}</span>
+                <span style="text-align: left"><b style="font-size: 14.5px">{{r.n}}</b><span style="display: block; font-size: 11.5px; color: #777">{{r.m}}</span></span>
+                <span class="bar" style="height: 12px"><span style="display: block; height: 100%; border-radius: 6px; width: {{r.w}}%; background: {{r.c}}; transition: width .25s linear"></span></span>
+                <span style="text-align: right; font-weight: 800">{{r.s}}</span>
+              </button>
+            </sc-for>
+          </div>
+          <div style="flex: 1; min-width: 0; border-left: 1px solid #EAEAEA; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; min-height: 0">
+            <div style="font-size: 15px; font-weight: 800">{{selName}} <span style="font-size: 12px; font-weight: 600; color: #777">{{selMeta}}</span></div>
+            <div style="overflow-y: auto; display: flex; flex-direction: column; gap: 8px; max-height: 238px; padding-right: 6px">
+              <sc-for list="{{reader}}" as="q" hint-placeholder-count="4">
+                <div style="background: #FFF; border: 1px solid #EEE; border-radius: 10px; padding: 9px 11px; font-size: 12.5px; line-height: 1.45; color: #222">“{{q.t}}”<div style="font-size: 11px; color: #888; margin-top: 4px">{{q.src}}</div></div>
+              </sc-for>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; flex: 1">
-        <sc-for list="{{cards}}" as="c" hint-placeholder-count="8">
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding-bottom: 8px">
+        <sc-for list="{{cards}}" as="c" hint-placeholder-count="9">
           <div class="ic" style="{{c.st}}">
             <span class="qt" style="{{c.qst}}">{{c.q}}</span>
             <div class="ih">{{c.h}}</div>
-            <div class="ib" style="{{c.bst}}">{{c.b}}</div>
+            <div style="font-size: 11.5px; font-weight: 700; {{c.kst}}">{{c.k}}</div>
+            <div class="ib" style="white-space: pre-line; {{c.bst}}">{{c.b}}</div>
           </div>
         </sc-for>
       </div>
@@ -136,10 +154,10 @@ h=sub(h,v).replace(/onClick="__f\((\d+)\)"/g,'onclick="__f($1)"');document.getEl
 
 
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { t: -1, showQ: false }; this.timer = null; }
+  constructor(props) { super(props); this.state = { t: -1, showQ: false, sel: 0 }; this.timer = null; }
   renderVals() {
     var self = this, t = this.state.t;
-    var STEP = 24, NSTEP = 7, CARD = 9, NCARD = 8, END = STEP * NSTEP + CARD * NCARD + 6;
+    var STEP = 24, NSTEP = 7, CARD = 9, NCARD = 9, RACE = 18, END = STEP * NSTEP + RACE + CARD * NCARD + 6;
     var stage = t < 0 ? 0 : Math.min(8, Math.floor(t / STEP) + 1);
     var p = t < 0 ? 0 : (stage <= 7 ? Math.min(1, (t - (stage - 1) * STEP) / (STEP * 0.75)) : 1);
     var ease = function (x) { return 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3); };
@@ -153,7 +171,7 @@ class Component extends DCLogic {
       ['Score', 'code', 'How often × how serious × how linked to leaving. Counting who left, not who shouted.'],
       ['Rank', 'code', 'Problems ranked by score in the “something went wrong” lens.'],
       ['Check the AI', 'person', 'A person tags 20 posts blind and compares. Mistakes are fixed and logged.'],
-      ['Findings', 'ai', 'What the posts tell us, with the numbers behind each finding.']
+      ['Findings', 'code', 'The themes that won, and what the posts tell us. Each finding shows posts read → spoke about it → said this.']
     ];
     var running = t >= 0 && t < END;
     var rail = ST.map(function (s, i) {
@@ -197,26 +215,42 @@ class Component extends DCLogic {
       .map(function (c) { return { v: c[0], n: c[1], d: c[2], st: p >= c[4] ? 'background:' + c[3] : 'opacity:0;background:' + c[3] }; });
 
     var C = [
-      ['Expectations', 'They expect the fix to last', '29 of 67 people who said what they expected want a repair that holds, or a warranty honoured. Next: a refund if it goes wrong (12).', '#FBF1EC'],
-      ['When the need arises', 'Most needs come back on a cycle', '41 routine · 16 something broke · 6 seasonal. A routine need is a built-in moment to book again.', '#F2F6FA'],
-      ['Who they turn to', 'When they leave, they go local', 'A local provider 14 · another app 10 · a neighbour’s pick 5 · the same pro directly 5 · a WhatsApp group 2.', '#F2F6FA'],
-      ['In their own words', '“…will be why I never book again”', 'Leavers name the moment it broke: a support bot with no human, a repair that failed, a pro who cancelled twice.', '#F7F7F7'],
-      ['Who returns vs who leaves', 'Leavers felt let down; returners got a reliable pro', '51 left: trust broken 17, app & support 13, cancellations 10. All 17 who came back praise the pro and the job.', '#FBF1EC'],
-      ['By service', 'The problem changes by service', 'AC repair → trust broken · Cleaning → app & support (13 of 54) · Water purifier → app & support (17 of 31).', '#F2F6FA'],
-      ['Unmet need', 'A booking that stays booked', 'Stable, confirmed slots is the top need (51 of 263 posts). Clear refunds is the most linked to leaving: 9 of 16 left.', '#FBF1EC'],
-      ['Biggest opportunity', '#1 fix: keep trust after the job', 'Trust broken is 3.0× more common among people who left. Score 1.42, about twice the next problem.', '#111']
+      ['Expectations', 'Customers judge the job by whether it lasts', '409 read → 67 said what they expected', '29 (43%) want the repair to hold or the warranty honoured.\n12 (18%) want their money back if it fails.', '#FBF1EC'],
+      ['When the need arises', 'The need comes back on its own', '409 read → 64 said what triggered it', '41 (64%) routine · 16 (25%) something broke · 6 (9%) seasonal.\nThe next booking is predictable.', '#F2F6FA'],
+      ['Who they turn to', 'Leavers switch provider; they don’t stop the service', '409 read → 36 named who they used instead', 'Local provider 14 (39%) · another app 10 (28%) · neighbour’s pick 5 · same pro directly 5 · WhatsApp group 2.', '#F2F6FA'],
+      ['In their own words', 'Leavers name the exact moment they gave up', '409 read → 51 from people who left', '“No one showed up, wasted coupon”\n“Technician overcharged and damaged unit”\n“The AI bot… will be why I never book through UC again”', '#F7F7F7'],
+      ['Outside the app', 'Before booking, people ask their community', '409 read → 83 (20%) ask “who should I call?”', '“Any good affordable vacuum cleaning services in Hyd? I see options in Urban Company, but…”\nThe app is one option among neighbours’ tips.', '#F7F7F7'],
+      ['Who returns vs who leaves', 'Reliability decides who comes back', '409 read → 68 said if they came back → 17 back, 51 left', 'Came back (17): all praise the pro, e.g. “Best and on time service with good professionals”.\nLeft (51): felt cheated 17 (33%) · couldn’t get help 13 (25%) · pro cancelled 10 (20%) · poor work 6 (12%).\nThe split is the first job going right, not price.', '#FBF1EC'],
+      ['By service', 'Each service breaks in a different place', 'Posts per service: AC 38 · cleaning 54 · purifier 31', 'AC repair → trust broken 12 (32%).\nCleaning → support problems 13 (24%).\nWater purifier → support problems 17 (55%).', '#F2F6FA'],
+      ['Unmet need', 'Customers want a booking that stays booked', '321 stated a need or reason → 263 matched one', 'Stable, confirmed slots 51 (19%) · no hidden charges 45 (17%) · courteous pros 29 · a repair that lasts 29 · reachable support 28.\nMost tied to leaving: refunds, 9 of 16 (56%) left; warranty honoured, 6 of 19 (32%).', '#FBF1EC'],
+      ['Biggest opportunity', 'Protect trust after the job', 'Trust broken: 10% of all posts → 35% of leavers’ posts', 'About 3× more common among people who left.\nScore 1.13, almost twice the next theme.', '#111']
     ];
-    var shown = t < 0 ? 0 : Math.max(0, Math.floor((t - STEP * NSTEP) / CARD) + 1);
+    var shown = t < 0 ? 0 : Math.max(0, Math.floor((t - STEP * NSTEP - RACE) / CARD) + 1);
     var cards = C.map(function (c, i) {
-      var on = i < shown, dark = c[3] === '#111';
+      var on = i < shown, dark = c[4] === '#111';
       return {
-        q: c[0], h: on ? c[1] : '', b: on ? c[2] : 'Waiting for the engine…',
+        q: c[0], h: on ? c[1] : '', k: on ? c[2] : '', kst: dark ? 'color:#F0A58A' : 'color:#8E3A20', b: on ? c[3] : 'Waiting for the engine…',
         bst: on && dark ? 'color:#E8E8E8' : '',
         qst: self.state.showQ ? (dark ? 'color:#F0A58A' : '') : 'visibility:hidden',
-        st: on ? 'background:' + c[3] + ';' + (dark ? 'color:#FFF;' : '') + (dark ? '' : 'border:1px solid transparent') : 'background:#FAFAFA;border:1px dashed #E0E0E0;color:#BBB'
+        st: on ? 'background:' + c[4] + ';' + (dark ? 'color:#FFF;' : '') + (dark ? '' : 'border:1px solid transparent') : 'background:#FAFAFA;border:1px dashed #E0E0E0;color:#BBB'
       };
     });
 
+    var POSTS = {"trust_broken": [{"t": "Pathetic service. I opted for washing machine deep cleaning and now washing machine started to give noise. And uc guys are not helping in any way. And service center gave issue of barring abd it will take charge of 4000 rs. and this barring issue camd after UC guy servicing. Total fraud guy they have now", "s": "app_store", "l": 1}, {"t": "Fraud- 3 Service pack is scam. I have booked 3 Service package but after 1 Service 2 booking not available, I shared payment details so many times, Costumer support is worst experience they will not receive call, and on chat they are asking same thing again and again. They don't even deserve 1 star", "s": "app_store", "l": 0}, {"t": "fraud app. once you buy package, service provider will not be available. once package expires they do.", "s": "play_store", "l": 0}, {"t": "horrible for paint services... I paid advance so they start my house's paint work but now the painter has stopped answering my call and UC is not returning my refund.", "s": "play_store", "l": 0}], "app_and_support_issues": [{"t": "Customer service is terrible. The AI bot is most useless addition to this app and will be why i never book through UC again", "s": "app_store", "l": 1}, {"t": "Need human customer care instead of Ai. I hate AI customer service who can't understand human emotions but just words. Put humans back on customer calls. Or I will not renew next time with you.", "s": "app_store", "l": 1}, {"t": "installed the app, didn't find a valuable service, deleted it, then they sent an offer on WhatsApp, I installed it again, but for all services, either the cart amount was low for the coupon or it wasn't applicable. So I uninstalled it again. what a waste of time", "s": "play_store", "l": 1}, {"t": "Worst service. Cant handle technology wont rectify your problems even if it is more than a month.worst service dont buy and get trapped", "s": "app_store", "l": 0}], "last_minute_cancellations": [{"t": "Worst service. They book it and cancel at last minute- do not rely on this urban company", "s": "app_store", "l": 1}, {"t": "Third class application my service got canceled twice with fake reasons like machine not working and personal emergency of person....shame on you Urban. I have paid full amount of Rs. 5k, but not refunded yet", "s": "play_store", "l": 1}, {"t": "Unprofessional. Starting to think of these guys are frauds. Booked a house help didn't turn up. . Booked a carpenter he cancelled. . Booked another he didn't turn up. . And did not get refumd for any of the cancellations", "s": "app_store", "l": 0}, {"t": "Would not recommend UC. Agents simply cancel in the last min and the chat bot is pathetic.", "s": "play_store", "l": 0}], "poor_service_quality": [{"t": "worst experience..used for for first time bad..given money which I paid for their fault. ..don't use this service", "s": "play_store", "l": 1}, {"t": "Unethical service. The cleaning person spilled over excess cleaning acid over the bathroom tiles and damaged tiles. In compensation UC promised to provide Cashback of money paid for the service to my Card, but silently transferred to wallet and that got expired.", "s": "app_store", "l": 1}, {"t": "Today I booked a three bathroom cleaning package but the service person had cleaned only one bathroom stating that he has other places to visit, now the UC Assistant Riya is not providing me further booking options at the app. what should I do?", "s": "play_store", "l": 0}, {"t": "Beware! There are hidden cost. After booking the slot you will get to know high labour charges and high taxes. Cheating customers!", "s": "play_store", "l": 0}], "professional_availability_constraints": [{"t": "Alternative apps for Urban company Please suggest any alternative apps for Urban company which offer parlour and salon related services. Tried urban company twice and they always cancel even if booked in advance.", "s": "reddit", "l": 1}, {"t": "Excellent. In future I won't go to any parlour outside. I will call UC only .", "s": "app_store", "l": 0}, {"t": "Bhai snabbit use kr lo esse bdhiya service h mai prepay kr di 3 booking ka ek toh us time aa gya then 2nd booking do din se kr rhi bar bar reschedule ka option aata unavailable show krta instant booking toh unavailable h hi mai ek din baad ka schedule ki wo bhi cancel kr diya aur bolta reschedule kro!! disgusting", "s": "play_store", "l": 0}, {"t": "In an emergency there is no help available...I have on leave but no professional available according to my time", "s": "play_store", "l": 0}]};
+    var SRCN = { play_store: 'Google Play', app_store: 'App Store', reddit: 'Reddit', youtube: 'YouTube' };
+    var RC = [['Trust broken', 'trust_broken', 1.13, 40, 17], ['App & support problems', 'app_and_support_issues', 0.63, 83, 13],
+      ['Last-minute cancellations', 'last_minute_cancellations', 0.48, 40, 10], ['Poor work or rude pros', 'poor_service_quality', 0.37, 45, 6],
+      ['Not enough pros', 'professional_availability_constraints', 0.11, 25, 3]];
+    var rp = stage === 8 ? Math.min(1, (t - STEP * NSTEP) / RACE) : 0;
+    if (t >= END) rp = 1;
+    var race = RC.map(function (r, i) {
+      var e = ease(rp * 1.25 - i * 0.06), on = self.state.sel === i;
+      return { i: i + 1, n: r[0], m: r[3] + ' posts · ' + r[4] + ' from people who left', w: (r[2] / 1.13 * 100 * e).toFixed(0), s: (r[2] * e).toFixed(2),
+        c: i === 0 ? '#C2502E' : '#111', pick: function () { self.setState({ sel: i }); },
+        st: 'display:grid;grid-template-columns:22px 210px minmax(0,1fr) 44px;gap:10px;align-items:center;width:100%;cursor:pointer;font:inherit;color:inherit;text-align:left;border-radius:10px;padding:6px 8px;border:1.5px solid ' + (on ? '#111' : 'transparent') + ';background:' + (on ? '#FFF' : 'transparent') };
+    });
+    var sr = RC[self.state.sel];
+    var reader = (POSTS[sr[1]] || []).map(function (q) { return { t: q.t, src: (SRCN[q.s] || q.s) + (q.l ? ' · this person stopped using the app' : '') }; });
     var tick = function () {
       var nt = self.state.t + 1;
       if (nt >= END) { clearInterval(self.timer); self.timer = null; }
@@ -228,9 +262,9 @@ class Component extends DCLogic {
       self.timer = setInterval(tick, 110);
     };
     var finished = t >= END;
-    var pill = t < 0 ? 'Ready' : (finished ? 'Done · 8 findings' : (stage <= 7 ? 'Running · step ' + stage + ' of 8' : 'Writing findings'));
+    var pill = t < 0 ? 'Ready' : (finished ? 'Done · 9 findings' : (stage <= 7 ? 'Running · step ' + stage + ' of 8' : 'Writing findings'));
     return {
-      rail: rail, srcs: srcs, cleanChips: cleanChips, cleanN: nf(7661 - (7661 - 6428) * ease(p)), themes: themes, mood: mood, lenses: lenses,
+      rail: rail, race: race, reader: reader, selName: sr[0], selMeta: '· ' + sr[3] + ' posts, ' + sr[4] + ' left', srcs: srcs, cleanChips: cleanChips, cleanN: nf(7661 - (7661 - 6428) * ease(p)), themes: themes, mood: mood, lenses: lenses,
       formula: formula, ranks: ranks, checks: checks, cards: cards,
       v0: show(0), v1: show(1), v2: show(2), v3: show(3), v4: show(4), v5: show(5), v6: show(6), v7: show(7), v8: show(8),
       stepNo: stage ? 'Step ' + stage + ' of 8' : 'Not started', title: cur ? cur[0] : 'Ready to run',
