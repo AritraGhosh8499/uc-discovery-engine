@@ -1,0 +1,56 @@
+{
+  "needs": [
+    {
+      "id": "reliable_on_time_arrival",
+      "name": "On‑time professional arrival",
+      "what": "Customers want service professionals to arrive at the scheduled time without last‑minute delays or cancellations."
+    },
+    {
+      "id": "consistent_service_quality",
+      "name": "Consistently good repair work",
+      "what": "Customers expect the work performed to be of professional quality and to remain fixed after the visit."
+    },
+    {
+      "id": "transparent_pricing",
+      "name": "Transparent and upfront pricing",
+      "what": "Customers need clear, itemised cost estimates with no hidden or surprise charges after the service."
+    },
+    {
+      "id": "warranty_honoring",
+      "name": "Warranty claims honored",
+      "what": "Customers expect that any warranty offered on repairs or parts is respected and processed without undue hassle."
+    },
+    {
+      "id": "responsive_customer_support",
+      "name": "Responsive customer support",
+      "what": "Customers want quick, reachable assistance (phone, chat, or in‑app) when issues arise, without endless loops or unhelpful bots."
+    },
+    {
+      "id": "stable_booking_slots",
+      "name": "Stable and confirmable booking slots",
+      "what": "Customers need the ability to book a slot that will not be arbitrarily rescheduled or cancelled without their consent."
+    },
+    {
+      "id": "professional_behavior",
+      "name": "Professional and courteous staff",
+      "what": "Customers expect service personnel to behave respectfully, avoid rudeness, and follow through on the agreed work."
+    },
+    {
+      "id": "effective_app_functionality",
+      "name": "Reliable app experience",
+      "what": "Customers require the app to work smoothly for booking, tracking, and rating without bugs, forced ratings, or missing features."
+    },
+    {
+      "id": "clear_refund_process",
+      "name": "Clear and timely refunds",
+      "what": "Customers want a straightforward refund process when services are cancelled, no‑show, or unsatisfactory."
+    },
+    {
+      "id": "accurate_diagnosis_and_parts",
+      "name": "Accurate diagnosis and correct parts",
+      "what": "Customers expect technicians to correctly identify issues and use the right parts, avoiding unnecessary replacements or damage."
+    }
+  ],
+  "model": "openai/gpt-oss-120b",
+  "sample": 160
+}
