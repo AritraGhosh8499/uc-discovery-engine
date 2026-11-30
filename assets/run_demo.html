@@ -8,7 +8,7 @@
 html,body{margin:0;background:#FFF;font-family:Inter,system-ui,sans-serif;color:#111}
 .app{height:100vh;min-height:640px;display:flex;flex-direction:column;border:1px solid #EAEAEA;border-radius:16px;overflow:hidden}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px;border-bottom:1px solid #EAEAEA;flex-wrap:wrap}
-.top b{font-size:16px}.top small{display:block;font-size:12px;color:#666}
+.top b{font-size:19px;font-weight:800}.top small{display:block;font-size:13.5px;color:#555;margin-top:2px}
 .ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .btn{border:1px solid #DDD;background:#FFF;border-radius:999px;padding:7px 13px;font:600 13px Inter,sans-serif;cursor:pointer;color:#111}
 .btn:disabled{opacity:.35;cursor:default}
@@ -95,7 +95,11 @@ function full(k) { return k >= 9 ? END : (k - 1) * STEP + Math.ceil(STEP * 0.8);
 
 function stageHtml(k, p, t) {
   var h = '';
-  if (k === 0) return '<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#777"><div style="font-size:40px">▶</div><div>Press Start to watch the engine work. Pause or click any step to read it at your own pace.</div></div>';
+  if (k === 0) return '<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:10px">' +
+    '<div style="font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#C2502E">AI discovery engine</div>' +
+    '<div style="font-size:34px;font-weight:800;line-height:1.15;max-width:640px">7,661 public posts in.<br>9 findings and the #1 thing to fix out.</div>' +
+    '<div style="font-size:15px;color:#555;max-width:560px">Watch every step happen: collect, clean, find themes, read the mood, score, rank, check the AI. Pause or click any step to read it at your own pace.</div>' +
+    '<button class="btn main" onclick="start()" style="font-size:18px;padding:14px 34px;margin-top:6px;flex:none;height:auto;align-self:center;white-space:nowrap">▶ Start the engine</button></div>';
   if (k === 1) return '<div class="row" style="flex:1">' + [['Google Play', 2800, '#DDEFE1'], ['App Store', 1000, '#E3E8F6'], ['Reddit', 2351, '#FBE3D6'], ['YouTube', 1510, '#F6DCDD']].map(function (s) {
       return '<div class="tile" style="background:' + s[2] + '"><div class="big">' + nf(s[1] * ease(p)) + '</div><div class="sm">' + s[0] + ' posts</div></div>'; }).join('') +
     '</div><div class="hint">Total: ' + nf(7661 * ease(p)) + ' public posts</div>';

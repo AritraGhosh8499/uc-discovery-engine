@@ -100,7 +100,7 @@ def n(x):
 
 
 html("""<style>
-.block-container{max-width:1180px!important;padding-top:1.2rem;padding-bottom:4rem}
+.block-container{max-width:1240px!important;padding-top:.8rem;padding-bottom:4rem}
 header[data-testid="stHeader"]{display:none}
 h1,h2,h3{letter-spacing:-.01em}
 .top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #EAEAEA;padding:6px 0 14px;margin-bottom:28px}
@@ -158,17 +158,28 @@ details .subs{padding:4px 0 14px 18px}
  .rk{grid-template-columns:24px minmax(0,1fr) 54px}.rk .trk{display:none}.subr{grid-template-columns:minmax(0,1fr) 90px}.subr .trk{display:none}.arrow{display:none}}
 </style>""")
 
-# ------------------------------------------------------------------ header
-html('<div class="top"><b>Repeat-booking discovery engine</b><span>Product case study · Part 1 · public data only</span></div>')
-html('<div class="hero"><h1>Why don’t home-service customers book again within 90 days?</h1>'
-     '<p>An AI engine read thousands of public posts about a home-services app in India. This page shows every step, '
-     'from raw posts to a ranked list of reasons, with the numbers at each step.</p></div>')
-
-# ------------------------------------------------------------------ 0 run the engine (animated overview)
+# ------------------------------------------------------------------ the engine is the first screen
 _demo = Path(__file__).parent / "assets" / "run_demo.html"
 if _demo.exists():
-    html('<div class="sec" style="margin-top:32px"><div class="step">Press Start</div><h2>Watch the engine run</h2><p class="lead">Press Start to watch it run, or Pause and click any step to read it at your own pace. Scroll down for every step in detail.</p></div>')
-    components.html(_demo.read_text(encoding="utf-8"), height=700, scrolling=False)
+    components.html(_demo.read_text(encoding="utf-8"), height=690, scrolling=False)
+
+FOOT = ('<div class="foot">Built from public posts only: Google Play, App Store, Reddit and YouTube. No logins, no usernames. '
+     'Not affiliated with any company named in the posts. Code and data: '
+     '<a href="https://github.com/AritraGhosh8499/uc-discovery-engine">GitHub</a>.</div>')
+
+# ------------------------------------------------------------------ explore gate
+html('<div style="margin-top:36px;border-top:1px solid #EAEAEA;padding-top:22px"><div class="step">Want the proof?</div>'
+     '<h2 style="font-size:26px;font-weight:800;margin:0 0 6px">Explore in detail</h2>'
+     '<p class="lead" style="margin-bottom:10px">Every step with its numbers: sources, cleaning, the 12 themes, the scoring maths, '
+     'rankings with sub-reasons, the bias checks, the AI accuracy check, and answers to all 8 questions.</p></div>')
+_c1, _c2 = st.columns([1, 3])
+with _c1:
+    if st.button("Hide details ↑" if st.session_state.get("explore") else "Explore in detail ↓", type="primary", width="stretch"):
+        st.session_state["explore"] = not st.session_state.get("explore", False)
+        st.rerun()
+if not st.session_state.get("explore"):
+    html(FOOT)
+    st.stop()
 
 # ------------------------------------------------------------------ 1 collected
 by = c1.get("by_source", {})
@@ -610,6 +621,4 @@ html(f'<div class="warn"><h3>Read this before trusting the numbers</h3>'
      '20 posts is a lead to test in the Part 2 interviews, not a finding. The AI agreed with a human on '
      f'{c8.get("golden_overall", 0.736) * 100:.0f}% of fields in a 20-post blind check.</p></div>')
 
-html('<div class="foot">Built from public posts only: Google Play, App Store, Reddit and YouTube. No logins, no usernames. '
-     'Not affiliated with any company named in the posts. Code and data: '
-     '<a href="https://github.com/AritraGhosh8499/uc-discovery-engine">GitHub</a>.</div>')
+html(FOOT)
