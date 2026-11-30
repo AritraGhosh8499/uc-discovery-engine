@@ -321,6 +321,83 @@ for tab, k in zip(tabs, LENS):
         html("".join(out) or '<p class="hint">No posts in this lens yet.</p>')
 html('</div>')
 
+# ------------------------------------------------------------------ 7 insights
+CATN = {"ac_appliance_repair": "AC & appliance repair", "cleaning": "cleaning", "water_purifier": "water purifiers",
+        "home_other": "other home services", "salon_women": "salon at home", "electrical": "electrician jobs",
+        "plumbing": "plumbing", "app_general": "the app itself", "painting": "painting", "carpentry": "carpentry"}
+ALTN = {"local_provider": "a local provider", "other_platform": "another app", "neighbour_referral": "a neighbour's pick",
+        "direct_to_same_professional": "the same pro, directly", "whatsapp_society_group": "a WhatsApp or society group"}
+html('<div class="sec"><div class="step">Step 7 · Insights</div><h2>What the numbers say</h2>'
+     '<p class="lead">The top three things to fix, each built from the ranking, the sub-reasons, the service most '
+     'affected, where people go instead, and a customer’s own words.</p>')
+top = [r["theme"] for r in scores.get("per_view", {}).get("A_bad_experience", [])
+       if r["theme"] not in ("other", "positive_experience_loyalty") and not r.get("out_of_scope")][:3]
+ins = []
+for i, t in enumerate(top, 1):
+    g = S[S.theme == t]
+    left = g[g.repeat_signal == "didnt_return"]
+    sg = SUB[SUB.theme == t].sub_reason.value_counts() if len(SUB) and "theme" in SUB else pd.Series(dtype=int)
+    sg = sg[sg.index != "other"]
+    cat = g.category[~g.category.isin(["unknown", None])].value_counts()
+    alt = g.alternative_used[g.alternative_used.isin(list(ALTN))].value_counts()
+    q = (left if len(left) else g)
+    q = q[q.text.str.len().between(60, 400)].sort_values("severity", ascending=False)
+    quote = q.iloc[0] if len(q) else None
+    bits = [f'<b>{len(g)} posts</b>, {len(left)} from people who stopped using the app']
+    if len(sg):
+        bits.append(f'biggest sub-reason: <b>{esc(SUBS[t][sg.index[0]][0].lower())}</b> ({int(sg.iloc[0])} posts)')
+    if len(cat):
+        bits.append(f'hits <b>{esc(CATN.get(cat.index[0], cat.index[0].replace("_", " ")))}</b> hardest')
+    if len(alt):
+        bits.append(f'they turn to <b>{esc(ALTN[alt.index[0]])}</b>')
+    qt = ""
+    if quote is not None:
+        txt = str(quote.text)
+        txt = txt if len(txt) <= 240 else txt[:240].rsplit(" ", 1)[0] + "…"
+        qt = (f'<div style="font-style:italic;font-size:15px;color:#333;border-left:3px solid #DDD;padding-left:12px;'
+              f'margin-top:12px">“{esc(txt)}”<div class="hint" style="font-style:normal;margin-top:4px">'
+              f'{esc(SRC.get(quote.source, (quote.source,))[0])}</div></div>')
+    ins.append(f'<div class="card" style="background:{TILE.get(t, "#F7F7F7")};border:none">'
+               f'<div style="font-size:13px;font-weight:700;color:#555">#{i} THING TO FIX</div>'
+               f'<div style="font-size:24px;font-weight:800;margin:4px 0 8px">{esc(pname(t))}</div>'
+               f'<p style="margin:0;font-size:15px;line-height:1.55">' + " · ".join(bits) + f'.</p>{qt}</div>')
+html('<div class="grid wide" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">' + "".join(ins) + '</div></div>')
+
+# ------------------------------------------------------------------ 8 validation
+gold = jload("golden_report.json", {}) or {}
+btj = jload("bertopic_agreement.json", {}) or {}
+pf = gold.get("per_field_agreement", {})
+FN = {"wdic": "Asking who to call?", "repeat_signal": "Did they come back?", "alternative_used": "Who they used instead",
+      "tone": "Mood", "theme": "Main theme"}
+bars = "".join(
+    f'<div class="row"><div class="nm">{FN.get(k, k)}</div><div class="trk"><div style="width:{v * 100:.0f}%"></div></div>'
+    f'<div class="ct">{v * 100:.0f}%</div></div>' for k, v in sorted(pf.items(), key=lambda kv: -kv[1]))
+corr = pd.read_csv(D / "corrections.csv") if (D / "corrections.csv").exists() else pd.DataFrame()
+STEPN = {"3a_discover": "Finding themes", "3b_label": "Tagging", "7_score": "Scoring"}
+crows = "".join(
+    f'<div class="part"><b>{esc(STEPN.get(c.stage, c.stage))} · {esc(c.field)}</b>'
+    f'<p><b>AI:</b> {esc(str(c.ai_value)[:150])}{"…" if len(str(c.ai_value)) > 150 else ""}</p>'
+    f'<p><b>Fixed:</b> {esc(str(c.corrected_value)[:150])}{"…" if len(str(c.corrected_value)) > 150 else ""}</p>'
+    f'<p class="hint">Why: {esc(str(c.why)[:200])}{"…" if len(str(c.why)) > 200 else ""}</p></div>'
+    for c in corr.itertuples())
+html(f'<div class="sec"><div class="step">Step 8 · Check the AI</div><h2>Can you trust it?</h2>'
+     f'<p class="lead">Three checks: a person tagged {gold.get("n_items", 20)} posts blind and compared with the AI; a second, '
+     'non-AI method (BERTopic) was compared with the AI’s themes; and every mistake we found and fixed is logged.</p>'
+     '<div class="grid wide" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">'
+     f'<div class="card"><div style="font-size:18px;font-weight:700">Blind check · {gold.get("overall", 0) * 100:.0f}% agreement</div>'
+     f'<p class="hint" style="margin:4px 0 10px">Aritra tagged {gold.get("n_items", 20)} posts without seeing the AI’s answers.</p>{bars}</div>'
+     '<div class="card"><div style="font-size:18px;font-weight:700">Where the AI slips</div>'
+     '<ul style="font-size:15px;line-height:1.6;padding-left:18px;margin:10px 0 0">'
+     '<li><b>Main theme:</b> 4 of its 7 misses put a post under “App &amp; support” that a person saw as poor work or off-topic.</li>'
+     '<li><b>Mood:</b> twice it read a complaint as positive (sarcasm is a known weak spot for mood models).</li>'
+     '<li><b>Did they come back:</b> it said “not stated” 3 times when the person had said, so leavers are slightly undercounted.</li>'
+     '<li><b>Who they used:</b> it wrote “none” 4 times when the post simply didn’t say.</li></ul>'
+     f'<p class="hint" style="margin-top:10px">Second opinion: BERTopic’s clusters match the AI’s themes on '
+     f'{btj.get("cluster_theme_agreement", 0) * 100:.0f}% of {btj.get("n", 0)} posts. Low, as expected for a short-text clustering tool, '
+     'which is why a person makes the final call on themes.</p></div></div>'
+     f'<div style="font-size:18px;font-weight:700;margin:26px 0 10px">Corrections log · {len(corr)} fixes</div>'
+     f'<div class="grid wide" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">{crows}</div></div>')
+
 # ------------------------------------------------------------------ 8 disclaimer
 n_lab = c6.get("labelled", 1000)
 n_rel = int(L.relevant.fillna(False).astype(bool).sum()) if len(L) and "relevant" in L else 432
