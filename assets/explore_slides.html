@@ -214,9 +214,9 @@ P.push({t: 'Clean', r: () => {
 P.push({t: 'Themes', r: () => {
   const t = D.themes, top = t.cl.filter(x => !/^noise|^unnamed/i.test(x[0])).sort((a, b) => b[1] - a[1]).slice(0, 4);
   return head('Step 3 · Find the themes', `<b>12 themes</b>: suggested by AI, decided by a person`,
-    `BERTopic grouped a sample of ${t.sample} posts by meaning, an AI named the groups, and Aritra reviewed the drafts: three overlapping themes merged into “Trust broken”, four quiet reasons kept as ideas to test, pricing marked out of scope.`)
+    `The 12 themes come from <b>${t.sample} posts</b>, a random sample of the ${N(D.warn.clean)} clean posts from all four sources. BERTopic grouped them by meaning, an AI named the groups, and Aritra reviewed the drafts: three overlapping themes merged into “Trust broken”, four quiet reasons kept as ideas to test, pricing marked out of scope.`)
    + `<div class="g2" style="grid-template-columns:1.2fr 1fr"><div class="dotbox" id="dotbox"></div>
-      <div class="funnel">${[[t.sample, 'posts sampled from all four sources'], [t.clusters, 'groups found by BERTopic (plus ' + t.unclustered + ' that fit none)'], [t.drafts.length, 'draft themes named by the AI'], [12, 'themes kept after a person’s review']]
+      <div class="funnel">${[[t.sample, 'posts read to find the themes (sampled from ' + N(D.warn.clean) + ' clean posts, all four sources)'], [t.clusters, 'groups found by BERTopic (plus ' + t.unclustered + ' that fit none)'], [t.drafts.length, 'draft themes named by the AI'], [12, 'themes kept after a person’s review']]
         .map((x, i) => `<div class="fn rise" style="animation-delay:${400 + i * 550}ms"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}
         <div class="rise" style="animation-delay:2.6s;font-size:13.5px;color:#666">Biggest groups: ${top.map(x => E(x[0]) + ' (' + x[1] + ')').join(' · ')}</div></div></div>`
    + `<div class="g6" style="margin-top:16px">${t.tiles.map((x, i) => `<div class="tt pop" title="${E(x.what)}" style="background:${x.bg};animation-delay:${2800 + i * 70}ms">${x.badge !== 'Found in posts' ? `<em>${E(x.badge)}</em>` : ''}<b>${x.n}</b><div>${E(x.name)}</div></div>`).join('')}</div>`
