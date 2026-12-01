@@ -12,6 +12,7 @@ Run:  python -m engine.company_view
 """
 from __future__ import annotations
 
+import hashlib
 import io
 import json
 import re
@@ -105,19 +106,47 @@ def run():
         "id": {"type": "string"}, "theme": {"type": "string", "enum": ids},
         "says": {"type": "string"}, "has_number": {"type": "boolean"}}, "required": ["id", "theme", "says", "has_number"]}}},
         "required": ["items"]}
-    out = {}
-    for i in range(0, len(rows), 8):
-        grp = rows[i:i + 8]
+    # Cache every tagged paragraph so a crash or a daily limit never loses work; re-runs skip what is done.
+    cache = OUT / "tags.jsonl"
+    key = lambda r: hashlib.sha1(f"{r['url']}#{r['page']}#{r['text']}".encode()).hexdigest()[:16]  # noqa: E731
+    done = {}
+    if cache.exists():
+        for line in cache.read_text(encoding="utf-8").splitlines():
+            d = json.loads(line)
+            done[d["key"]] = d
+    out = {r["id"]: done[key(r)] for r in rows if key(r) in done}
+    todo = [r for r in rows if r["id"] not in out]
+    print(f"[company] {len(out)} paragraphs already tagged, {len(todo)} to go")
+
+    def tag(grp):
         body = "\n\n".join(f"[{r['id']}] ({r['doc']}, p.{r['page']}) {r['text'][:1500]}" for r in grp)
-        try:
-            res = llm.chat_json(sysp, body, schema, max_tokens=2500)
-        except llm.DailyLimit as e:
-            print(f"[company] Groq daily limit reached; retry in {e.retry_in}. Kept {len(out)} so far.")
-            break
-        for it in res.get("items", []):
-            if it.get("id") in {r["id"] for r in grp}:
-                out[it["id"]] = it
-        print(f"[company] tagged {min(i + 8, len(rows))}/{len(rows)}")
+        res = llm.chat_json(sysp, body, schema, max_tokens=2500)
+        return {it["id"]: it for it in res.get("items", []) if it.get("id") in {r["id"] for r in grp}}
+
+    with cache.open("a", encoding="utf-8") as f:
+        for i in range(0, len(todo), 8):
+            grp = todo[i:i + 8]
+            try:
+                got = tag(grp)
+            except llm.DailyLimit as e:
+                print(f"[company] Groq daily limit reached; retry in {e.retry_in}. {len(out)} tagged so far (saved).")
+                break
+            except Exception as e:  # noqa: BLE001  e.g. the model returned JSON that failed validation
+                print(f"[company] batch failed ({str(e)[:80]}); retrying one paragraph at a time")
+                got = {}
+                for r in grp:
+                    try:
+                        got.update(tag([r]))
+                    except llm.DailyLimit:
+                        raise
+                    except Exception as e2:  # noqa: BLE001
+                        print(f"[company] skipped paragraph {r['id']}: {str(e2)[:80]}")
+            for r in grp:
+                if r["id"] in got:
+                    out[r["id"]] = got[r["id"]]
+                    f.write(json.dumps({**got[r["id"]], "key": key(r)}, ensure_ascii=False) + "\n")
+            f.flush()
+            print(f"[company] tagged {len(out)}/{len(rows)}")
     by = {}
     for r in rows:
         t = out.get(r["id"])
