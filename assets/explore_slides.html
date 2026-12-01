@@ -87,6 +87,9 @@ ul.clean{margin:8px 0 0;padding-left:18px;font-size:15.5px;line-height:1.6}
 @media (max-width:760px){.cmp{grid-template-columns:1fr 1fr}.cmp>b,.cmp>div:last-child{grid-column:1/-1}.cmp.hd{display:none}}
 .cov{display:grid;grid-template-columns:52px minmax(0,1.4fr) 90px 80px minmax(0,1.2fr);gap:12px;align-items:center;padding:10px 0;font-size:14.5px}
 @media (max-width:760px){.cov{grid-template-columns:44px 1fr;gap:4px 10px}.cov>div{grid-column:2}.cov>div:nth-child(3){text-align:left!important}}
+.fnl{display:grid;grid-template-columns:80px minmax(0,1fr) minmax(0,1.4fr);gap:16px;align-items:center;padding:10px 0;font-size:14.5px;border-bottom:1px solid #F3F3F3}
+.fnl>b{font-size:22px;text-align:right}.fnl i{display:block;font-style:normal;color:#666;font-size:13.5px;line-height:1.4}
+@media (max-width:760px){.fnl{grid-template-columns:60px 1fr}.fnl span{grid-column:2}}
 .flw{display:grid;grid-template-columns:34px 150px 140px 1fr;gap:12px;align-items:baseline;padding:9px 0}
 @media (max-width:760px){.flw{grid-template-columns:28px 1fr;gap:4px 10px}.flw>div{grid-column:2}}
 .fn{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid #F0F0F0;padding:8px 0}
@@ -205,19 +208,33 @@ P.push({t: 'Start', r: () => {
 P.push({t: 'The flow', r: () => {
   const S = [
     ['Collect', N(D.collect.total) + ' posts', 'Public posts from Google Play, App Store, YouTube and Reddit.', 'UC’s own data isn’t available, so we listen to customers in public.'],
-    ['Clean', N(D.warn.clean) + ' posts', 'Copies and spam removed; phone numbers, emails and usernames hidden.', 'Copies inflate counts; personal details must never be stored.'],
-    ['Find the themes', D.themes.sample + ' → 12 themes', 'BERTopic groups a random sample by meaning, an AI names the groups, a person reviews every theme.', 'The same reasons repeat quickly, so a sample is enough to find them.'],
-    ['Read the mood', 'all ' + N(D.warn.clean), 'Each post: negative, neutral or positive; Reddit posts asking “who should I call?” are flagged.', 'Splits posts into 3 lenses so complaints can’t drown out everyone else.'],
-    ['Tag & score', N(D.warn.lab) + ' → ' + N(D.warn.sc), 'A balanced sample (a third per lens) tagged by AI: theme, service, came back or not. Score = how common × how serious × how strongly it comes with “I didn’t come back”.', 'Rank by who left, not by who shouted.'],
+    ['Clean', N(D.warn.clean) + ' posts', `Removed ${N(D.collect.total - D.warn.clean)}: ${N(D.collect.total - D.warn.clean - D.clean.dup - D.clean.spam)} empty (emoji only), ${N(D.clean.dup)} copies, ${N(D.clean.spam)} spam. Phone numbers, emails and usernames hidden.`, 'Copies inflate counts; personal details must never be stored.'],
+    ['Find the themes', `${D.themes.sample} of ${N(D.warn.clean)} → 12 themes`, `A random ${D.themes.sample} posts are read just to discover WHICH themes exist: BERTopic groups them by meaning, an AI names the groups, a person reviews every theme. The other posts are not thrown away; the themes are counted on them in step 5.`, 'The same reasons repeat quickly, so a sample is enough to find them.'],
+    ['Read the mood', 'all ' + N(D.warn.clean), 'Every clean post gets a mood (negative, neutral, positive); Reddit posts asking “who should I call?” are flagged.', 'Splits posts into 3 lenses so complaints can’t drown out everyone else.'],
+    ['Tag & score', `${N(D.warn.lab)} → ${N(D.warn.sc)}`, `${N(D.clean.low)} posts say almost nothing (“good app”), leaving ${N(D.clean.inf)} with something to say. A balanced ${N(D.warn.lab)} of those (a third per lens) get the detailed AI tagging: the free AI service has a daily cap. ${N(D.warn.lab - D.warn.rel)} turn out not to be about UC home services and ${N(D.warn.rel - D.warn.sc)} are InstaHelp (outside the 90-day metric), leaving ${N(D.warn.sc)} to score.`, 'Enough to rank themes; the mood and lens counts still cover all posts.'],
     ['Rank', 'top 5', 'Each lens ranked on its own, then combined.', 'Shows what to fix first.'],
     ['Bias check', '2 biases', 'Angry people post more; quiet leavers post nothing.', 'Says what the engine corrects and what it can’t.'],
     ['Check the AI', '20 posts', 'A person tagged posts by hand and compared with the AI.', 'Shows how far to trust the AI.'],
     ['Answers', '8 questions', 'One-line answers to the brief, each backed by real posts.', 'The result.']];
   return head('The whole flow', 'From <b>public posts</b> to <b>what to fix first</b>, in 9 steps',
-    'What each step does, how many posts it works on, and why it is there.')
+    'What each step does, how many posts it works on, and why it is there. The next page explains why the numbers get smaller.')
    + `<div class="card" style="padding:6px 18px">${S.map((s, i) => `<div class="rise flw" style="border-bottom:${i < S.length - 1 ? '1px solid #F0F0F0' : '0'};animation-delay:${150 + i * 90}ms">
         <b style="font-size:15px;color:#C2502E">${i + 1}</b><b style="font-size:15px">${E(s[0])}</b><span style="font-weight:800;font-size:15px">${E(s[1])}</span>
         <div style="font-size:14px;line-height:1.45">${E(s[2])}<br><span style="color:#777">Why: ${E(s[3])}</span></div></div>`).join('')}</div>`;
+}});
+
+P.push({t: 'Why fewer posts', r: () => {
+  const F = [[D.collect.total, 'public posts collected', 'From Google Play, App Store, Reddit and YouTube.'],
+    [D.warn.clean, 'clean posts', `${N(D.collect.total - D.warn.clean)} removed: empty (emoji only), exact copies and spam.`],
+    [D.clean.inf, 'have something to say', `${N(D.clean.low)} say almost nothing (“good app”, “worst”), so there is nothing to tag.`],
+    [D.warn.lab, 'tagged in detail by AI', 'A balanced sample, a third from each lens. The detailed tagging runs on a free AI service with a daily cap.'],
+    [D.warn.sc, 'about UC home services, scored', `${N(D.warn.lab - D.warn.rel)} turned out not to be about UC home services (mostly Reddit chatter); ${N(D.warn.rel - D.warn.sc)} were InstaHelp, which the 90-day metric excludes.`]];
+  return head('Why the numbers get smaller', `<b>${N(D.collect.total)}</b> posts in, <b>${N(D.warn.sc)}</b> read in detail, nothing dropped silently`,
+    `Every one of the ${N(D.warn.clean)} clean posts still gets a mood and counts in the lens sizes. Only the detailed 13-field AI tagging runs on a sample, and ${N(D.warn.sc)} posts are enough to rank the themes.`)
+   + `<div class="card" style="padding:10px 20px">${F.map((f, i) => `<div class="fnl rise" style="animation-delay:${150 + i * 300}ms"><b>${cu(f[0], 150 + i * 300)}</b>
+        <div class="trk"><div data-w="${Math.max(6, 100 * Math.sqrt(f[0] / F[0][0]))}" data-d="${150 + i * 300}"></div></div>
+        <span><b style="font-size:15px;display:block;text-align:left">${f[1]}</b><i>${E(f[2])}</i></span></div>`).join('')}</div>`
+   + `<div class="base">Bar lengths use a square-root scale so the small numbers stay visible.</div>`;
 }});
 
 P.push({t: 'Collect', r: () => {

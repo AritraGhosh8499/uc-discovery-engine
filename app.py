@@ -212,7 +212,8 @@ X["collect"] = {"total": int(c2.get("raw_total", sum(by.values()))),
                         for s in ["play_store", "app_store", "reddit", "youtube"]]}
 X["clean"] = {"raw": int(c2.get("raw_total", 0)), "dup": int(c2.get("dropped_duplicates", 0)),
               "spam": int(c2.get("dropped_spam_or_no_signal", 0)), "pii": int(c2.get("masked_pii_posts", 0)),
-              "clean": int(c2.get("clean_total", 0)),
+              "clean": int(c2.get("clean_total", 0)), "inf": int(c2.get("for_labelling", 0)),
+              "low": int(c2.get("low_info", 0)),
               "by": [[SRC[s][0], int(v), SRC[s][2]] for s, v in c2.get("clean_by_source", {}).items() if s in SRC]}
 
 order = ["upsold_or_misdiagnosed", "damage_or_theft", "warranty_refused", "app_and_support_issues", "last_minute_cancellations", "poor_service_quality",
