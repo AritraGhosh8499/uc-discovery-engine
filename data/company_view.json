@@ -1,0 +1,321 @@
+{
+  "docs": [
+    "Earnings call Q4 FY26",
+    "Shareholder letter Q2 FY26",
+    "Shareholder letter Q2 FY27",
+    "Shareholder letter Q3 FY26"
+  ],
+  "pending_docs": [
+    "Earnings call Q2 FY27"
+  ],
+  "paragraphs": 368,
+  "found": 479,
+  "tagged": 368,
+  "on_customer_themes": 81,
+  "themes": {
+    "repeat_and_retention": {
+      "name": "Repeat use and retention",
+      "n": 36,
+      "items": [
+        {
+          "says": "Growth driven by higher new user acquisition and supported by improved customer retention and repeat rates.",
+          "number": true,
+          "doc": "Shareholder letter Q2 FY26",
+          "page": 15,
+          "url": "https://nsearchives.nseindia.com/corporate/URBANCO_01112025144033_shareholdersletterfinal.pdf",
+          "quote": "Our International business in UAE and Singapore (Ex KSA) delivered strong performance, with NTV up 73% YoY to INR 160 Cr and revenue up 66% YoY to INR 41 Cr. Growth was broad-based across categories, driven by higher new user acquisition and supported by improved customer retention and repeat rates. The combined business achieved Adjusted EBITDA breakeven this quarter, supported by strong growth a"
+        },
+        {
+          "says": "Early trends in customer retention and repeat rates are encouraging.",
+          "number": true,
+          "doc": "Shareholder letter Q2 FY26",
+          "page": 15,
+          "url": "https://nsearchives.nseindia.com/corporate/URBANCO_01112025144033_shareholdersletterfinal.pdf",
+          "quote": "Our newly launched housekeeping service – Insta Help has scaled rapidly, reaching 468K orders in October 2025 (~15% of India orders) within just eight months of launch, despite limited geographic coverage. Early trends in customer retention and repeat rates are encouraging, though steady-state behaviour will take time to mature. We are excited about the strong early traction and are investing mean"
+        },
+        {
+          "says": "Partners benefit from fixed pricing, transparent earnings, free training, insurance, and career progression, making staying on-platform secure and superior.",
+          "number": true,
+          "doc": "Shareholder letter Q2 FY26",
+          "page": 18,
+          "url": "https://nsearchives.nseindia.com/corporate/URBANCO_01112025144033_shareholdersletterfinal.pdf",
+          "quote": "India Consumer Services (Ex Insta Help) FY22 FY23 FY24 FY25 H1 FY26 Active hours per partner per month (Including travel time between jobs) 59 63 72 83 89 P artners also benefit from fixed pricing (no need for negotiation), transparent earnings, and other benefits - including free training, free insurance (life, accident, and health), and career progression. The UC brand, safety net, and reliable "
+        },
+        {
+          "says": "Verified professionals, standardized pricing, real‑time availability, responsive support, and warranty programs create a reliable experience, boosting customer stickiness.",
+          "number": true,
+          "doc": "Shareholder letter Q2 FY26",
+          "page": 18,
+          "url": "https://nsearchives.nseindia.com/corporate/URBANCO_01112025144033_shareholdersletterfinal.pdf",
+          "quote": "For consumers, the platform delivers trust, convenience, and safety. V erified and trained professionals, standardized pricing, real-time availability, responsive support, and warranty programs together create a reliable and seamless experience. Subscription programs and category bundles further enhance value and drive customer stickiness. The steady increase in repeat user contribution to NTV ove"
+        },
+        {
+          "says": "Share of retained users in NTV rose from 72.1% in FY22 to 84.9% in H1 FY26.",
+          "number": true,
+          "doc": "Shareholder letter Q2 FY26",
+          "page": 18,
+          "url": "https://nsearchives.nseindia.com/corporate/URBANCO_01112025144033_shareholdersletterfinal.pdf",
+          "quote": "India Consumer Services (Ex Insta Help) FY22 FY23 FY24 FY25 H1 FY26 Share of retained users in the NTV 72.1% 76.5% 79.9% 82.0% 84.9% 15 QB. How are you thinking about expanding into Tier 2 cities in India?"
+        },
+        {
+          "says": "Partners enjoy fixed pricing, transparent earnings, free training, insurance, and career progression, enhancing platform security.",
+          "number": true,
+          "doc": "Shareholder letter Q2 FY26",
+          "page": 18,
+          "url": "https://nsearchives.nseindia.com/corporate/URBANCO_01112025144033_shareholdersletterfinal.pdf",
+          "quote": "FY22 FY23 FY24 FY25 H1 FY26 India Consumer Services (Ex lnsta Help) Active hours per partner per month (Including travel time between jobs) 59 63 72 83 89 Partners also benefit from fixed pricing (no need for negotiation), transparent earnings, and other benefits - including free training, free insurance (life, accident, and health), and career progression. The UC brand, safety net, and reliable j"
+        }
+      ]
+    },
+    "positive_experience_loyalty": {
+      "name": "Positive experience driving loyalty",
+      "n": 17,
+      "items": [
+        {
+          "says": "Average ratings were 4.8/5.0.",
+          "number": true,
+          "doc": "Shareholder letter Q2 FY26",
+          "page": 15,
+          "url": "https://nsearchives.nseindia.com/corporate/URBANCO_01112025144033_shareholdersletterfinal.pdf",
+          "quote": "India Consumer Services (ex-Insta Help) grew 19% YoY in NTV and 24% in revenue, driven by strong new user growth, steady revenue retention, solid traction in core categories (cleaning, beauty, repairs), and the launch of our new wall décor solution, Revamp. Customer experience remained strong with average ratings of 4.8/5.0. Adjusted EBITDA for Q2 FY26 stood at INR 18 Cr, with Adjusted EBITDA marg"
+        },
+        {
+          "says": "Customers responded well to our new water purifiers and electronic door locks, praised for robust design and reliable lifecycle support.",
+          "number": true,
+          "doc": "Shareholder letter Q2 FY26",
+          "page": 15,
+          "url": "https://nsearchives.nseindia.com/corporate/URBANCO_01112025144033_shareholdersletterfinal.pdf",
+          "quote": "Native continued its strong momentum, with NTV up 164% YoY to INR 97 Cr and revenue up 179% YoY to INR 75 Cr. Customers have responded well to our new water purifiers and electronic door locks - products known for their robust design, low maintenance, seamless connectivity to the UC app, and reliable lifecycle support through UC’s service network. We did observe some demand pull forward this quart"
+        },
+        {
+          "says": "Customer experience remained strong with average ratings of 4.8/5.0.",
+          "number": true,
+          "doc": "Shareholder letter Q2 FY26",
+          "page": 15,
+          "url": "https://nsearchives.nseindia.com/corporate/URBANCO_01112025144033_shareholdersletterfinal.pdf",
+          "quote": "India Consumer Services (ex-lnsta Help) grew 19% YoY in NTV and 24% in revenue, driven by strong new user growth, steady revenue retention, solid traction in core categories (cleaning, beauty, repairs), and the launch of our new wall decor solution, Revamp. Customer experience remained strong with average ratings of 4.8/5.0. Adjusted EBITDA for Q2 FY26 stood at INR 18 Cr, with Adjusted EBITDA marg"
+        },
+        {
+          "says": "UC Instant delivers service within 30-60 minutes, improving speed.",
+          "number": true,
+          "doc": "Earnings call Q4 FY26",
+          "page": 5,
+          "url": "https://uc-investor-reports.s3.amazonaws.com/Urban_Company_Earnings_Call_Transcript_Q4_FY26.pdf",
+          "quote": "Also, travel distances come down, job packing efficiencies move up. And therefore, service professionals are spending more time inside the consumer's homes delivering orders, and less time either waiting for orders or traveling towards orders. And therefore, customers also start to enjoy what we call faster, which is faster fulfillment. We have started to roll out UC Instant, where you can get the"
+        },
+        {
+          "says": "We audit 100% of images and use AI to handle 55% of partner support queries.",
+          "number": true,
+          "doc": "Earnings call Q4 FY26",
+          "page": 8,
+          "url": "https://uc-investor-reports.s3.amazonaws.com/Urban_Company_Earnings_Call_Transcript_Q4_FY26.pdf",
+          "quote": "I'll call out a few areas where we've made progress and, you know, where we're excited about for the future. I think the first one really is on quality. So we are leveraging AI extensively in proof of work. We are auditing 100% of images, which are shared, you know, during the job. Also, running diagnostics in some of our repair and appliance and handyman categories. We've made a fair amount of pr"
+        },
+        {
+          "says": "They say average ratings in InstaHelp are 4.7, close to core, and repeat and retention rates are industry leading.",
+          "number": true,
+          "doc": "Earnings call Q4 FY26",
+          "page": 13,
+          "url": "https://uc-investor-reports.s3.amazonaws.com/Urban_Company_Earnings_Call_Transcript_Q4_FY26.pdf",
+          "quote": "Which other services they will launch, and you know, it's honestly, beyond a point, it's not something that we worry about, because our core business is very, very large. We're still scratching the surface. We're probably sub 1-2% of the total market, addressable market. So, we're focused on what we have to do there. Garima Mishra: Got it. And you raised this important point of, you know, building"
+        }
+      ]
+    },
+    "professional_availability_constraints": {
+      "name": "Limited professional availability",
+      "n": 12,
+      "items": [
+        {
+          "says": "UC currently serves customers across 47 Indian cities, but the top 8 cities accounted for 80%+ of our India Consumer Services business revenues during H1 FY26.",
+          "number": true,
+          "doc": "Shareholder letter Q2 FY26",
+          "page": 18,
+          "url": "https://nsearchives.nseindia.com/corporate/URBANCO_01112025144033_shareholdersletterfinal.pdf",
+          "quote": "UC currently serves customers across 47 Indian cities – however, we do not offer our full assortment of services or yet have full micro-market coverage within these cities. The top 8 cities accounted for 80%+ of our India Consumer Services business revenues during H1 FY26. Our first priority is to deepen penetration and expand within existing markets. We will add new cities in a calibrated manner "
+        },
+        {
+          "says": "Top 8 cities account for 80%+ of revenue; focus is on deepening penetration in existing markets before adding new cities.",
+          "number": true,
+          "doc": "Shareholder letter Q2 FY26",
+          "page": 18,
+          "url": "https://nsearchives.nseindia.com/corporate/URBANCO_01112025144033_shareholdersletterfinal.pdf",
+          "quote": "UC currently serves customers across 47 Indian cities - however, we do not offer our full assortment of services or yet have full micro-market coverage within these cities. The top 8 cities accounted for 80%+ of our India Consumer Services business revenues during H 1 FY26. Our first priority is to deepen penetration and expand within existing markets. We will add new cities in a calibrated manner"
+        },
+        {
+          "says": "Investments aim to provide faster and more reliable fulfilment for customers through better service partner onboarding and training.",
+          "number": true,
+          "doc": "Shareholder letter Q2 FY26",
+          "page": 23,
+          "url": "https://nsearchives.nseindia.com/corporate/URBANCO_01112025144033_shareholdersletterfinal.pdf",
+          "quote": "Reinforce core business growth: The Indian online home services market remains significantly under-penetrated and represents our single largest opportunity. We will invest to strengthen category leadership through investments in: Service partner onboarding and training Enhanced service quality via tooling, SOP design and audits Faster and more reliable fulfilment for customers Technology and AI to"
+        },
+        {
+          "says": "Densification has increased professional availability, keeping prices steady while improving utilization and earnings.",
+          "number": true,
+          "doc": "Shareholder letter Q3 FY26",
+          "page": 17,
+          "url": "https://nsearchives.nseindia.com/corporate/URBANCO_23012026153501_UC_Shareholders_Letter_23012026.pdf",
+          "quote": "Handyman category in Bengaluru is a clear example where densification has worked well. Over a period of 2 years, as density increased, prices were held steady, while professional utilisation and earnings improved, reinforcing supply stability and demand growth. Similar effects are now visible across other high-frequency categories as densification improves."
+        },
+        {
+          "says": "Professional availability rose from ~10 to ~10 hours/active day, average daily jobs from 2.7 to 4.0, productive time from 1.9 to 3.2 hours, and average order value from INR 446 to INR 450.",
+          "number": true,
+          "doc": "Shareholder letter Q3 FY26",
+          "page": 17,
+          "url": "https://nsearchives.nseindia.com/corporate/URBANCO_23012026153501_UC_Shareholders_Letter_23012026.pdf",
+          "quote": "Metrics for Handyman category, Bengaluru Q3 FY24 Q3 FY26 Professional Availability (Hours/active day) ~10 ~10 Average daily jobs (Util on active days) 2.7 4.0 Productive Time (Hours) 1.9 3.2 Average Order Value (INR) 446 450 Net Earnings Per Day (Active) (INR) 720 1,054"
+        },
+        {
+          "says": "InstaHelp’s order volumes rose 63% QoQ to 6.2 million and NTV up 34% QoQ to ₹71 Cr, with adjusted EBITDA loss per order improving from ₹346 to ₹279.",
+          "number": true,
+          "doc": "Shareholder letter Q2 FY27",
+          "page": 6,
+          "url": "https://nsearchives.nseindia.com/corporate/URBANCO_16102026160706_Urban_Company_Shareholders_Letter_Q2_FY27.pdf",
+          "quote": "InstaHelp InstaHelp's growth accelerated, with order volumes up 63% QoQ to 6.2 million and NTV up 34% QoQ to ₹71 Cr. Adjusted EBITDA loss per order improved from ₹346 in Q1 FY27 to ₹279, driven by densification: more orders per micro-market, shorter travel between jobs and lower per-order support costs. Net Order Value NOV declined from ₹138 to ₹114 on competitive intensity and introductory "
+        }
+      ]
+    },
+    "poor_service_quality": {
+      "name": "Poor service quality / unprofessional technicians",
+      "n": 8,
+      "items": [
+        {
+          "says": "Urban Company invests in training, audits, service partner enablement and technology to improve customer experience.",
+          "number": false,
+          "doc": "Shareholder letter Q2 FY26",
+          "page": 16,
+          "url": "https://nsearchives.nseindia.com/corporate/URBANCO_01112025144033_shareholdersletterfinal.pdf",
+          "quote": "• Improving customer experience through investments in training, audits, service partner enablement and technology 04. How does Urban Company manage quality control and service standardization at scale?"
+        },
+        {
+          "says": "Urban Company manages quality control at scale through a full‑stack, technology‑led marketplace model with fixed pricing, defined outcomes, and consistent service delivery.",
+          "number": false,
+          "doc": "Shareholder letter Q2 FY26",
+          "page": 16,
+          "url": "https://nsearchives.nseindia.com/corporate/URBANCO_01112025144033_shareholdersletterfinal.pdf",
+          "quote": "Urban Company ensures service standardization and quality control at scale through a full-stack, technology­ led marketplace model that facilitates delivery of home services like a standardized product - with fixed pricing, defined outcomes, and a consistent \"UC way\" of service delivery. The company manages the entire service lifecycle, from booking and service professional allocation to on-job as"
+        },
+        {
+          "says": "Every professional undergoes rigorous screening, background checks, in‑house training, and real‑time quality monitoring via barcode scans, AI audits, and proof‑of‑work verification.",
+          "number": false,
+          "doc": "Shareholder letter Q2 FY26",
+          "page": 16,
+          "url": "https://nsearchives.nseindia.com/corporate/URBANCO_01112025144033_shareholdersletterfinal.pdf",
+          "quote": "Every service professional undergoes rigorous screening, background checks, and extensive in-house training at Urban Company-managed training centres before being onboarded to the platform. The training is reinforced by in-app SOP guidance and real-time quality monitoring through features such as barcode scans for genuine product usage, Al-led video and image audits, and proof-of-work verification"
+        },
+        {
+          "says": "Professional performance is tracked across on‑time arrival, customer ratings, fulfilment rates, and genuine product usage metrics.",
+          "number": false,
+          "doc": "Shareholder letter Q2 FY26",
+          "page": 17,
+          "url": "https://nsearchives.nseindia.com/corporate/URBANCO_01112025144033_shareholdersletterfinal.pdf",
+          "quote": "Enhancing service delivery is deeply embedded in our operating model - each professional’s performance is tracked across metrics such as on-time arrival, customer ratings, fulfilment rates, and genuine product usage."
+        },
+        {
+          "says": "Professionals are tiered based on performance metrics, earning more and faster progression, fostering continuous improvement and service excellence.",
+          "number": false,
+          "doc": "Shareholder letter Q2 FY26",
+          "page": 17,
+          "url": "https://nsearchives.nseindia.com/corporate/URBANCO_01112025144033_shareholdersletterfinal.pdf",
+          "quote": "Based on these parameters, professionals are tiered, with higher-performing partners earning more, gaining access to enhanced platform benefits, and enjoying faster progression. This data-driven, performance-linked system fosters continuous improvement, ensures service excellence, and enables Urban Company to deliver reliable, high-quality home services at scale with consistency, trust, and custom"
+        },
+        {
+          "says": "Partner utilisation has steadily improved, and network densification is expected to continue improving utilisation levels.",
+          "number": false,
+          "doc": "Shareholder letter Q2 FY26",
+          "page": 17,
+          "url": "https://nsearchives.nseindia.com/corporate/URBANCO_01112025144033_shareholdersletterfinal.pdf",
+          "quote": "While, in principle, active partner growth should track revenue growth, the relationship can vary depending on several factors: Utilization levels: Partner utilization has been steadily improving over the past few years for our core India Consumer Services Business (Ex Insta Help) (see the table in the answer to Q9 for details). With our focus on network densification, we expect partner utilisatio"
+        }
+      ]
+    },
+    "pricing_and_hidden_fees": {
+      "name": "Pricing concerns & hidden fees",
+      "n": 4,
+      "items": [
+        {
+          "says": "Service offerings have evolved to better serve consumer needs with well‑priced, higher frequency offerings and faster fulfilment across cleaning and house‑help services.",
+          "number": true,
+          "doc": "Shareholder letter Q2 FY26",
+          "page": 21,
+          "url": "https://nsearchives.nseindia.com/corporate/URBANCO_01112025144033_shareholdersletterfinal.pdf",
+          "quote": "We have invested in training infrastructure, established local logistics networks (in the UAE) and created brand awareness in these markets. Service offerings on the platform have evolved over the years to better serve consumer needs - with well-priced, higher frequency offerings and faster fulfilment across cleaning and house-help services driving growth. In July 2025, we entered into a tie-up wi"
+        },
+        {
+          "says": "Densification passes benefits to consumers via sharper pricing, service bundles, and subscription programs, driving 21% YoY growth in top 10 cities and ~26% YoY NTV growth in Bengaluru.",
+          "number": true,
+          "doc": "Shareholder letter Q3 FY26",
+          "page": 17,
+          "url": "https://nsearchives.nseindia.com/corporate/URBANCO_23012026153501_UC_Shareholders_Letter_23012026.pdf",
+          "quote": "As densification-led benefits are passed on to consumers through sharper pricing and value constructs such as service bundles & subscription programs, alongside continued investments in service quality, assortment, and fulfilment speed, we continue to see strong growth in our oldest and largest markets. Our top 10 cities grew 21% YoY during Q3 FY26 and contributed over 90% of overall net NTV. Beng"
+        },
+        {
+          "says": "Average Order Value is INR 172/order, expected to rise 1.8x–2.0x as discounting moderates.",
+          "number": true,
+          "doc": "Shareholder letter Q3 FY26",
+          "page": 22,
+          "url": "https://nsearchives.nseindia.com/corporate/URBANCO_23012026153501_UC_Shareholders_Letter_23012026.pdf",
+          "quote": "1. Average Order Value: Currently, AOVs are trending at INR 172/order as we prioritize early customer adoption and navigate competitive intensity in key micro-markets. As customer cohorts mature and discounting moderates, we expect AOVs to increase gradually. We believe AOVs will need to increase by 1.8x to 2.0x from current levels."
+        },
+        {
+          "says": "They say sensitivity to AOV is low in core, high in InstaHelp, but manageable.",
+          "number": false,
+          "doc": "Earnings call Q4 FY26",
+          "page": 15,
+          "url": "https://uc-investor-reports.s3.amazonaws.com/Urban_Company_Earnings_Call_Transcript_Q4_FY26.pdf",
+          "quote": "Gaurav Rateria: Got it. Secondly, on the… is there a sensitivity to AOV from demand perspective? I know that for a lot of the basic categories, the AOVs would have remained largely similar across the last couple of years. And if there is an inflation-related problem, even if it is a transient one, there could be some impact on the AOVs. And I'm just trying to understand, based on your historical e"
+        }
+      ]
+    },
+    "app_and_support_issues": {
+      "name": "App & customer‑support friction",
+      "n": 2,
+      "items": [
+        {
+          "says": "AI-powered chatbots handle a large share of common customer queries, giving faster and more consistent answers without any wait time.",
+          "number": false,
+          "doc": "Shareholder letter Q2 FY26",
+          "page": 25,
+          "url": "https://nsearchives.nseindia.com/corporate/URBANCO_01112025144033_shareholdersletterfinal.pdf",
+          "quote": "AI is now a core part of how Urban Company runs its daily operations – from customer support and partner management to monitoring service quality. Our AI-powered chatbots handle a large share of common customer queries, giving faster and more consistent answers without any wait time, while still maintaining an empathetic tone. As multi-agent models improve, they’ll be able to take on more complex "
+        },
+        {
+          "says": "AI models run real‑time checks on service quality and SOP adherence, helping partners identify and fix issues on the job.",
+          "number": false,
+          "doc": "Shareholder letter Q2 FY26",
+          "page": 25,
+          "url": "https://nsearchives.nseindia.com/corporate/URBANCO_01112025144033_shareholdersletterfinal.pdf",
+          "quote": "AI models now run real-time checks on service quality and SOP adherence, helping service partners identify and fix issues on the job. Looking ahead, we see exciting new use cases – from helping customers visualize their wall painting and panel installations, to enabling a simpler booking experience through an AI-powered in- app concierge. Urban Company is an early mover in using AI for real-world "
+        }
+      ]
+    },
+    "infrequent_need": {
+      "name": "Infrequent or seasonal need",
+      "n": 1,
+      "items": [
+        {
+          "says": "Insta Help addresses daily cleaning and housekeeping needs, especially when regular domestic help is unavailable, with strong early traction and healthy user retention.",
+          "number": true,
+          "doc": "Shareholder letter Q2 FY26",
+          "page": 22,
+          "url": "https://nsearchives.nseindia.com/corporate/URBANCO_01112025144033_shareholdersletterfinal.pdf",
+          "quote": "We launched Insta Help in select micro-markets of Mumbai in February 2025 to address the daily cleaning and housekeeping needs of customers – particularly during periods when regular domestic help is unavailable. Since launch, the service has seen strong early traction with healthy user retention and repeat usage. Demand continues to outpace supply, driving consistent month-on-month volume growth."
+        }
+      ]
+    },
+    "trust_broken": {
+      "name": "Trust broken: cheating, failed repairs, theft",
+      "n": 1,
+      "items": [
+        {
+          "says": "Urban Company is formalizing a fragmented domestic housekeeping market, aiming to provide organized, high‑quality and reliable services to change limited online adoption.",
+          "number": false,
+          "doc": "Shareholder letter Q2 FY26",
+          "page": 22,
+          "url": "https://nsearchives.nseindia.com/corporate/URBANCO_01112025144033_shareholdersletterfinal.pdf",
+          "quote": "With Insta Help, Urban Company is formalizing a large, fragmented and primarily unorganized market - domestic housekeeping services in India. This category has seen limited online adoption so far, but we believe that will change meaningfully in the coming years as consumers increasingly seek organized, high- quality and reliable housekeeping services delivered conveniently."
+        }
+      ]
+    }
+  }
+}

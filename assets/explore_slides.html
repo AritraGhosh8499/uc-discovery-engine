@@ -397,7 +397,7 @@ if (D.company) P.push({t: 'Company view', r: () => {
   const c = D.company, rows = c.rows.filter(r => r.cust > 0 || r.co > 0);
   const gap = rows.filter(r => r.cust >= 20).sort((a, b) => (a.co / a.cust) - (b.co / b.cust))[0];
   const mc = Math.max(1, ...rows.map(r => r.cust)), mo = Math.max(1, ...rows.map(r => r.co));
-  return head('Source check · The company’s own words', gap ? `Customers talk most about <b>${E(gap.name)}</b>; the company’s letters say ${gap.co ? 'little' : 'nothing'} about it` : 'What the company says vs what customers say',
+  return head('Source check · The company’s own words', gap ? `Customers raise <b>${E(gap.name)}</b> in ${gap.cust} posts; the company’s letters ${gap.co ? `mention it ${gap.co} time${gap.co > 1 ? 's' : ''}` : 'never mention it'}` : 'What the company says vs what customers say',
     `We read ${c.docs.length} public shareholder letters and earnings-call transcripts (${N(c.paragraphs)} paragraphs about customers). The AI matched each paragraph to the same 12 themes. These are the company’s words, so they are compared with customer posts, never mixed into them.`)
    + `<div class="card" style="padding:6px 18px"><div class="cmp hd"><span>Theme</span><span>Customer posts</span><span>Company paragraphs</span><span>What the company says</span></div>
       ${rows.map((r, i) => `<div class="cmp rise" style="animation-delay:${150 + i * 80}ms;border-top:1px solid #F0F0F0">
@@ -406,7 +406,7 @@ if (D.company) P.push({t: 'Company view', r: () => {
         <div>${tr(100 * r.co / mo, 300 + i * 80, 'gry')}<span class="ct">${r.co}</span></div>
         <div style="font-size:13.5px;line-height:1.4">${r.says ? `${E(r.says)} <a href="${E(r.url)}" target="_blank" rel="noopener" style="color:#999">(${E(r.src)})</a>` : '<span style="color:#C2502E">Not mentioned</span>'}</div></div>`).join('')}</div>`
    + (c.retention.length ? `<div class="card rise" style="margin-top:12px;animation-delay:1.4s"><b>On repeat use and retention, the company says:</b><ul class="clean">${c.retention.map(x => `<li>${E(x.says)} <a href="${E(x.url)}" target="_blank" rel="noopener" style="color:#999">(${E(x.src)})</a></li>`).join('')}</ul></div>` : '')
-   + `<div class="base">Documents: ${c.docs.map(E).join(' · ')}. Each statement links to its PDF.</div>`;
+   + `<div class="base">Documents read: ${c.docs.map(E).join(' · ')}. Each statement links to its PDF.${c.pending && c.pending.length ? ` Still queued (free AI daily cap): ${c.pending.map(E).join(' · ')}.` : ''}</div>`;
 }});
 
 P.push({t: 'Check the AI', r: () => {

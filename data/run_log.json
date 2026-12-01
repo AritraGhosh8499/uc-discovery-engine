@@ -521,5 +521,26 @@
       }
     ],
     "note": ""
+  },
+  "1b_company": {
+    "status": "done",
+    "at": "2026-12-01T21:03:06+00:00",
+    "stats": {
+      "documents": 4,
+      "paragraphs": 479,
+      "on_customer_themes": 81,
+      "by_theme": {
+        "repeat_and_retention": 36,
+        "positive_experience_loyalty": 17,
+        "professional_availability_constraints": 12,
+        "poor_service_quality": 8,
+        "pricing_and_hidden_fees": 4,
+        "app_and_support_issues": 2,
+        "infrequent_need": 1,
+        "trust_broken": 1
+      }
+    },
+    "samples": [],
+    "note": ""
   }
 }

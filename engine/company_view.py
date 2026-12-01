@@ -147,14 +147,17 @@ def run():
                     f.write(json.dumps({**got[r["id"]], "key": key(r)}, ensure_ascii=False) + "\n")
             f.flush()
             print(f"[company] tagged {len(out)}/{len(rows)}")
-    by = {}
+    by, seen = {}, set()
     for r in rows:
         t = out.get(r["id"])
-        if not t or t["theme"] == "none":
+        if not t or t["theme"] == "none" or (t["theme"], t["says"].strip().lower()) in seen:
             continue
+        seen.add((t["theme"], t["says"].strip().lower()))
         by.setdefault(t["theme"], []).append({"says": t["says"], "number": bool(t["has_number"]), "doc": r["doc"],
                                                "page": r["page"], "url": r["url"], "quote": r["text"][:400]})
-    view = {"docs": sorted({r["doc"] for r in rows}), "paragraphs": len(rows), "tagged": len(out),
+    covered = sorted({r["doc"] for r in rows if r["id"] in out})
+    view = {"docs": covered, "pending_docs": sorted({r["doc"] for r in rows} - set(covered)),
+            "paragraphs": sum(r["id"] in out for r in rows), "found": len(rows), "tagged": len(out),
             "on_customer_themes": sum(len(v) for v in by.values()),
             "themes": {k: {"name": themes.get(k, "Repeat use and retention"), "n": len(v),
                            "items": sorted(v, key=lambda x: -x["number"])[:6]} for k, v in

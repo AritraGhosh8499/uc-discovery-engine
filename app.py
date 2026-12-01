@@ -500,7 +500,7 @@ if _cv and _cv.get("themes"):
         _rows.append({"name": pname(t), "cust": int(cnt.get(t, 0)), "co": int(c_.get("n", 0)), "says": it.get("says", ""),
                       "src": f'{it.get("doc", "")}, p.{it.get("page", "")}' if it else "", "url": it.get("url", "")})
     _rr = _cv["themes"].get("repeat_and_retention", {})
-    X["company"] = {"docs": _cv.get("docs", []), "paragraphs": int(_cv.get("paragraphs", 0)),
+    X["company"] = {"docs": _cv.get("docs", []), "pending": _cv.get("pending_docs", []), "paragraphs": int(_cv.get("paragraphs", 0)),
                     "on": int(_cv.get("on_customer_themes", 0)), "rows": _rows,
                     "retention": [{"says": x["says"], "src": f'{x["doc"]}, p.{x["page"]}', "url": x["url"]}
                                   for x in (_rr.get("items") or [])[:3]]}
