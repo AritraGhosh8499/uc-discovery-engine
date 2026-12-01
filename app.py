@@ -424,6 +424,65 @@ if len(S):
                   "base": int(needs.get("n_posts", 0)), "basetxt": f'{needs.get("n_posts", 0)} posts state an expectation or reason.'})
 X["q"] = Q
 
+# Part 2: the 90-day repeat metric broken into 5 parts, with the engine's evidence on each part.
+if len(S):
+    _cs = scores.get("churn_share", {})
+    _comb = {}
+    for _v, _rows in scores.get("per_view", {}).items():
+        for _r in _rows:
+            _comb[_r["theme"]] = _comb.get(_r["theme"], 0) + _r["score"] * _cs.get(_v, 0)
+    _left = S[S.repeat_signal == "didnt_return"]
+    _ct = lambda t: int((S.theme == t).sum())  # noqa: E731
+    _lt = lambda t: int((_left.theme == t).sum())  # noqa: E731
+    _tt = S.trigger_timing.value_counts()
+    _al = S.alternative_used.value_counts()
+    _ms = S.metric_step.value_counts()
+    PART = {"trust_broken": 1, "poor_service_quality": 1, "app_and_support_issues": 1, "infrequent_need": 2,
+            "forgot_urban_company": 3, "social_recommendation": 3, "direct_professional_contact": 4,
+            "pricing_and_hidden_fees": 4, "last_minute_cancellations": 5, "professional_availability_constraints": 5}
+    X["tree"] = {
+        "parts": [
+            {"no": 1, "name": "The first booking went well", "can": "Yes",
+             "ev": f'{int(_ms.get("completed", 0))} posts describe a finished job. Top problems: trust broken {_ct("trust_broken")}, '
+                   f'app & support {_ct("app_and_support_issues")}, poor work {_ct("poor_service_quality")}.',
+             "measure": "Ask after the job: “Is it still working? Would you book again?”"},
+            {"no": 2, "name": "The need comes back within 90 days", "can": "Partly",
+             "ev": f'Routine {int(_tt.get("routine_recurring", 0))} · breakdown {int(_tt.get("breakdown_urgent", 0))} · '
+                   f'seasonal {int(_tt.get("seasonal", 0))}. Cleaning and salon recur; AC and repairs are seasonal or one-off.',
+             "measure": "Ask: “When did you last need this, and what else did you need since?”"},
+            {"no": 3, "name": "UC comes to mind", "can": "Yes",
+             "ev": f'{int(_ms.get("need_arises", 0))} posts have the need but never mention UC; '
+                   f'{_ct("social_recommendation")} go by a neighbour or WhatsApp tip.',
+             "measure": "Ask: “Who did you think of first?” Count “who should I call?” posts that do or don’t name UC."},
+            {"no": 4, "name": "UC beats the alternatives", "can": "Yes, except price",
+             "ev": f'Instead they used: local provider {int(_al.get("local_provider", 0))} · another app {int(_al.get("other_platform", 0))} · '
+                   f'same pro directly {int(_al.get("direct_to_same_professional", 0))} · neighbour’s pick {int(_al.get("neighbour_referral", 0))}.',
+             "measure": "Ask: “What did you use instead, and why?”"},
+            {"no": 5, "name": "The new booking happens and completes", "can": "Yes",
+             "ev": f'Last-minute cancellations {_ct("last_minute_cancellations")} · not enough pros {_ct("professional_availability_constraints")}: '
+                   'people try to rebook and fail.',
+             "measure": "Ask: “Did you try to book and couldn’t get a slot, or the pro cancelled?”"}],
+        "cannot": "How often a service is naturally needed (AC is seasonal, deep cleaning yearly), moving city, budget shocks, "
+                  "and pros choosing to work off the app (only partly).",
+        "opps": sorted([{"name": pname(t), "part": p, "score": round(_comb.get(t, 0), 2), "posts": _ct(t), "left": _lt(t),
+                         "grey": t == "pricing_and_hidden_fees" or ev.get(t) == "hypothesis"}
+                        for t, p in PART.items()], key=lambda x: (x["grey"], -x["score"]))}
+
+# What the company says (shareholder letters, earnings calls) next to what customers say.
+_cv = jload("company_view.json")
+if _cv and _cv.get("themes"):
+    _rows = []
+    for t in order:
+        c_ = _cv["themes"].get(t, {})
+        it = (c_.get("items") or [{}])[0]
+        _rows.append({"name": pname(t), "cust": int(cnt.get(t, 0)), "co": int(c_.get("n", 0)), "says": it.get("says", ""),
+                      "src": f'{it.get("doc", "")}, p.{it.get("page", "")}' if it else "", "url": it.get("url", "")})
+    _rr = _cv["themes"].get("repeat_and_retention", {})
+    X["company"] = {"docs": _cv.get("docs", []), "paragraphs": int(_cv.get("paragraphs", 0)),
+                    "on": int(_cv.get("on_customer_themes", 0)), "rows": _rows,
+                    "retention": [{"says": x["says"], "src": f'{x["doc"]}, p.{x["page"]}', "url": x["url"]}
+                                  for x in (_rr.get("items") or [])[:3]]}
+
 # How well each brief question is answered: posts behind the answer, and a plain strength mark.
 _hh = int((~S.household_type.fillna("unknown").isin(["unknown", "none"])).sum()) if len(S) and "household_type" in S else 0
 _next = {"1": "Interviews: ask what “done” looks like for them",

@@ -72,6 +72,19 @@ ul.clean{margin:8px 0 0;padding-left:18px;font-size:15.5px;line-height:1.6}
 .dotbox{position:relative;height:290px;border-radius:16px;background:#FAFAFA;overflow:hidden}
 .pd{position:absolute;width:7px;height:7px;border-radius:50%;left:0;top:0;transition:transform 1.6s cubic-bezier(.5,0,.2,1),background .8s}
 .funnel{display:flex;flex-direction:column;gap:10px}
+.tree{display:flex;flex-direction:column;gap:4px}.tn{border:1px solid #E8E8E8;border-radius:14px;padding:10px 14px;background:#FFF}
+.tnh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.tnh i{font-style:normal;width:24px;height:24px;border-radius:50%;background:#C2502E;color:#FFF;display:grid;place-items:center;font-size:13px;font-weight:800}
+.tnh b{font-size:16px}.tnh span{margin-left:auto;font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 10px}
+.tnb{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px;font-size:13.5px;line-height:1.45}.tnb .proof{display:block;margin:0 0 2px}
+.tx{text-align:center;color:#C2502E;font-weight:800;font-size:16px;line-height:1}
+.opp{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.3fr) minmax(0,1fr) 110px;gap:14px;align-items:center;padding:9px 0;font-size:14px}
+.opp>div{display:flex;align-items:center;gap:8px}.opp .trk{flex:1}.opp .ct{min-width:34px;text-align:right;font-weight:700}
+.opp.hd{font-size:12px;color:#888;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:10px 0 6px}
+@media (max-width:760px){.tnb{grid-template-columns:1fr}.tnh span{margin-left:0}.opp{grid-template-columns:1fr 1fr}.opp.hd{display:none}}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) 130px 130px minmax(0,1.8fr);gap:14px;align-items:center;padding:9px 0;font-size:14px}
+.cmp>div{display:flex;align-items:center;gap:8px}.cmp>div:last-child{display:block}.cmp .trk{flex:1}.cmp .ct{min-width:26px;text-align:right;font-weight:700}
+.cmp.hd{font-size:12px;color:#888;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:10px 0 6px}
+@media (max-width:760px){.cmp{grid-template-columns:1fr 1fr}.cmp>b,.cmp>div:last-child{grid-column:1/-1}.cmp.hd{display:none}}
 .cov{display:grid;grid-template-columns:52px minmax(0,1.4fr) 90px 80px minmax(0,1.2fr);gap:12px;align-items:center;padding:10px 0;font-size:14.5px}
 @media (max-width:760px){.cov{grid-template-columns:44px 1fr;gap:4px 10px}.cov>div{grid-column:2}.cov>div:nth-child(3){text-align:left!important}}
 .flw{display:grid;grid-template-columns:34px 150px 140px 1fr;gap:12px;align-items:baseline;padding:9px 0}
@@ -215,7 +228,8 @@ P.push({t: 'Collect', r: () => {
    + `<div class="card rise" style="margin-top:18px;background:#F7F7F7;border:none;animation-delay:800ms"><b>Sources we couldn’t use yet, and why</b><ul class="clean">
       <li><b>Trustpilot:</b> its site rules (robots.txt) don’t allow automated collection, so we respected that.</li>
       <li><b>X and Instagram:</b> reading posts needs a login or a paid API, and the brief allows public sources only.</li>
-      <li><b>A consumer complaint forum and the company’s shareholder letters:</b> planned next.</li></ul></div>`;
+      <li><b>Consumer complaint forums:</b> ConsumerComplaints.in allows crawling, but its terms limit use to personal use and forbid collecting other users’ information; the government consumer-helpline dashboard blocks automated access. So neither was collected.</li></ul></div>`
+   + (D.company ? `<div class="card rise" style="margin-top:12px;border:1px solid #E8E8E8;animation-delay:1000ms"><b>Plus the company’s own words:</b> ${D.company.docs.length} public shareholder letters and earnings-call transcripts (${N(D.company.paragraphs)} paragraphs about customers). Kept separate from customer posts and compared on the “What the company says” page.</div>` : '');
 }});
 
 P.push({t: 'Clean', r: () => {
@@ -336,6 +350,46 @@ P.push({t: 'Opportunities', r: () => {
       <div class="st"><div><b>${cu(x.posts, 400 + i * 250)}</b><span>posts</span></div><div><b>${cu(x.left, 400 + i * 250)}</b><span>left the app</span></div><div><b>${cu(x.rl, 400 + i * 250, 1, '×')}</b><span>tied to leaving</span></div></div>
       <p>${x.sub ? `Biggest reason: <b>${E(x.sub.toLowerCase())}</b> (${x.subn} posts). ` : ''}${x.cat ? `Hits <b>${E(x.cat)}</b> hardest. ` : ''}${x.alt ? `They turn to <b>${E(x.alt)}</b>.` : ''}</p>
       ${x.quote ? `<div class="quote">“${E(x.quote)}”<small>${E(x.src)}</small></div>` : ''}</div>`).join('')}</div>`;
+}});
+
+if (D.tree) P.push({t: 'Metric tree', r: () => {
+  const T = D.tree, tag = c => c === 'Yes' ? ['#DDF0D8', '#2F7A3E'] : c === 'Partly' ? ['#FBEFD5', '#8A6410'] : ['#E4EDF4', '#123E60'];
+  return head('Part 2 · Break down the metric', 'A repeat booking needs <b>five things to go right</b>, in order',
+    'Share of customers who book again within 90 days = the first job went well × the need comes back × UC comes to mind × UC beats the alternatives × the new booking completes. Each part shows what the posts say about it and how to measure it from the customer’s side.')
+   + `<div class="tree">${T.parts.map((p, i) => `<div class="tn rise" style="animation-delay:${150 + i * 220}ms">
+        <div class="tnh"><i>${p.no}</i><b>${E(p.name)}</b><span style="background:${tag(p.can)[0]};color:${tag(p.can)[1]}">Product can influence: ${E(p.can)}</span></div>
+        <div class="tnb"><div><span class="proof">What the posts say</span>${E(p.ev)}</div><div><span class="proof">How to measure</span>${E(p.measure)}</div></div></div>${i < T.parts.length - 1 ? '<div class="tx rise" style="animation-delay:' + (250 + i * 220) + 'ms">×</div>' : ''}`).join('')}</div>`
+   + `<div class="card rise" style="margin-top:12px;background:#F7F7F7;border:none;animation-delay:1.5s"><b>Outside the product’s control:</b> ${E(T.cannot)}</div>`;
+}});
+
+if (D.tree) P.push({t: 'Where to act', r: () => {
+  const T = D.tree, o = T.opps.filter(x => x.posts > 0 || !x.grey), m = Math.max(...o.map(x => x.score), 0.01);
+  const best = o.find(x => !x.grey) || {};
+  const pn = n => (T.parts.find(p => p.no === n) || {}).name || '';
+  return head('Part 2 · Highest-potential opportunities', `The biggest leak is at part ${best.part}: <b>${E(best.name)}</b>`,
+    'Each theme is placed on the part of the metric it breaks, and ranked by the engine’s score (how common × how serious × how tied to leaving). Grey = out of scope (price) or an idea still to test.')
+   + `<div class="card" style="padding:6px 18px"><div class="opp hd"><span>Theme</span><span>Breaks part</span><span>Score</span><span>Posts · left</span></div>
+      ${o.map((x, i) => `<div class="opp rise" style="animation-delay:${150 + i * 90}ms;border-top:1px solid #F0F0F0;${x.grey ? 'color:#999' : ''}">
+        <b>${E(x.name)}</b><span style="font-size:13px">${x.part} · ${E(pn(x.part))}</span>
+        <div>${tr(100 * x.score / m, 200 + i * 90, x.grey ? 'gry' : 'acc')}<span class="ct">${x.score.toFixed(2)}</span></div>
+        <span>${x.posts} · <b>${x.left}</b> left</span></div>`).join('')}</div>`
+   + `<div class="base">Parts 1 and 5 hold the big, fixable leaks: common, tied to leaving and fully in the product’s hands. Part 3 (UC doesn’t come to mind) is real but public posts can’t size it, so it goes to the interviews.</div>`;
+}});
+
+if (D.company) P.push({t: 'Company view', r: () => {
+  const c = D.company, rows = c.rows.filter(r => r.cust > 0 || r.co > 0);
+  const gap = rows.filter(r => r.cust >= 20).sort((a, b) => (a.co / a.cust) - (b.co / b.cust))[0];
+  const mc = Math.max(1, ...rows.map(r => r.cust)), mo = Math.max(1, ...rows.map(r => r.co));
+  return head('Source check · The company’s own words', gap ? `Customers talk most about <b>${E(gap.name)}</b>; the company’s letters say ${gap.co ? 'little' : 'nothing'} about it` : 'What the company says vs what customers say',
+    `We read ${c.docs.length} public shareholder letters and earnings-call transcripts (${N(c.paragraphs)} paragraphs about customers). The AI matched each paragraph to the same 12 themes. These are the company’s words, so they are compared with customer posts, never mixed into them.`)
+   + `<div class="card" style="padding:6px 18px"><div class="cmp hd"><span>Theme</span><span>Customer posts</span><span>Company paragraphs</span><span>What the company says</span></div>
+      ${rows.map((r, i) => `<div class="cmp rise" style="animation-delay:${150 + i * 80}ms;border-top:1px solid #F0F0F0">
+        <b>${E(r.name)}</b>
+        <div>${tr(100 * r.cust / mc, 200 + i * 80, 'acc')}<span class="ct">${r.cust}</span></div>
+        <div>${tr(100 * r.co / mo, 300 + i * 80, 'gry')}<span class="ct">${r.co}</span></div>
+        <div style="font-size:13.5px;line-height:1.4">${r.says ? `${E(r.says)} <a href="${E(r.url)}" target="_blank" rel="noopener" style="color:#999">(${E(r.src)})</a>` : '<span style="color:#C2502E">Not mentioned</span>'}</div></div>`).join('')}</div>`
+   + (c.retention.length ? `<div class="card rise" style="margin-top:12px;animation-delay:1.4s"><b>On repeat use and retention, the company says:</b><ul class="clean">${c.retention.map(x => `<li>${E(x.says)} <a href="${E(x.url)}" target="_blank" rel="noopener" style="color:#999">(${E(x.src)})</a></li>`).join('')}</ul></div>` : '')
+   + `<div class="base">Documents: ${c.docs.map(E).join(' · ')}. Each statement links to its PDF.</div>`;
 }});
 
 P.push({t: 'Check the AI', r: () => {
