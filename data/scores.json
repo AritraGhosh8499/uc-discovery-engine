@@ -17,32 +17,6 @@
   },
   "top5": [
     {
-      "theme": "trust_broken",
-      "theme_name": "Trust broken: cheating, failed repairs, theft",
-      "combined_score": 1.126,
-      "lead_view": "Bad experience",
-      "posts": 40,
-      "freq_in_lead_view": 0.1615,
-      "severity": 2.9412,
-      "repeat_link": 2.9963,
-      "top_category": "ac_appliance_repair",
-      "top_alternative": "local_provider",
-      "quotes": [
-        {
-          "text": "One of the worst service. Very disappointing service from Urban Company, My AC was working perfectly before jet water cleaning on Oct 16. Immediately after the service, it stopped working due to PCB damage. The technician took both PCBs, and now the company is refusing to provide",
-          "source": "app_store",
-          "url": "https://apps.apple.com/in/app/urban-company-home-services/id1032480595?uo=4"
-        },
-        {
-          "text": "Pathetic service. I opted for washing machine deep cleaning and now washing machine started to give noise. And uc guys are not helping in any way. And service center gave issue of barring abd it will take charge of 4000 rs. and this barring issue camd after UC guy servicing. Tota",
-          "source": "app_store",
-          "url": "https://apps.apple.com/in/app/urban-company-home-services/id1032480595?uo=4"
-        }
-      ],
-      "share_of_lead_view": 0.162,
-      "share_of_didnt_return": 0.348
-    },
-    {
       "theme": "app_and_support_issues",
       "theme_name": "App & customer‑support friction",
       "combined_score": 0.6293,
@@ -121,46 +95,60 @@
       "share_of_didnt_return": 0.122
     },
     {
-      "theme": "professional_availability_constraints",
-      "theme_name": "Limited professional availability",
-      "combined_score": 0.1101,
+      "theme": "upsold_or_misdiagnosed",
+      "theme_name": "Upsold or misdiagnosed: unneeded parts, wrong diagnosis, inflated quote",
+      "combined_score": 0.3589,
       "lead_view": "Bad experience",
-      "posts": 25,
-      "freq_in_lead_view": 0.0758,
-      "severity": 2.2105,
-      "repeat_link": 0.9164,
-      "top_category": "home_other",
+      "posts": 14,
+      "freq_in_lead_view": 0.0457,
+      "severity": 2.8,
+      "repeat_link": 2.728,
+      "top_category": "ac_appliance_repair",
       "top_alternative": "local_provider",
       "quotes": [
         {
-          "text": "Unreliable Services. I have availed multiple services from UC and my overall experience has been not great. Their salon services are mostly good but their cleaning services has mostly been a miss. I had booked a bathroom cleaning service today and the professional turns up and re",
+          "text": "Fraud- 3 Service pack is scam. I have booked 3 Service package but after 1 Service 2 booking not available, I shared payment details so many times, Costumer support is worst experience they will not receive call, and on chat they are asking same thing again and again. They don't ",
           "source": "app_store",
           "url": "https://apps.apple.com/in/app/urban-company-home-services/id1032480595?uo=4"
         },
         {
-          "text": "I purchased washing machine cleaning & descaling service for ₹1368. The first service person lied to UC and said I asked to cancel the service because the service person was late for an hour. Then UC rescheduled the booking but the second service person also kept changing arrival",
-          "source": "play_store",
-          "url": "https://play.google.com/store/apps/details?id=com.urbanclap.urbanclap"
+          "text": "Company full of Scammers. I had booked for an AC service , the so called technician came and without even beginning the service told me 101 issues my AC had to which i told him that my AC was nit even a year old. So he quickly runs up to my terrace to check the outter unit if my ",
+          "source": "app_store",
+          "url": "https://apps.apple.com/in/app/urban-company-home-services/id1032480595?uo=4"
         }
       ],
-      "share_of_lead_view": 0.076,
-      "share_of_didnt_return": 0.052
+      "share_of_lead_view": 0.046,
+      "share_of_didnt_return": 0.129
+    },
+    {
+      "theme": "damage_or_theft",
+      "theme_name": "Damage or theft: belongings damaged or stolen, no accountability",
+      "combined_score": 0.2412,
+      "lead_view": "Bad experience",
+      "posts": 10,
+      "freq_in_lead_view": 0.0513,
+      "severity": 3.0,
+      "repeat_link": 2.4861,
+      "top_category": "ac_appliance_repair",
+      "top_alternative": "unknown",
+      "quotes": [
+        {
+          "text": "One of the worst service. Very disappointing service from Urban Company, My AC was working perfectly before jet water cleaning on Oct 16. Immediately after the service, it stopped working due to PCB damage. The technician took both PCBs, and now the company is refusing to provide",
+          "source": "app_store",
+          "url": "https://apps.apple.com/in/app/urban-company-home-services/id1032480595?uo=4"
+        },
+        {
+          "text": "Vandy. My first experience with urban clap was extremely bad. I came from abroad and wanted my house to be deep cleaned. I booked for premium and deep cleaning option. UC has assigned one person and 3 members came for cleaning. Next day I realised that they have stolen few of my ",
+          "source": "app_store",
+          "url": "https://apps.apple.com/in/app/urban-company-home-services/id1032480595?uo=4"
+        }
+      ],
+      "share_of_lead_view": 0.051,
+      "share_of_didnt_return": 0.099
     }
   ],
   "per_view": {
     "A_bad_experience": [
-      {
-        "theme": "trust_broken",
-        "n": 34,
-        "wsum": 34.3469,
-        "severity": 2.9412,
-        "churn": 0.4412,
-        "freq": 0.1615,
-        "repeat_link": 2.9963,
-        "score": 1.423,
-        "theme_name": "Trust broken: cheating, failed repairs, theft",
-        "out_of_scope": false
-      },
       {
         "theme": "last_minute_cancellations",
         "n": 36,
@@ -198,6 +186,42 @@
         "out_of_scope": false
       },
       {
+        "theme": "damage_or_theft",
+        "n": 10,
+        "wsum": 10.9025,
+        "severity": 3.0,
+        "churn": 0.5,
+        "freq": 0.0513,
+        "repeat_link": 2.4861,
+        "score": 0.3823,
+        "theme_name": "Damage or theft: belongings damaged or stolen, no accountability",
+        "out_of_scope": false
+      },
+      {
+        "theme": "upsold_or_misdiagnosed",
+        "n": 10,
+        "wsum": 9.7285,
+        "severity": 2.8,
+        "churn": 0.4,
+        "freq": 0.0457,
+        "repeat_link": 2.728,
+        "score": 0.3494,
+        "theme_name": "Upsold or misdiagnosed: unneeded parts, wrong diagnosis, inflated quote",
+        "out_of_scope": false
+      },
+      {
+        "theme": "warranty_refused",
+        "n": 7,
+        "wsum": 7.4705,
+        "severity": 3.0,
+        "churn": 0.4286,
+        "freq": 0.0351,
+        "repeat_link": 1.8837,
+        "score": 0.1985,
+        "theme_name": "Warranty or redo refused after a failed repair",
+        "out_of_scope": false
+      },
+      {
         "theme": "professional_availability_constraints",
         "n": 19,
         "wsum": 16.1334,
@@ -207,6 +231,18 @@
         "repeat_link": 0.9164,
         "score": 0.1536,
         "theme_name": "Limited professional availability",
+        "out_of_scope": false
+      },
+      {
+        "theme": "other",
+        "n": 14,
+        "wsum": 18.8865,
+        "severity": 2.0,
+        "churn": 0.2143,
+        "freq": 0.0888,
+        "repeat_link": 0.6268,
+        "score": 0.1113,
+        "theme_name": "Other / uncategorised",
         "out_of_scope": false
       },
       {
@@ -220,18 +256,6 @@
         "score": 0.1013,
         "theme_name": "Pricing concerns & hidden fees",
         "out_of_scope": true
-      },
-      {
-        "theme": "other",
-        "n": 7,
-        "wsum": 12.641,
-        "severity": 1.0,
-        "churn": 0.0,
-        "freq": 0.0594,
-        "repeat_link": 0.5,
-        "score": 0.0297,
-        "theme_name": "Other / uncategorised",
-        "out_of_scope": false
       },
       {
         "theme": "infrequent_need",
@@ -338,8 +362,8 @@
         "severity": 1.3333,
         "churn": 0.0,
         "freq": 0.0401,
-        "repeat_link": 0.5,
-        "score": 0.0267,
+        "repeat_link": 0.6268,
+        "score": 0.0335,
         "theme_name": "Other / uncategorised",
         "out_of_scope": false
       },
@@ -382,18 +406,6 @@
     ],
     "C_who_do_i_call": [
       {
-        "theme": "trust_broken",
-        "n": 6,
-        "wsum": 5.5852,
-        "severity": 3.0,
-        "churn": 0.5,
-        "freq": 0.0723,
-        "repeat_link": 2.9963,
-        "score": 0.6498,
-        "theme_name": "Trust broken: cheating, failed repairs, theft",
-        "out_of_scope": false
-      },
-      {
         "theme": "app_and_support_issues",
         "n": 19,
         "wsum": 17.6866,
@@ -406,14 +418,26 @@
         "out_of_scope": false
       },
       {
+        "theme": "upsold_or_misdiagnosed",
+        "n": 4,
+        "wsum": 3.7235,
+        "severity": 3.0,
+        "churn": 0.5,
+        "freq": 0.0482,
+        "repeat_link": 2.728,
+        "score": 0.3944,
+        "theme_name": "Upsold or misdiagnosed: unneeded parts, wrong diagnosis, inflated quote",
+        "out_of_scope": false
+      },
+      {
         "theme": "other",
-        "n": 20,
-        "wsum": 18.6175,
-        "severity": 1.0,
+        "n": 21,
+        "wsum": 19.5483,
+        "severity": 1.0952,
         "churn": 0.0,
-        "freq": 0.241,
-        "repeat_link": 0.5,
-        "score": 0.1205,
+        "freq": 0.253,
+        "repeat_link": 0.6268,
+        "score": 0.1737,
         "theme_name": "Other / uncategorised",
         "out_of_scope": false
       },
@@ -466,6 +490,18 @@
         "out_of_scope": true
       },
       {
+        "theme": "warranty_refused",
+        "n": 1,
+        "wsum": 0.9309,
+        "severity": 3.0,
+        "churn": 1.0,
+        "freq": 0.012,
+        "repeat_link": 1.8837,
+        "score": 0.0681,
+        "theme_name": "Warranty or redo refused after a failed repair",
+        "out_of_scope": false
+      },
+      {
         "theme": "professional_availability_constraints",
         "n": 2,
         "wsum": 1.8617,
@@ -509,9 +545,11 @@
     "last_minute_cancellations": 1.93,
     "poor_service_quality": 1.016,
     "pricing_and_hidden_fees": 0.5,
-    "other": 0.5,
-    "trust_broken": 2.996,
+    "other": 0.627,
+    "damage_or_theft": 2.486,
+    "upsold_or_misdiagnosed": 2.728,
     "professional_availability_constraints": 0.916,
+    "warranty_refused": 1.884,
     "infrequent_need": 0.748,
     "social_recommendation": 0.5,
     "direct_professional_contact": 0.846
@@ -522,16 +560,16 @@
         "n": 77,
         "top": [
           {
-            "theme": "Trust broken: cheating, failed repairs, theft",
-            "score": 2.037
+            "theme": "Warranty or redo refused after a failed repair",
+            "score": 0.6497
+          },
+          {
+            "theme": "Damage or theft: belongings damaged or stolen, no accountability",
+            "score": 0.4168
           },
           {
             "theme": "Poor service quality / unprofessional technicians",
             "score": 0.3707
-          },
-          {
-            "theme": "App & customer‑support friction",
-            "score": 0.2885
           }
         ]
       },
@@ -547,8 +585,8 @@
             "score": 0.5938
           },
           {
-            "theme": "Trust broken: cheating, failed repairs, theft",
-            "score": 0.4737
+            "theme": "Poor service quality / unprofessional technicians",
+            "score": 0.4454
           }
         ]
       },
@@ -556,12 +594,12 @@
         "n": 42,
         "top": [
           {
-            "theme": "Trust broken: cheating, failed repairs, theft",
-            "score": 1.732
-          },
-          {
             "theme": "App & customer‑support friction",
             "score": 0.7869
+          },
+          {
+            "theme": "Upsold or misdiagnosed: unneeded parts, wrong diagnosis, inflated quote",
+            "score": 0.7649
           },
           {
             "theme": "Poor service quality / unprofessional technicians",
@@ -577,12 +615,12 @@
             "score": 1.3142
           },
           {
-            "theme": "Trust broken: cheating, failed repairs, theft",
-            "score": 0.5536
-          },
-          {
             "theme": "Last‑minute cancellations / no‑shows",
             "score": 0.317
+          },
+          {
+            "theme": "Other / uncategorised",
+            "score": 0.2902
           }
         ]
       },
@@ -594,12 +632,12 @@
             "score": 1.4729
           },
           {
-            "theme": "Trust broken: cheating, failed repairs, theft",
-            "score": 0.9212
-          },
-          {
             "theme": "Poor service quality / unprofessional technicians",
             "score": 0.4894
+          },
+          {
+            "theme": "Upsold or misdiagnosed: unneeded parts, wrong diagnosis, inflated quote",
+            "score": 0.2873
           }
         ]
       },
@@ -607,16 +645,16 @@
         "n": 22,
         "top": [
           {
-            "theme": "Trust broken: cheating, failed repairs, theft",
-            "score": 1.4009
-          },
-          {
             "theme": "Last‑minute cancellations / no‑shows",
             "score": 0.7471
           },
           {
-            "theme": "Poor service quality / unprofessional technicians",
-            "score": 0.3597
+            "theme": "Damage or theft: belongings damaged or stolen, no accountability",
+            "score": 0.7261
+          },
+          {
+            "theme": "Upsold or misdiagnosed: unneeded parts, wrong diagnosis, inflated quote",
+            "score": 0.4788
           }
         ]
       },
@@ -624,12 +662,12 @@
         "n": 20,
         "top": [
           {
-            "theme": "Trust broken: cheating, failed repairs, theft",
-            "score": 0.9231
-          },
-          {
             "theme": "Poor service quality / unprofessional technicians",
             "score": 0.7542
+          },
+          {
+            "theme": "Damage or theft: belongings damaged or stolen, no accountability",
+            "score": 0.475
           },
           {
             "theme": "Last‑minute cancellations / no‑shows",
@@ -643,16 +681,16 @@
         "n": 40,
         "top": [
           {
-            "theme": "Trust broken: cheating, failed repairs, theft",
-            "score": 2.1181
+            "theme": "Upsold or misdiagnosed: unneeded parts, wrong diagnosis, inflated quote",
+            "score": 1.4025
+          },
+          {
+            "theme": "Damage or theft: belongings damaged or stolen, no accountability",
+            "score": 0.4793
           },
           {
             "theme": "App & customer‑support friction",
             "score": 0.3318
-          },
-          {
-            "theme": "Poor service quality / unprofessional technicians",
-            "score": 0.1306
           }
         ]
       },
@@ -660,12 +698,12 @@
         "n": 21,
         "top": [
           {
-            "theme": "Trust broken: cheating, failed repairs, theft",
-            "score": 0.986
-          },
-          {
             "theme": "App & customer‑support friction",
             "score": 0.9433
+          },
+          {
+            "theme": "Upsold or misdiagnosed: unneeded parts, wrong diagnosis, inflated quote",
+            "score": 0.5386
           },
           {
             "theme": "Direct contact with professional / local vendor",

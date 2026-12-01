@@ -17,7 +17,7 @@ TRIG = {"routine_recurring": "Routine", "breakdown_urgent": "Something broke", "
 ALT = {"local_provider": "Local provider", "other_platform": "Another app", "neighbour_referral": "Neighbour's pick",
        "direct_to_same_professional": "Same pro directly", "whatsapp_society_group": "WhatsApp group"}
 SVC = {"ac_appliance_repair": "AC repair", "cleaning": "Cleaning", "water_purifier": "Water purifier"}
-THM = {"trust_broken": "trust broken", "app_and_support_issues": "support problems"}
+THM = {"app_and_support_issues": "support problems", "poor_service_quality": "poor work", "upsold_or_misdiagnosed": "upsold"}
 KNOWN = lambda s: ~s.fillna("unknown").astype(str).str.lower().isin(["unknown", "none", "n/a", ""])  # noqa: E731
 
 
@@ -50,7 +50,8 @@ def build() -> tuple[dict, list]:
                     lambda r: "Left" if r.repeat_signal == "didnt_return" else "Came back"),
         "6": _items(svc, lambda r: f"{SVC[r.category]} · {THM[r.theme]}"),
         "7": _items(nd, lambda r: f"Need: {names[nl[r.id]]}"),
-        "8": _items(S[S.theme == "trust_broken"], lambda r: ""),
+        "8": _items(S[S.theme.isin(["app_and_support_issues", "last_minute_cancellations"])],
+                    lambda r: "App & support" if r.theme == "app_and_support_issues" else "Cancellation"),
     }
     return fp, [len(fp[str(i)]) for i in range(9)]
 

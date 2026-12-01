@@ -368,7 +368,7 @@
   },
   "7_score": {
     "status": "done",
-    "at": "2026-11-26T19:11:55+00:00",
+    "at": "2026-12-01T20:06:23+00:00",
     "stats": {
       "scored": 409,
       "view_sizes": {
@@ -382,19 +382,14 @@
         "C_who_do_i_call": 0.351
       },
       "top5": [
-        "Trust broken: cheating, failed repairs, theft (1.126, Bad experience)",
         "App & customer‑support friction (0.629, Bad experience)",
         "Last‑minute cancellations / no‑shows (0.482, Bad experience)",
         "Poor service quality / unprofessional technicians (0.373, Bad experience)",
-        "Limited professional availability (0.110, Bad experience)"
+        "Upsold or misdiagnosed: unneeded parts, wrong diagnosis, inflated quote (0.359, Bad experience)",
+        "Damage or theft: belongings damaged or stolen, no accountability (0.241, Bad experience)"
       ]
     },
     "samples": [
-      {
-        "source": "Trust broken: cheating, failed repairs, theft",
-        "text": "One of the worst service. Very disappointing service from Urban Company, My AC was working perfectly before jet water cleaning on Oct 16. Immediately after the service, it stopped working due to PCB damage. The technician took both PCBs, and now the company is refusing to provide",
-        "note": "Bad experience"
-      },
       {
         "source": "App & customer‑support friction",
         "text": "Worst service. Cant handle technology wont rectify your problems even if it is more than a month.worst service dont buy and get trapped",
@@ -411,8 +406,13 @@
         "note": "Bad experience"
       },
       {
-        "source": "Limited professional availability",
-        "text": "Unreliable Services. I have availed multiple services from UC and my overall experience has been not great. Their salon services are mostly good but their cleaning services has mostly been a miss. I had booked a bathroom cleaning service today and the professional turns up and re",
+        "source": "Upsold or misdiagnosed: unneeded parts, wrong diagnosis, inflated quote",
+        "text": "Fraud- 3 Service pack is scam. I have booked 3 Service package but after 1 Service 2 booking not available, I shared payment details so many times, Costumer support is worst experience they will not receive call, and on chat they are asking same thing again and again. They don't ",
+        "note": "Bad experience"
+      },
+      {
+        "source": "Damage or theft: belongings damaged or stolen, no accountability",
+        "text": "One of the worst service. Very disappointing service from Urban Company, My AC was working perfectly before jet water cleaning on Oct 16. Immediately after the service, it stopped working due to PCB damage. The technician took both PCBs, and now the company is refusing to provide",
         "note": "Bad experience"
       }
     ],

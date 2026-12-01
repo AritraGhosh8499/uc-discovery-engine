@@ -57,6 +57,15 @@ try:
     from engine.subthemes import SUBS
 except Exception:  # noqa: BLE001
     SUBS = {}
+try:
+    from engine.score import TRUST_SPLIT
+except Exception:  # noqa: BLE001
+    TRUST_SPLIT = {}
+if len(SUB) and "theme" in SUB and "trust_broken" in SUBS:
+    _m = SUB.theme == "trust_broken"
+    SUB.loc[_m, "theme"] = SUB.loc[_m, "sub_reason"].map(TRUST_SPLIT).fillna("other")
+    SUBS = dict(SUBS, damage_or_theft={k: v for k, v in SUBS["trust_broken"].items()
+                                       if k in ("damaged_property", "theft_safety_harassment")})
 
 c1 = run.get("1_collect", {}).get("stats", {})
 c2 = run.get("2_clean", {}).get("stats", {})
@@ -66,6 +75,9 @@ c8 = run.get("8_validate", {}).get("stats", {})
 
 PLAIN = {
     "trust_broken": ("Trust broken", "Overcharged by deception, a failed repair with the warranty refused, or belongings damaged or stolen."),
+    "upsold_or_misdiagnosed": ("Upsold or misdiagnosed", "Unneeded parts, a wrong diagnosis or an inflated quote at the door."),
+    "damage_or_theft": ("Damage or theft", "Belongings damaged or stolen during the job, and no one takes responsibility."),
+    "warranty_refused": ("Warranty refused", "The repair fails and the warranty or a free redo is refused."),
     "app_and_support_issues": ("App & support problems", "A chatbot instead of a human, app bugs, complaints that go nowhere."),
     "last_minute_cancellations": ("Last-minute cancellations", "The professional cancels close to the slot or never turns up."),
     "poor_service_quality": ("Poor work", "Job half done, done badly, or the professional is rude."),
@@ -79,7 +91,7 @@ PLAIN = {
     "other": ("Other", "Fits none of the above, or not about a home service."),
 }
 TILE = {  # soft tile colours, one per theme
-    "trust_broken": "#F6DDD3", "app_and_support_issues": "#DCE7F3", "last_minute_cancellations": "#F4E6C8",
+    "trust_broken": "#F6DDD3", "upsold_or_misdiagnosed": "#F6DDD3", "damage_or_theft": "#F3D5CC", "warranty_refused": "#F8E4DC", "app_and_support_issues": "#DCE7F3", "last_minute_cancellations": "#F4E6C8",
     "poor_service_quality": "#E6DDF0", "professional_availability_constraints": "#D9EDE4", "pricing_and_hidden_fees": "#EDEDED",
     "positive_experience_loyalty": "#DDF0D8", "infrequent_need": "#F1EEE6", "forgot_urban_company": "#F1EEE6",
     "direct_professional_contact": "#F1EEE6", "social_recommendation": "#F1EEE6", "other": "#F3F3F3",
@@ -203,7 +215,7 @@ X["clean"] = {"raw": int(c2.get("raw_total", 0)), "dup": int(c2.get("dropped_dup
               "clean": int(c2.get("clean_total", 0)),
               "by": [[SRC[s][0], int(v), SRC[s][2]] for s, v in c2.get("clean_by_source", {}).items() if s in SRC]}
 
-order = ["trust_broken", "app_and_support_issues", "last_minute_cancellations", "poor_service_quality",
+order = ["upsold_or_misdiagnosed", "damage_or_theft", "warranty_refused", "app_and_support_issues", "last_minute_cancellations", "poor_service_quality",
          "professional_availability_constraints", "pricing_and_hidden_fees", "positive_experience_loyalty",
          "infrequent_need", "forgot_urban_company", "direct_professional_contact", "social_recommendation", "other"]
 ev = {t.get("id"): t.get("evidence") for t in THEMES}
@@ -249,9 +261,11 @@ X["mood"] = {"total": int(tt), "neg": int(tone.get("negative", 0)), "neu": int(t
                         for k, r_ in [("A_bad_experience", "Mood is negative"), ("B_no_complaint", "Mood is neutral or positive"),
                                       ("C_who_do_i_call", "BART says they are asking who to call")]]}
 
-a = next((r for r in scores.get("per_view", {}).get("A_bad_experience", []) if r["theme"] == "trust_broken"), None)
-X["score"] = ({"freq": round(a["freq"], 3), "sev": round(a["severity"], 2), "link": round(a["repeat_link"], 2),
-               "score": round(a["score"], 2)} if a else None)
+_A = [r for r in scores.get("per_view", {}).get("A_bad_experience", [])
+      if r["theme"] not in ("other", "positive_experience_loyalty") and not r.get("out_of_scope")]
+a = _A[0] if _A else None
+X["score"] = ({"name": pname(a["theme"]), "freq": round(a["freq"], 3), "sev": round(a["severity"], 2),
+               "link": round(a["repeat_link"], 2), "score": round(a["score"], 2)} if a else None)
 
 subm = S.merge(SUB[["id", "sub_reason"]], on="id", how="left") if len(S) else S
 X["rank"] = []
@@ -281,8 +295,13 @@ rlk = scores.get("repeat_link", {})
 cs_ = scores.get("churn_share", {})
 t5 = {x["theme"]: x["posts"] for x in scores.get("top5", [])}
 X["bias"] = {"neg": round(100 * tone.get("negative", 0) / tt), "negA": round(100 * picked.get("A_bad_experience", 0) / ps),
-             "rl_trust": round(rlk.get("trust_broken", 3), 1), "rl_app": round(rlk.get("app_and_support_issues", 1.3), 1),
-             "app_posts": int(t5.get("app_and_support_issues", 83)), "trust_posts": int(t5.get("trust_broken", 40)),
+             # loudest theme vs #1 theme inside "something went wrong"
+             "loud": pname(max(_A, key=lambda r: r["n"])["theme"]) if _A else "", "loud_n": int(max(_A, key=lambda r: r["n"])["n"]) if _A else 0,
+             "loud_rl": round(max(_A, key=lambda r: r["n"])["repeat_link"], 1) if _A else 0,
+             "top": pname(_A[0]["theme"]) if _A else "", "top_n": int(_A[0]["n"]) if _A else 0,
+             "top_rl": round(_A[0]["repeat_link"], 1) if _A else 0,
+             "up_rl": round(rlk.get("upsold_or_misdiagnosed", 0), 1), "dm_rl": round(rlk.get("damage_or_theft", 0), 1),
+             "up_n": int(cnt.get("upsold_or_misdiagnosed", 0)), "dm_n": int(cnt.get("damage_or_theft", 0)),
              "lensC": int(vs.get("C_who_do_i_call", 0)),
              "churn": [[LENS[k][0], round(100 * cs_.get(k, 0)), LENS[k][2]] for k in LENS]}
 
@@ -321,7 +340,7 @@ FN = {"wdic": "Asking who to call?", "repeat_signal": "Did they come back?", "al
       "tone": "Mood", "theme": "Main theme"}
 corr = pd.read_csv(D / "corrections.csv") if (D / "corrections.csv").exists() else pd.DataFrame()
 STEPN = {"3a_discover": "Finding themes", "3b_label": "Tagging", "7_score": "Scoring"}
-FIXN = {"quote_1/quote_2 (themes 9-12)": "AI invented example quotes", "quote_1/quote_2 (other)": "AI invented example quotes",
+FIXN = {"theme (Trust broken)": "“Trust broken” split into what happened", "quote_1/quote_2 (themes 9-12)": "AI invented example quotes", "quote_1/quote_2 (other)": "AI invented example quotes",
         "driver_type": "Wrong theme types", "theme": "Three themes merged", "wdic (who do I call?)": "“Who do I call?” detector too strict",
         "repeat_link formula": "Link-to-leaving maths replaced"}
 
@@ -364,7 +383,8 @@ if len(S):
     gc = pd.Series({g_: int(exp.str.contains(p_).sum()) for g_, p_ in EG.items()})
     Q.append({"no": "1", "q": "What do customers expect once a booking is complete?",
               "crux": f'Above all, <b>{esc(gc.idxmax().lower())}</b>.',
-              "sub": "When that breaks, it shows up as “Trust broken”, the #1 reason people leave.",
+              "sub": f"When that breaks, people leave: upsold or misdiagnosed posts are {rlk.get('upsold_or_misdiagnosed', 0):.1f}× and "
+                     f"damage or theft {rlk.get('damage_or_theft', 0):.1f}× more common among people who left.",
               "bars": sbars(gc), "base": len(exp), "basetxt": f"{len(exp)} posts say what they expected after the job. One post can say more than one thing."})
     tr = S.trigger_timing.value_counts().drop("unknown", errors="ignore")
     Q.append({"no": "2", "q": "How and when do they decide a home service is needed?",
@@ -404,7 +424,7 @@ if len(S):
     found = S.found_uc_via.value_counts().drop("unknown", errors="ignore")
     Q.append({"no": "7", "q": "How do these patterns differ by service, city, household and how customers found UC?",
               "crux": "The main problem <b>changes by service</b>.",
-              "sub": "Repairs lose trust; cleaning, water purifiers and the app lose people to support problems. City, household and "
+              "sub": "Repairs lose people to poor work and upselling; cleaning, water purifiers and the app lose them to support problems. City, household and "
                      "how people found the app are rarely mentioned, so they go to interviews.",
               "svc": [[CATL.get(c, c), pname(cs[cs.category == c].theme.value_counts().index[0]),
                        int(cs[cs.category == c].theme.value_counts().iloc[0]), int(n_)] for c, n_ in bigc.items()],

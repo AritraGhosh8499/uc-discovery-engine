@@ -249,13 +249,13 @@ P.push({t: 'Clean', r: () => {
 
 P.push({t: 'Themes', r: () => {
   const t = D.themes, top = t.cl.filter(x => !/^noise|^unnamed/i.test(x[0])).sort((a, b) => b[1] - a[1]).slice(0, 4);
-  return head('Step 3 · Find the themes', `<b>12 themes</b>: suggested by AI, decided by a person`,
-    `The 12 themes come from <b>${t.sample} posts</b>, a random sample of the ${N(D.warn.clean)} clean posts from all four sources. BERTopic grouped them by meaning, an AI named the groups, and Aritra reviewed the drafts: three overlapping themes merged into “Trust broken”, four quiet reasons kept as ideas to test, pricing marked out of scope.`)
+  return head('Step 3 · Find the themes', `<b>${t.tiles.length} themes</b>: suggested by AI, decided by a person`,
+    `The themes come from <b>${t.sample} posts</b>, a random sample of the ${N(D.warn.clean)} clean posts from all four sources. BERTopic grouped them by meaning, an AI named the groups, and Aritra reviewed the drafts: four quiet reasons kept as ideas to test and pricing marked out of scope. Later, “Trust broken” was split into three concrete themes, because it said how people felt, not what happened.`)
    + `<div class="g2" style="grid-template-columns:1.2fr 1fr"><div class="dotbox" id="dotbox"></div>
-      <div class="funnel">${[[t.sample, 'posts read to find the themes (sampled from ' + N(D.warn.clean) + ' clean posts, all four sources)'], [t.clusters, 'groups found by BERTopic (plus ' + t.unclustered + ' that fit none)'], [t.drafts.length, 'draft themes named by the AI'], [12, 'themes kept after a person’s review']]
-        .map((x, i) => `<div class="fn rise" style="animation-delay:${400 + i * 550}ms"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}
+      <div class="funnel">${[[t.sample, 'posts read to find the themes (sampled from ' + N(D.warn.clean) + ' clean posts, all four sources)'], [t.clusters, 'groups found by BERTopic (plus ' + t.unclustered + ' that fit none)'], [t.drafts.length, 'draft themes named by the AI'], [12, 'themes kept after a person’s review'], [t.tiles.length, 'after splitting “Trust broken” into what actually happened']]
+        .map((x, i) => `<div class="fn rise" style="animation-delay:${400 + i * 450}ms"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}
         <div class="rise" style="animation-delay:2.6s;font-size:13.5px;color:#666">Biggest groups: ${top.map(x => E(x[0]) + ' (' + x[1] + ')').join(' · ')}</div></div></div>`
-   + `<div class="g6" style="margin-top:16px">${t.tiles.map((x, i) => `<div class="tt pop" title="${E(x.what)}" style="background:${x.bg};animation-delay:${2800 + i * 70}ms">${x.badge !== 'Found in posts' ? `<em>${E(x.badge)}</em>` : ''}<b>${x.n}</b><div>${E(x.name)}</div></div>`).join('')}</div>`
+   + `<div class="g6" style="margin-top:14px;grid-template-columns:repeat(7,1fr)">${t.tiles.map((x, i) => `<div class="tt pop" title="${E(x.what)}" style="background:${x.bg};animation-delay:${2800 + i * 70}ms">${x.badge !== 'Found in posts' ? `<em>${E(x.badge)}</em>` : ''}<b>${x.n}</b><div>${E(x.name)}</div></div>`).join('')}</div>`
    + `<div class="base">Numbers on the tiles = posts with that theme among the ${N(D.warn.sc)} scored. Hover a tile for its meaning.</div>`;
 }, a: el => {
   const box = el.querySelector('#dotbox'), t = D.themes, W = box.clientWidth, H = box.clientHeight;
@@ -297,7 +297,7 @@ P.push({t: 'Score', r: () => {
        ['How serious', 'The AI rates each post 1 to 3: mild annoyance, real problem, or lost money, damage or safety. We take the average.'],
        ['Link to leaving', 'How much more common the theme is among people who say they stopped. Above 1 means it is tied to leaving.']]
        .map((x, i) => `<div class="card part rise" style="animation-delay:${i * 150}ms"><b>${x[0]}</b><p>${x[1]}</p></div>`).join('')}</div>`
-   + (s ? `<div class="ex rise" style="animation-delay:.5s"><div style="font-size:14px;color:#AAA;font-weight:700">WORKED EXAMPLE · TRUST BROKEN, IN “SOMETHING WENT WRONG”</div>
+   + (s ? `<div class="ex rise" style="animation-delay:.5s"><div style="font-size:14px;color:#AAA;font-weight:700">WORKED EXAMPLE · ${E(s.name).toUpperCase()}, IN “SOMETHING WENT WRONG”</div>
       <div class="eq">${cu(s.freq, 900, 3)}<span class="op">×</span>${cu(s.sev, 1500, 2)}<span class="op">×</span>${cu(s.link, 2100, 2)}<span class="op">=</span><span class="res">${cu(s.score, 2800, 2)}</span></div>
       <p>It covers ${Math.round(s.freq * 100)}% of that lens, averages ${s.sev.toFixed(1)} out of 3 for seriousness, and is ${s.link.toFixed(1)}× more common among people who left. That makes it #1 in the lens.</p></div>` : '');
 }});
@@ -330,10 +330,10 @@ P.push({t: 'Biases', r: () => {
        <div class="proof" style="margin-top:12px">Share of complaints</div>
        <div class="bar" style="grid-template-columns:150px 1fr 60px"><div class="nm">All clean posts</div>${tr(b.neg, 200, 'gry')}<div class="ct">${b.neg}%</div></div>
        <div class="bar" style="grid-template-columns:150px 1fr 60px"><div class="nm">Posts we tagged</div>${tr(b.negA, 900, 'acc')}<div class="ct">${cu(b.negA, 900, 0, '%')}</div></div>
-       <div class="proof" style="margin-top:14px">Most posts vs. most tied to leaving</div>
-       <div class="bar" style="grid-template-columns:150px 1fr 60px"><div class="nm">App &amp; support</div>${tr(100 * b.app_posts / Math.max(b.app_posts, b.trust_posts), 1500, 'gry')}<div class="ct">${b.app_posts} posts</div></div>
-       <div class="bar" style="grid-template-columns:150px 1fr 60px"><div class="nm">Trust broken</div>${tr(100 * b.trust_posts / Math.max(b.app_posts, b.trust_posts), 1600, 'gry')}<div class="ct">${b.trust_posts} posts</div></div>
-       <p style="font-size:15px;margin:10px 0 0;line-height:1.5">But Trust broken is <b>${cu(b.rl_trust, 2200, 1, '×')}</b> more common among leavers, vs <b>${b.rl_app}×</b> for App &amp; support, so it ranks #1. Each lens is ranked on its own, and big sources count a little less.</p></div>
+       <div class="proof" style="margin-top:14px">Most complaints vs. most tied to leaving (“something went wrong”)</div>
+       <div class="bar" style="grid-template-columns:150px 1fr 60px"><div class="nm">${E(b.loud)}</div>${tr(100, 1500, 'gry')}<div class="ct">${b.loud_n} posts</div></div>
+       <div class="bar" style="grid-template-columns:150px 1fr 60px"><div class="nm">${E(b.top)}</div>${tr(100 * b.top_n / Math.max(b.loud_n, 1), 1600, 'gry')}<div class="ct">${b.top_n} posts</div></div>
+       <p style="font-size:15px;margin:10px 0 0;line-height:1.5">But ${E(b.top)} is <b>${cu(b.top_rl, 2200, 1, '×')}</b> more common among leavers, vs <b>${b.loud_rl}×</b> for ${E(b.loud)}, so it ranks #1. Upselling (${b.up_rl}×) and damage or theft (${b.dm_rl}×) are even more tied to leaving, but with ${b.up_n} and ${b.dm_n} posts they are leads to test.</p></div>
      <div class="card"><div style="font-size:19px;font-weight:800">Bias 2 · People who quietly leave post nothing</div>
        <ul class="clean"><li class="rise" style="animation-delay:.4s"><b>${cu(b.lensC, 400)} “who should I call?” posts:</b> people asking their community for a provider, mostly without complaining. Each is a repeat booking the app could have won.</li>
        <li class="rise" style="animation-delay:.8s"><b>Four quiet reasons kept as ideas to test</b> (need is rare, forgot the app, went direct to the pro, a friend recommended someone), even with few posts.</li>

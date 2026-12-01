@@ -77,12 +77,37 @@ def quotes(df, theme, view, k=2):
     return [{"text": r.text[:280], "source": r.source, "url": r.url} for r in s.head(k).itertuples()]
 
 
+# "Trust broken" describes an outcome, not what happened, so no single team can act on it (Aritra, 1 Dec).
+# Its posts are re-assigned to concrete themes using the sub-reason tags from engine/subthemes.py.
+# Posts that only say "scam" or "fraud", with no concrete incident, go to "other".
+TRUST_SPLIT = {"upsold_or_misdiagnosed": "upsold_or_misdiagnosed", "damaged_property": "damage_or_theft",
+               "theft_safety_harassment": "damage_or_theft", "warranty_or_refund_refused": "warranty_refused",
+               "vague_scam": "other", "other": "other"}
+SPLIT_NAMES = {"upsold_or_misdiagnosed": "Upsold or misdiagnosed: unneeded parts, wrong diagnosis, inflated quote",
+               "damage_or_theft": "Damage or theft: belongings damaged or stolen, no accountability",
+               "warranty_refused": "Warranty or redo refused after a failed repair"}
+
+
+def split_trust(df: pd.DataFrame) -> pd.DataFrame:
+    p = ROOT / "data" / "subtheme_labels.jsonl"
+    if not p.exists():
+        return df
+    sub = pd.DataFrame([json.loads(x) for x in p.read_text(encoding="utf-8").splitlines() if x.strip()])
+    sub = sub[sub.theme == "trust_broken"].set_index("id").sub_reason
+    df = df.copy()
+    df["theme_original"] = df.theme
+    m = df.theme == "trust_broken"
+    df.loc[m, "theme"] = df.loc[m, "id"].map(sub).map(TRUST_SPLIT).fillna("other")
+    return df
+
+
 def run():
     df = pd.read_parquet(ROOT / "data" / "labelled.parquet")
     df = df[df.theme.notna() & (df.relevant != False) & (df.category != "instahelp")]  # noqa: E712  (metric excludes InstaHelp)
+    df = split_trust(df)
     df = assign_views(df)
     themes = schema.codebook()
-    names = {t["id"]: t["name"] for t in themes}
+    names = {t["id"]: t["name"] for t in themes} | SPLIT_NAMES
     link = repeat_link(df)
 
     churn_total = df[df.churn_signal].w.sum()
