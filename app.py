@@ -457,14 +457,15 @@ if len(S):
     _tt = S.trigger_timing.value_counts()
     _al = S.alternative_used.value_counts()
     _ms = S.metric_step.value_counts()
-    PART = {"trust_broken": 1, "poor_service_quality": 1, "app_and_support_issues": 1, "infrequent_need": 2,
+    PART = {"upsold_or_misdiagnosed": 1, "damage_or_theft": 1, "warranty_refused": 1, "poor_service_quality": 1, "app_and_support_issues": 1, "infrequent_need": 2,
             "forgot_urban_company": 3, "social_recommendation": 3, "direct_professional_contact": 4,
             "pricing_and_hidden_fees": 4, "last_minute_cancellations": 5, "professional_availability_constraints": 5}
     X["tree"] = {
         "parts": [
             {"no": 1, "name": "The first booking went well", "can": "Yes",
-             "ev": f'{int(_ms.get("completed", 0))} posts describe a finished job. Top problems: trust broken {_ct("trust_broken")}, '
-                   f'app & support {_ct("app_and_support_issues")}, poor work {_ct("poor_service_quality")}.',
+             "ev": f'{int(_ms.get("completed", 0))} posts describe a finished job. Top problems: app & support {_ct("app_and_support_issues")}, '
+                   f'poor work {_ct("poor_service_quality")}, upsold {_ct("upsold_or_misdiagnosed")}, damage or theft {_ct("damage_or_theft")}, '
+                   f'warranty refused {_ct("warranty_refused")}.',
              "measure": "Ask after the job: “Is it still working? Would you book again?”"},
             {"no": 2, "name": "The need comes back within 90 days", "can": "Partly",
              "ev": f'Routine {int(_tt.get("routine_recurring", 0))} · breakdown {int(_tt.get("breakdown_urgent", 0))} · '
