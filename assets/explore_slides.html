@@ -72,6 +72,8 @@ ul.clean{margin:8px 0 0;padding-left:18px;font-size:15.5px;line-height:1.6}
 .dotbox{position:relative;height:290px;border-radius:16px;background:#FAFAFA;overflow:hidden}
 .pd{position:absolute;width:7px;height:7px;border-radius:50%;left:0;top:0;transition:transform 1.6s cubic-bezier(.5,0,.2,1),background .8s}
 .funnel{display:flex;flex-direction:column;gap:10px}
+.flw{display:grid;grid-template-columns:34px 150px 140px 1fr;gap:12px;align-items:baseline;padding:9px 0}
+@media (max-width:760px){.flw{grid-template-columns:28px 1fr;gap:4px 10px}.flw>div{grid-column:2}}
 .fn{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid #F0F0F0;padding:8px 0}
 .fn b{font-size:30px;font-weight:800;min-width:70px}.fn span{font-size:15px;color:#444}
 .tt{border-radius:12px;padding:10px 12px;min-height:96px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
@@ -183,6 +185,24 @@ P.push({t: 'Start', r: () => {
    + `<div class="pipe"><div class="run"></div>${st.map((s, i) => `<div class="node pop" style="animation-delay:${i * 90}ms"><i>${i + 1}</i>${s}</div>`).join('')}</div>`
    + `<div class="g3" style="margin-top:40px">${[[N(D.collect.total), 'public posts collected'], [N(D.warn.sc), 'posts read closely and scored'], ['8', 'questions from the brief answered']]
        .map((x, i) => `<div class="card rise" style="animation-delay:${700 + i * 150}ms"><div style="font-size:34px;font-weight:800">${x[0]}</div><div style="color:#555;font-size:15px">${x[1]}</div></div>`).join('')}</div>`;
+}});
+
+P.push({t: 'The flow', r: () => {
+  const S = [
+    ['Collect', N(D.collect.total) + ' posts', 'Public posts from Google Play, App Store, YouTube and Reddit.', 'UC’s own data isn’t available, so we listen to customers in public.'],
+    ['Clean', N(D.warn.clean) + ' posts', 'Copies and spam removed; phone numbers, emails and usernames hidden.', 'Copies inflate counts; personal details must never be stored.'],
+    ['Find the themes', D.themes.sample + ' → 12 themes', 'BERTopic groups a random sample by meaning, an AI names the groups, a person reviews every theme.', 'The same reasons repeat quickly, so a sample is enough to find them.'],
+    ['Read the mood', 'all ' + N(D.warn.clean), 'Each post: negative, neutral or positive; Reddit posts asking “who should I call?” are flagged.', 'Splits posts into 3 lenses so complaints can’t drown out everyone else.'],
+    ['Tag & score', N(D.warn.lab) + ' → ' + N(D.warn.sc), 'A balanced sample (a third per lens) tagged by AI: theme, service, came back or not. Score = how common × how serious × how strongly it comes with “I didn’t come back”.', 'Rank by who left, not by who shouted.'],
+    ['Rank', 'top 5', 'Each lens ranked on its own, then combined.', 'Shows what to fix first.'],
+    ['Bias check', '2 biases', 'Angry people post more; quiet leavers post nothing.', 'Says what the engine corrects and what it can’t.'],
+    ['Check the AI', '20 posts', 'A person tagged posts by hand and compared with the AI.', 'Shows how far to trust the AI.'],
+    ['Answers', '8 questions', 'One-line answers to the brief, each backed by real posts.', 'The result.']];
+  return head('The whole flow', 'From <b>public posts</b> to <b>what to fix first</b>, in 9 steps',
+    'What each step does, how many posts it works on, and why it is there.')
+   + `<div class="card" style="padding:6px 18px">${S.map((s, i) => `<div class="rise flw" style="border-bottom:${i < S.length - 1 ? '1px solid #F0F0F0' : '0'};animation-delay:${150 + i * 90}ms">
+        <b style="font-size:15px;color:#C2502E">${i + 1}</b><b style="font-size:15px">${E(s[0])}</b><span style="font-weight:800;font-size:15px">${E(s[1])}</span>
+        <div style="font-size:14px;line-height:1.45">${E(s[2])}<br><span style="color:#777">Why: ${E(s[3])}</span></div></div>`).join('')}</div>`;
 }});
 
 P.push({t: 'Collect', r: () => {
