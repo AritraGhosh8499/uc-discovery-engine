@@ -72,6 +72,8 @@ ul.clean{margin:8px 0 0;padding-left:18px;font-size:15.5px;line-height:1.6}
 .dotbox{position:relative;height:290px;border-radius:16px;background:#FAFAFA;overflow:hidden}
 .pd{position:absolute;width:7px;height:7px;border-radius:50%;left:0;top:0;transition:transform 1.6s cubic-bezier(.5,0,.2,1),background .8s}
 .funnel{display:flex;flex-direction:column;gap:10px}
+.cov{display:grid;grid-template-columns:52px minmax(0,1.4fr) 90px 80px minmax(0,1.2fr);gap:12px;align-items:center;padding:10px 0;font-size:14.5px}
+@media (max-width:760px){.cov{grid-template-columns:44px 1fr;gap:4px 10px}.cov>div{grid-column:2}.cov>div:nth-child(3){text-align:left!important}}
 .flw{display:grid;grid-template-columns:34px 150px 140px 1fr;gap:12px;align-items:baseline;padding:9px 0}
 @media (max-width:760px){.flw{grid-template-columns:28px 1fr;gap:4px 10px}.flw>div{grid-column:2}}
 .fn{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid #F0F0F0;padding:8px 0}
@@ -371,6 +373,19 @@ function q4list() {
   el.innerHTML = r.map((p, i) => `<div class="post ${i < 14 ? 'rise' : ''}" style="animation-delay:${Math.min(i, 14) * 60}ms"><span>“${E(p[0])}”</span><span class="pill ${p[1].split(' ')[0]}">${E(p[1])}</span><span style="color:#666;font-size:13.5px">${E(p[2])}</span></div>`).join('') || '<div class="post">No posts match.</div>';
 }
 function q4filter(f) { q4f = f; q4s = ''; const i = document.getElementById('q4in'); if (i) i.value = ''; document.querySelectorAll('.fl').forEach(b => b.classList.toggle('on', b.dataset.f === f)); q4list(); }
+if (D.cov && D.cov.length) P.push({t: 'How well answered', r: () => {
+  const col = {Strong: ['#DDF0D8', '#2F7A3E'], Partial: ['#FBEFD5', '#8A6410'], Thin: ['#F6DDD3', '#A8401F']};
+  const n = l => D.cov.filter(x => x.level === l).length;
+  return head('The brief’s 8 questions', `<b>${n('Strong')} answered strongly</b>, ${n('Partial')} partly, ${n('Thin')} thinly`,
+    `Public posts rarely mention city, family type or what people did next, so some answers rest on few posts. Each row shows how many of the ${N(D.warn.sc)} scored posts back the answer, and where better evidence would come from.`)
+   + `<div class="card" style="padding:6px 18px">${D.cov.map((x, i) => `<div class="rise cov" style="border-bottom:${i < D.cov.length - 1 ? '1px solid #F0F0F0' : '0'};animation-delay:${150 + i * 90}ms">
+        <b style="color:#C2502E">Q${E(x.no)}</b><div style="font-weight:600">${E(x.q)}</div>
+        <div style="text-align:right"><b>${N(x.base)}</b> <span style="color:#777">posts</span></div>
+        <div><span style="background:${col[x.level][0]};color:${col[x.level][1]};font-weight:700;font-size:12px;border-radius:999px;padding:3px 10px">${x.level}</span></div>
+        <div style="color:#666;font-size:13.5px">${E(x.next)}</div></div>`).join('')}</div>`
+   + `<div class="base">Strong = 150+ posts · Partial = 50–149 · Thin = under 50. Each question’s own page shows the proof.</div>`;
+}});
+
 D.q.forEach(q => P.push({t: 'Question ' + q.no, r: () => {
   let body = '';
   if (q.no === '4') body = `<div class="search"><input id="q4in" placeholder="Search: warranty, refund, cancel, AC…" oninput="q4s=this.value;q4list()">

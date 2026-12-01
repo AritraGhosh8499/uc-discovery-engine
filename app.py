@@ -424,6 +424,19 @@ if len(S):
                   "base": int(needs.get("n_posts", 0)), "basetxt": f'{needs.get("n_posts", 0)} posts state an expectation or reason.'})
 X["q"] = Q
 
+# How well each brief question is answered: posts behind the answer, and a plain strength mark.
+_hh = int((~S.household_type.fillna("unknown").isin(["unknown", "none"])).sum()) if len(S) and "household_type" in S else 0
+_next = {"1": "Interviews: ask what “done” looks like for them",
+         "2": "Interviews: walk through the last time something broke",
+         "3 & 5": "Tag Reddit replies under “who should I call?” threads",
+         "4": "Enough to quote; interviews add depth",
+         "6": "Few say they came back, and those who do mostly just praise: needs UC’s booking data",
+         "7": f"Service is solid; city is thin; household ({_hh} posts) and how they found UC go to interviews",
+         "8": "Enough to rank the needs"}
+X["cov"] = [{"no": q["no"], "q": q["q"], "base": int(q.get("base", 0)),
+             "level": "Strong" if q.get("base", 0) >= 150 else ("Partial" if q.get("base", 0) >= 50 else "Thin"),
+             "next": _next.get(q["no"], "")} for q in Q]
+
 n_lab = int(c6.get("labelled", 1000))
 n_rel = int(L.relevant.fillna(False).astype(bool).sum()) if len(L) and "relevant" in L else 432
 n_sc = int(S.shape[0]) if len(S) else 409
