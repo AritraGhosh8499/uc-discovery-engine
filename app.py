@@ -520,6 +520,15 @@ X["cov"] = [{"no": q["no"], "q": q["q"], "base": int(q.get("base", 0)),
 n_lab = int(c6.get("labelled", 1000))
 n_rel = int(L.relevant.fillna(False).astype(bool).sum()) if len(L) and "relevant" in L else 432
 n_sc = int(S.shape[0]) if len(S) else 409
+_tg = L[L.theme.notna()] if len(L) and "theme" in L else pd.DataFrame(columns=["source", "relevant"])
+_rel = {SRC[k][0]: [int((_tg.source == k).sum()), int(((_tg.source == k) & (_tg.relevant == True)).sum())]  # noqa: E712
+        for k in ["play_store", "app_store", "reddit", "youtube"]}
+X["funnel"] = {"raw": int(c2.get("raw_total", 0)), "dup": int(c2.get("dropped_duplicates", 0)),
+               "spam": int(c2.get("dropped_spam_or_no_signal", 0)), "clean": int(c2.get("clean_total", 0)),
+               "low": int(c2.get("low_info", 0)), "elig": int(c2.get("for_labelling", 0)),
+               "lab": int(c6.get("labelled", 1000)), "rel": n_rel, "sc": n_sc, "sample": int(c3.get("sample_size", 300)),
+               "by": _rel}
+X["funnel"]["empty"] = X["funnel"]["raw"] - X["funnel"]["dup"] - X["funnel"]["spam"] - X["funnel"]["clean"]
 X["warn"] = {"clean": int(c2.get("clean_total", 0)), "lab": n_lab, "rel": n_rel, "sc": n_sc,
              "left": int((S.repeat_signal == "didnt_return").sum()) if len(S) else 51,
              "gold": round(c8.get("golden_overall", 0.736) * 100)}

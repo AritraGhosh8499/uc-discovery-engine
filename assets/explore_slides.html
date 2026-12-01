@@ -168,6 +168,11 @@ ul.clean{margin:8px 0 0;padding-left:18px;font-size:15.5px;line-height:1.6}
 .fun>div{display:flex;align-items:center;gap:14px}
 .fun .fbar{height:38px;border-radius:10px;background:#111;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center;padding-left:12px;color:#FFF;font-weight:800;white-space:nowrap}
 .fun span{font-size:14.5px;color:#444}
+.funnel2 .fr{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);gap:16px;align-items:center}
+.funnel2 .fbar{height:34px;border-radius:9px;background:#111;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center;padding-left:12px;color:#FFF;font-weight:800;white-space:nowrap;font-size:15px}
+.funnel2 .fr b{font-size:15px;display:block}.funnel2 .fr span{font-size:13px;color:#666}
+.funnel2 .fd{display:flex;gap:10px;align-items:flex-start;margin:4px 0 6px 14px;font-size:13px;color:#9A3A22;line-height:1.4;max-width:94%}
+.funnel2 .fd i{font-style:normal;font-weight:800;color:#C2502E}
 .legend{display:flex;gap:16px;font-size:13px;color:#666;margin-top:6px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
 @media (max-width:760px){.g2,.g3,.g4{grid-template-columns:1fr}.g6{grid-template-columns:repeat(2,1fr)}h2{font-size:26px}
  .bar{grid-template-columns:minmax(0,1fr) 54px}.bar .trk{display:none}.post{grid-template-columns:1fr}.keys{display:none}}
@@ -206,7 +211,7 @@ P.push({t: 'The flow', r: () => {
   const S = [
     ['Collect', N(D.collect.total) + ' posts', 'Public posts from Google Play, App Store, YouTube and Reddit.', 'UC’s own data isn’t available, so we listen to customers in public.'],
     ['Clean', N(D.warn.clean) + ' posts', 'Copies and spam removed; phone numbers, emails and usernames hidden.', 'Copies inflate counts; personal details must never be stored.'],
-    ['Find the themes', D.themes.sample + ' → 12 themes', 'BERTopic groups a random sample by meaning, an AI names the groups, a person reviews every theme.', 'The same reasons repeat quickly, so a sample is enough to find them.'],
+    ['Find the themes', D.themes.sample + ' sample → themes', 'BERTopic groups a random sample by meaning, an AI names the groups, a person reviews every theme.', 'The same reasons repeat quickly, so a sample is enough to find them.'],
     ['Read the mood', 'all ' + N(D.warn.clean), 'Each post: negative, neutral or positive; Reddit posts asking “who should I call?” are flagged.', 'Splits posts into 3 lenses so complaints can’t drown out everyone else.'],
     ['Tag & score', N(D.warn.lab) + ' → ' + N(D.warn.sc), 'A balanced sample (a third per lens) tagged by AI: theme, service, came back or not. Score = how common × how serious × how strongly it comes with “I didn’t come back”.', 'Rank by who left, not by who shouted.'],
     ['Rank', 'top 5', 'Each lens ranked on its own, then combined.', 'Shows what to fix first.'],
@@ -214,10 +219,39 @@ P.push({t: 'The flow', r: () => {
     ['Check the AI', '20 posts', 'A person tagged posts by hand and compared with the AI.', 'Shows how far to trust the AI.'],
     ['Answers', '8 questions', 'One-line answers to the brief, each backed by real posts.', 'The result.']];
   return head('The whole flow', 'From <b>public posts</b> to <b>what to fix first</b>, in 9 steps',
-    'What each step does, how many posts it works on, and why it is there.')
+    'What each step does, how many posts it works on, and why it is there. Why the numbers drop is on the next page.')
    + `<div class="card" style="padding:6px 18px">${S.map((s, i) => `<div class="rise flw" style="border-bottom:${i < S.length - 1 ? '1px solid #F0F0F0' : '0'};animation-delay:${150 + i * 90}ms">
         <b style="font-size:15px;color:#C2502E">${i + 1}</b><b style="font-size:15px">${E(s[0])}</b><span style="font-weight:800;font-size:15px">${E(s[1])}</span>
         <div style="font-size:14px;line-height:1.45">${E(s[2])}<br><span style="color:#777">Why: ${E(s[3])}</span></div></div>`).join('')}</div>`;
+}});
+
+P.push({t: 'Where posts went', r: () => {
+  const f = D.funnel; if (!f) return '';
+  const rows = [
+    [f.raw, 'posts collected', 'From Google Play, the App Store, Reddit and YouTube.'],
+    [f.clean, 'clean posts', 'Every one of these gets a mood and is counted in the three lenses.'],
+    [f.elig, 'posts that say enough to explain why', 'Long enough to hold a reason, not just a star rating.'],
+    [f.lab, 'posts read in full by the AI', 'Each one answered 14 questions: theme, service, came back or not, who they used instead…'],
+    [f.rel, 'posts actually about a home-service experience', ''],
+    [f.sc, 'posts scored and ranked', 'Every ranking and answer on this site is built from these.']];
+  const by = f.by, pct = k => Math.round(100 * by[k][1] / Math.max(by[k][0], 1));
+  const drops = [
+    `−${N(f.empty)} empty (no text left, e.g. deleted posts) · −${N(f.dup)} copies (the same post collected twice) · −${N(f.spam)} spam or no signal (referral codes, “ok ok ok”)`,
+    `−${N(f.low)} too short to give a reason (“good”, “worst app”). They still count in the mood totals.`,
+    `Only ${N(f.lab)} picked, because the free AI service reads about 20 posts a minute with a daily cap: ${N(f.lab)} took about an hour, all ${N(f.elig)} would take days. A third were picked from each lens so complaints don’t dominate. The rest aren’t deleted and can be read later.`,
+    `−${N(f.lab - f.rel)} off-topic: chatter that isn’t about booking a home service. On-topic share: Google Play ${pct('Google Play')}% · App Store ${pct('App Store')}% · Reddit ${pct('Reddit')}% · YouTube ${pct('YouTube')}%.`,
+    `−${N(f.rel - f.sc)} about InstaHelp, which the 90-day repeat metric leaves out.`];
+  let h = '';
+  rows.forEach((r, i) => {
+    const d = 200 + i * 420;
+    h += `<div class="fr"><div class="fbar" data-w="${Math.max(6, 100 * Math.sqrt(r[0] / f.raw))}" data-d="${d}" style="${i === 5 ? 'background:#C2502E' : ''}">${N(r[0])}</div>
+          <div class="rise" style="animation-delay:${d + 200}ms"><b>${E(r[1])}</b>${r[2] ? `<span>${E(r[2])}</span>` : ''}</div></div>`;
+    if (i < drops.length) h += `<div class="fd rise" style="animation-delay:${d + 380}ms"><i>↓</i><span>${drops[i]}</span></div>`;
+  });
+  return head('Where the posts went', `<b>${N(f.raw)}</b> posts in, <b>${N(f.sc)}</b> read in full: here’s what happened to the rest`,
+    '')
+   + `<div class="funnel2" style="margin-top:14px">${h}</div>`
+   + `<div class="card rise" style="margin-top:12px;background:#F7F7F7;border:none;animation-delay:2.8s;font-size:14.5px;line-height:1.5"><b>Where do the ${f.sample} posts fit?</b> They are not a cut. ${f.sample} random clean posts were read once, only to discover <i>which</i> themes exist. The themes were then counted on the ${N(f.sc)} scored posts.</div>`;
 }});
 
 P.push({t: 'Collect', r: () => {
