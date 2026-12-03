@@ -188,7 +188,7 @@ FOOT = ('<div class="foot">Built from public posts only: Google Play, App Store,
 # ------------------------------------------------------------------ explore gate
 html('<div class="gate" style="margin-top:36px;border-top:1px solid #EAEAEA;padding-top:22px"><div class="step">Want the proof?</div>'
      '<h2 style="font-size:26px;font-weight:800;margin:0 0 6px">Explore in detail</h2>'
-     '<p class="lead" style="margin-bottom:10px">Every step with its numbers: sources, cleaning, the 12 themes, the scoring maths, '
+     '<p class="lead" style="margin-bottom:10px">Every step with its numbers: sources, cleaning, the 14 themes, the scoring maths, '
      'rankings with sub-reasons, the bias checks, the AI accuracy check, and answers to all 8 questions.</p></div>')
 _c1, _c2 = st.columns([1, 3])
 with _c1:

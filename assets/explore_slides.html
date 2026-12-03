@@ -330,10 +330,16 @@ function rankBody(i) {
       <span class="meta">${r.n} posts · ${r.left} left · how often ${r.freq} × serious ${r.sev} × link ${r.link} = ${r.score}</span></div>${subs}`;
   }).join('');
 }
-function setRank(i) { rankTab = i; document.querySelectorAll('.tab').forEach((t, k) => t.classList.toggle('on', k === i)); const b = document.getElementById('rkb'); b.innerHTML = rankBody(i); animate(b); }
+// The headline names the #1 theme of whichever lens is selected, read from the same ranking.
+function rankCrux(i) {
+  const x = `<b>${E(firstFix(D.rank[i]))}</b>`;
+  return [`${x} is the #1 thing to fix among unhappy customers`,
+          `Even when nothing went wrong, ${x} is the #1 thing to fix`,
+          `${x} is the #1 thing people asking “who do I call?” raise`][i] || `${x} is #1 in this group`;
+}
+function setRank(i) { rankTab = i; document.querySelectorAll('.tab').forEach((t, k) => t.classList.toggle('on', k === i)); const h = document.querySelector('#inner h2'); if (h) h.innerHTML = rankCrux(i); const b = document.getElementById('rkb'); b.innerHTML = rankBody(i); animate(b); }
 P.push({t: 'Rank', r: () => {
-  const A = D.rank[0];
-  return head('Step 6 · Rank', `<b>${E(firstFix(A))}</b> is the #1 thing to fix among unhappy customers`,
+  return head('Step 6 · Rank', rankCrux(rankTab),
     'Each lens gets its own ranking. Click a theme marked ▸ to see its specific reasons, how many posts mention each, and how many of those people left. Grey = out of scope (pricing) or not a problem.')
    + `<div class="tabs">${D.rank.map((l, i) => `<button class="tab ${i === rankTab ? 'on' : ''}" onclick="setRank(${i})">${E(l.name)} · ${l.n} posts</button>`).join('')}</div>`
    + `<div id="rkb">${rankBody(rankTab)}</div>`;
