@@ -304,6 +304,11 @@ X["bias"] = {"neg": round(100 * tone.get("negative", 0) / tt), "negA": round(100
              "up_rl": round(rlk.get("upsold_or_misdiagnosed", 0), 1), "dm_rl": round(rlk.get("damage_or_theft", 0), 1),
              "up_n": int(cnt.get("upsold_or_misdiagnosed", 0)), "dm_n": int(cnt.get("damage_or_theft", 0)),
              "lensC": int(vs.get("C_who_do_i_call", 0)),
+             # worked example in plain counts: share of all posts vs share of posts from people who left
+             "N": int(len(S)), "L": int((S.repeat_signal == "didnt_return").sum()) if len(S) else 0,
+             "ex": [[pname(r["theme"]), int((S.theme == r["theme"]).sum()),
+                     int(((S.theme == r["theme"]) & (S.repeat_signal == "didnt_return")).sum()), round(r["repeat_link"], 1)]
+                    for r in ([_A[0], max(_A, key=lambda r: r["n"])] if _A and len(S) else [])],
              "churn": [[LENS[k][0], round(100 * cs_.get(k, 0)), LENS[k][2]] for k in LENS]}
 
 CATN = {"ac_appliance_repair": "AC & appliance repair", "cleaning": "cleaning", "water_purifier": "water purifiers",

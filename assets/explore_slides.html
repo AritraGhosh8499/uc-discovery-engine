@@ -174,6 +174,15 @@ ul.clean{margin:8px 0 0;padding-left:18px;font-size:15.5px;line-height:1.6}
 .legend{display:flex;gap:16px;font-size:13px;color:#666;margin-top:6px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
 @media (max-width:760px){.g2,.g3,.g4{grid-template-columns:1fr}.g6{grid-template-columns:repeat(2,1fr)}h2{font-size:26px}
  .bar{grid-template-columns:minmax(0,1fr) 54px}.bar .trk{display:none}.post{grid-template-columns:1fr}.keys{display:none}}
+/* bias */
+.brow{margin-top:14px}.bt{font-size:18px;font-weight:800;margin-bottom:8px}
+.bflow{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1.5fr);align-items:stretch}
+.bc{border:1px solid #E8E8E8;border-radius:14px;padding:12px 14px;background:#FFF;font-size:15px;line-height:1.45}.bc p{margin:0}
+.bc.bex{background:#FBF4F1;border-color:#F1DDD5}.bl{font-size:14px;font-weight:800;color:#C2502E;margin-bottom:4px}
+.barw{display:flex;align-items:center;justify-content:center;color:#AAA;font-size:20px}
+.bx-th{font-weight:700;font-size:15px;margin-top:8px}.bx-bar{display:grid;grid-template-columns:120px minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:14px;padding:2px 0}.bx-bar b{text-align:right}
+.blim{margin-top:14px;border:2px dashed #C2502E;border-radius:14px;padding:12px 16px;font-size:15px;line-height:1.45}
+@media (max-width:760px){.bflow{grid-template-columns:1fr}.barw{transform:rotate(90deg);height:22px}}
 </style></head>
 <body>
 <div class="app" id="app">
@@ -346,23 +355,31 @@ P.push({t: 'Rank', r: () => {
 }});
 
 P.push({t: 'Biases', r: () => {
-  const b = D.bias;
-  return head('Bias check', `We count <b>who left</b>, not who shouted`,
-    'Two biases in public posts, and what the engine does about each.')
-   + `<div class="g2"><div class="card wide-ct"><div style="font-size:19px;font-weight:800">Bias 1 · Unhappy people post more</div>
-       <div class="proof" style="margin-top:12px">Share of complaints</div>
-       <div class="bar" style="grid-template-columns:150px 1fr 60px"><div class="nm">All clean posts</div>${tr(b.neg, 200, 'gry')}<div class="ct">${b.neg}%</div></div>
-       <div class="bar" style="grid-template-columns:150px 1fr 60px"><div class="nm">Posts we tagged</div>${tr(b.negA, 900, 'acc')}<div class="ct">${cu(b.negA, 900, 0, '%')}</div></div>
-       <div class="proof" style="margin-top:14px">Most complaints vs. most tied to leaving (“something went wrong”)</div>
-       <div class="bar" style="grid-template-columns:150px 1fr 60px"><div class="nm">${E(b.loud)}</div>${tr(100, 1500, 'gry')}<div class="ct">${b.loud_n} posts</div></div>
-       <div class="bar" style="grid-template-columns:150px 1fr 60px"><div class="nm">${E(b.top)}</div>${tr(100 * b.top_n / Math.max(b.loud_n, 1), 1600, 'gry')}<div class="ct">${b.top_n} posts</div></div>
-       <p style="font-size:15px;margin:10px 0 0;line-height:1.5">But ${E(b.top)} is <b>${cu(b.top_rl, 2200, 1, '×')}</b> more common among leavers, vs <b>${b.loud_rl}×</b> for ${E(b.loud)}, so it ranks #1. Upselling (${b.up_rl}×) and damage or theft (${b.dm_rl}×) are even more tied to leaving, but with ${b.up_n} and ${b.dm_n} posts they are leads to test.</p></div>
-     <div class="card"><div style="font-size:19px;font-weight:800">Bias 2 · People who quietly leave post nothing</div>
-       <ul class="clean"><li class="rise" style="animation-delay:.4s"><b>${cu(b.lensC, 400)} “who should I call?” posts:</b> people asking their community for a provider, mostly without complaining. Each is a repeat booking the app could have won.</li>
-       <li class="rise" style="animation-delay:.8s"><b>Four quiet reasons kept as ideas to test</b> (need is rare, forgot the app, went direct to the pro, a friend recommended someone), even with few posts.</li>
-       <li class="rise" style="animation-delay:1.2s"><b>Part 2 interviews</b> test these quiet reasons directly with customers who stopped booking.</li></ul></div></div>`
-   + `<div class="card rise" style="margin-top:16px;border:2px dashed #C2502E;animation-delay:1.5s"><b>Known weak spot:</b> when the lenses are merged into one list, each counts by its share of people who left, so the merged list still leans toward complaints. That is why each lens is shown separately.
-      <div class="tone" style="margin-top:10px;height:36px">${b.churn.map((c, i) => `<div data-w="${c[1]}" data-d="${1800 + i * 250}" style="background:${c[2]}">${c[1] >= 8 ? E(c[0]) + ' ' + c[1] + '%' : ''}</div>`).join('')}</div></div>`;
+  const b = D.bias, pc = (x, n) => Math.round(100 * x / Math.max(n, 1));
+  const ex = b.ex || [], top = ex[0], loud = ex[1];
+  const mx = Math.max(1, ...ex.map(e => Math.max(pc(e[1], b.N), pc(e[2], b.L))));
+  const pair = (e, i) => `<div class="bx-th">${E(e[0])}</div>
+      <div class="bx-bar"><span>All posts</span>${tr(100 * pc(e[1], b.N) / mx, 900 + i * 500, 'gry')}<b>${pc(e[1], b.N)}%</b></div>
+      <div class="bx-bar"><span>People who left</span>${tr(100 * pc(e[2], b.L) / mx, 1100 + i * 500, 'acc')}<b>${pc(e[2], b.L)}%</b></div>`;
+  const row = (title, cells, d) => `<div class="brow rise" style="animation-delay:${d}ms"><div class="bt">${title}</div><div class="bflow">
+      <div class="bc"><div class="bl">The problem</div>${cells[0]}</div><div class="barw">→</div>
+      <div class="bc"><div class="bl">What the engine does</div>${cells[1]}</div><div class="barw">→</div>
+      <div class="bc bex"><div class="bl">Example</div>${cells[2]}</div></div></div>`;
+  const ex1 = top && loud ? `<p><b>${E(loud[0])}</b> has the most complaints, but <b>${E(top[0])}</b> ranks #1. Here is why:</p>${pair(loud, 0)}${pair(top, 1)}
+      <p style="margin-top:8px">${E(top[0])} jumps among people who left, so it is <b>${top[3]}×</b> tied to leaving. ${E(loud[0])} barely moves (<b>${loud[3]}×</b>).</p>` : '';
+  return head('Bias check', `We rank by <b>who left</b>, not by who posted most`,
+    'Public posts are skewed in two ways. For each one: the problem, what the engine does about it, and a real example.')
+   + row('Bias 1 · Angry people post more', [
+       `<p><b>${cu(b.neg, 400, 0, '%')}</b> of all posts are complaints. Counting posts would simply crown the loudest topic.</p>`,
+       `<p>We check how often each topic comes up among people who say they <b>stopped booking</b>, compared with all posts. Twice as often = “2× tied to leaving”.</p>`,
+       ex1], 200)
+   + row('Bias 2 · People who quietly leave post nothing', [
+       `<p>Someone who simply stops booking rarely writes a review, so complaint data never sees them.</p>`,
+       `<p>We also read posts where people ask neighbours <b>“who should I call?”</b> for a job UC does. Each one is a booking UC missed.</p>`,
+       `<p><b style="font-size:24px">${cu(b.lensC, 1400)}</b> “who do I call?” posts. The #1 thing they raise: <b>${E(firstFix(D.rank[2]))}</b>.</p>
+        <p style="margin-top:6px">Four quiet reasons (forgot the app, went direct to the pro, a friend’s pick, rare need) have too few posts to prove, so Part 2 interviews test them.</p>`], 900)
+   + `<div class="blim rise" style="animation-delay:1600ms"><b>One limit:</b> most people who said they left had also complained. So in one merged list, “${E(b.churn[0][0])}” would carry ${b.churn[0][1]}% of the weight and drown out the quiet groups. That is why the Rank page gives each group its own tab.
+      <div class="tone" style="margin-top:10px;height:34px">${b.churn.map((c, i) => `<div data-w="${c[1]}" data-d="${1900 + i * 250}" style="background:${c[2]}">${c[1] >= 8 ? E(c[0]) + ' ' + c[1] + '%' : ''}</div>`).join('')}</div></div>`;
 }});
 
 P.push({t: 'Opportunities', r: () => {
