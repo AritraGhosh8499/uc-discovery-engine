@@ -325,7 +325,10 @@ def _bias_detail():
         pl = left.loc[left.theme == t, "w"].sum() / max(left.w.sum(), 1e-9)
         return {"name": pname(t), "n_a": int(r["n"]), "pa": round(100 * pa, 1), "pl": round(100 * pl, 1),
                 "freq": round(r["freq"], 2), "sev": round(r["severity"], 2), "link": round(r["repeat_link"], 2),
-                "score": round(r["score"], 2), "sev3": int(((A_.theme == t) & (A_.severity == 3)).sum())}
+                "score": round(r["score"], 2), "sev3": int(((A_.theme == t) & (A_.severity == 3)).sum()),
+                "sev2": int(((A_.theme == t) & (A_.severity == 2)).sum()), "sev1": int(((A_.theme == t) & (A_.severity == 1)).sum()),
+                "n_all": int((S.theme == t).sum()), "n_left": int((left.theme == t).sum()),
+                "wsum": round(float(A_.loc[A_.theme == t, "w"].sum()), 1), "Awsum": round(float(A_.w.sum()), 1)}
     rd = S[S.source == "reddit"]
     C_ = S[S.view == "C_who_do_i_call"]
     alt = C_.alternative_used[~C_.alternative_used.isin(["none", "unknown"]) & C_.alternative_used.notna()]

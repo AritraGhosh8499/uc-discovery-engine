@@ -190,6 +190,17 @@ ul.clean{margin:8px 0 0;padding-left:18px;font-size:15.5px;line-height:1.6}
 .bsp .bx-bar{grid-template-columns:62px minmax(0,1fr) 50px;padding:4px 0}
 .bnote{margin-top:12px;border-radius:14px;background:#F6F6F6;padding:12px 16px;font-size:14.5px;line-height:1.45}
 @media (max-width:760px){.bsteps{grid-template-columns:1fr}}
+.fprob{border-left:4px solid #C2502E;background:#FBF4F1;border-radius:10px;padding:10px 14px;font-size:15px;line-height:1.45;margin-top:12px}
+.fdown{text-align:center;color:#888;font-weight:700;font-size:14px;margin:6px 0}
+.q3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.q1{border:1px solid #E8E8E8;border-radius:14px;padding:12px 14px;background:#FFF;display:flex;flex-direction:column;font-size:14.5px;line-height:1.45}
+.qh{display:flex;gap:8px;align-items:center;font-weight:800;font-size:16px}.qh i{font-style:normal;background:#111;color:#FFF;border-radius:8px;padding:2px 7px;font-size:14px}
+.qw{margin:6px 0;color:#444}.qm{flex:1}.qr{margin-top:8px;background:#FBF4F1;border-radius:10px;padding:8px 12px;font-size:15px}.qr b{font-size:20px}.qr span{font-size:14px;color:#666}
+.fscore{display:grid;grid-template-columns:1.1fr 1fr;gap:12px}.fs1,.fs2{border-radius:14px;padding:12px 16px}
+.fs1{background:#111;color:#FFF}.fs2{background:#F4F4F4}.fsn{font-weight:800;font-size:15px}.fse{font-size:18px;margin:4px 0}.fse b{font-size:24px}.fs1 .fse b{color:#F4A585}
+.fsr{font-size:14px}.fs1 .fsr{color:#DDD}.fs2 .fsr{color:#555}
+.fine{margin-top:10px;font-size:14px;color:#666;line-height:1.45}
+@media (max-width:760px){.q3,.fscore{grid-template-columns:1fr}}
 </style></head>
 <body>
 <div class="app" id="app">
@@ -393,25 +404,33 @@ P.push({t: 'Biases', r: () => {
 const SRC = {play_store: 'Play Store', app_store: 'App Store', reddit: 'Reddit', youtube: 'YouTube'};
 const bstep = (n, title, body, proof, d) => `<div class="bs rise" style="animation-delay:${d}ms"><div class="bsh"><i>${n}</i><b>${title}</b></div><p>${body}</p>${proof ? `<div class="bsp">${proof}</div>` : ''}</div>`;
 P.push({t: 'Bias 1 in detail', r: () => {
-  const d = D.biasd || {}, t = d.top || {}, l = d.loud || {}, b = D.bias || {};
+  const d = D.biasd || {}, t = d.top || {}, l = d.loud || {};
   if (!t.name) return head('Bias 1 · How it was handled', 'Details unavailable', '');
-  const m = Math.max(t.pa, t.pl, 1);
-  return head('Bias 1 · How it was handled', `Every topic is multiplied by how much more often <b>people who left</b> mention it`,
-    `So a topic wins by being tied to leaving, not by being loud. Four steps, with ${E(t.name)} as the worked example.`)
-   + `<div class="bsteps">`
-   + bstep(1, 'Mark who left', 'The AI reads each post and marks it “stopped booking” only if the person says so: stopped, uninstalled, switched, or “never again”. A 1-star review alone does not count.',
-       `<b class="big">${cu(d.L, 500)}</b> of ${d.N} posts say they left. ${d.R} say they came back; the rest don’t say.`, 200)
-   + bstep(2, 'Compare two shares', `How big is ${E(t.name)} among all ${d.N} posts, and among the ${d.L} posts of people who left?`,
-       `<div class="bx-bar"><span>All posts</span>${tr(100 * t.pa / m, 1300, 'gry')}<b>${t.pa}%</b></div>
-        <div class="bx-bar"><span>Leavers</span>${tr(100 * t.pl / m, 1500, 'acc')}<b>${t.pl}%</b></div>`, 900)
-   + bstep(3, 'Turn it into a multiplier', 'Divide one share by the other. We add 2 points to each side so a topic with one or two posts can’t get a huge multiplier, and keep it between 0.5× and 4×.',
-       `(${t.pl} + 2) ÷ (${t.pa} + 2) = <b class="big">${t.link}×</b><br>tied to leaving`, 1600)
-   + bstep(4, 'Multiply into the score', `<b>How often</b>: its share of the ${d.nA} “something went wrong” posts. <b>How serious</b>: the AI rates each post 1 to 3; ${t.sev3} of ${E(t.name)}’s ${t.n_a} posts are a 3 (“makes someone stop”).`,
-       `${t.freq} × ${t.sev} × ${t.link} = <b class="big">${t.score.toFixed(2)}</b> → #1<br><span style="color:#666">${E(l.name)}: ${l.freq} × ${l.sev} × ${l.link} = ${l.score.toFixed(2)} → #2</span>`, 2300)
-   + `</div>`
-   + `<div class="bnote rise" style="animation-delay:2900ms"><b>Also: big sources count a little less.</b> Each post is weighted so one source can’t drown out the rest: ${(d.w || []).map(w => `${E(SRC[w[0]] || w[0])} ${w[1]} posts → each counts ${w[2]}`).join(' · ')}.</div>`
-   + `<div class="blim rise" style="animation-delay:3300ms"><b>What this can’t fix:</b> only ${d.L} of ${d.N} posts (${Math.round(100 * d.L / Math.max(d.N, 1))}%) say whether the person left, so every multiplier rests on those ${d.L}. Small topics swing a lot: upselling’s ${b.up_rl}× comes from just ${b.up_n} posts, so it is a lead to test, not a proven cause. And people who left without posting are not here at all: that is Bias 2.</div>`;
+  const raw = (t.n_a / Math.max(d.nA, 1)).toFixed(2), pts = 3 * t.sev3 + 2 * t.sev2 + t.sev1;
+  const q = (n, title, why, math, res, dl) => `<div class="q1 rise" style="animation-delay:${dl}ms"><div class="qh"><i>${n}</i>${title}</div>
+      <div class="qw"><b>Why:</b> ${why}</div><div class="qm">${math}</div><div class="qr">${res}</div></div>`;
+  return head('Bias 1 · How it was handled', `We score each topic on <b>3 questions</b>, not on how many posts it has`,
+    `Worked example: ${E(t.name)}. Every number below can be checked by hand.`)
+   + `<div class="fprob rise" style="animation-delay:150ms"><b>The problem:</b> angry customers post the most. If we simply counted posts, the loudest topic would always win, even if it doesn’t make people leave.</div>
+      <div class="fdown">↓ so for each topic we ask</div>
+      <div class="q3">`
+   + q('Q1', 'How common is it?', 'a problem many unhappy customers hit matters more.',
+       `${t.n_a} of the ${d.nA} complaint posts are about it.<br>${t.n_a} ÷ ${d.nA} = <b>${raw}</b>.<br>Play Store has the most posts, so each of its posts counts a bit less (see note) → <b>${t.freq}</b>.`,
+       `How common = <b>${t.freq}</b>`, 400)
+   + q('Q2', 'How bad is it?', 'some problems are annoying, others make you quit.',
+       `The AI rates each post: 1 = annoying, 2 = would think twice before booking again, 3 = makes them stop.<br>${t.sev3} posts × 3 + ${t.sev2} posts × 2${t.sev1 ? ` + ${t.sev1} × 1` : ''} = ${pts} points.<br>${pts} ÷ ${t.n_a} posts = <b>${t.sev}</b> (out of 3).`,
+       `How bad = <b>${t.sev}</b>`, 900)
+   + q('Q3', 'Does it make people leave?', 'this is the question that beats the loudness bias.',
+       `${d.L} of ${d.N} posts say the person stopped booking.<br>${E(t.name)} is <b>${t.pa}%</b> of all posts, but <b>${t.pl}%</b> of those ${d.L} leavers’ posts.<br>Add 2 to each side, so a topic with one or two posts can’t jump on luck: ${(t.pl + 2).toFixed(1)} ÷ ${(t.pa + 2).toFixed(1)} = <b>${t.link}</b>.`,
+       `Tied to leaving = <b>${t.link}×</b><br><span>nearly twice as common among leavers</span>`, 1400)
+   + `</div><div class="fdown">↓ multiply the three answers</div>
+      <div class="fscore rise" style="animation-delay:1900ms">
+        <div class="fs1"><div class="fsn">${E(t.name)}</div><div class="fse">${t.freq} × ${t.sev} × ${t.link} = <b>${t.score.toFixed(2)}</b></div><div class="fsr">#1 thing to fix</div></div>
+        <div class="fs2"><div class="fsn">${E(l.name)}</div><div class="fse">${l.freq} × ${l.sev} × ${l.link} = <b>${l.score.toFixed(2)}</b></div><div class="fsr">#2: more complaints (${l.n_a} vs ${t.n_a}), but barely tied to leaving</div></div>
+      </div>
+      <div class="fine rise" style="animation-delay:2400ms"><b>Note.</b> Each post is weighted so one big source can’t dominate: weight = √(${d.N} ÷ (4 sources × that source’s posts)). ${(d.w || []).map(w => `${E(SRC[w[0]] || w[0])} ${w[1]} posts → ${w[2]}`).join(' · ')}. Q1 with weights: the ${t.n_a} posts weigh ${t.wsum}, all ${d.nA} weigh ${t.Awsum}, and ${t.wsum} ÷ ${t.Awsum} = ${t.freq}. Q3 percentages use the same weights (unweighted: ${t.n_all} of ${d.N} posts, ${t.n_left} of ${d.L} leavers). Limits: only ${d.L} posts say whether the person left, and small topics swing a lot, so they are leads to test in interviews.</div>`;
 }});
+
 P.push({t: 'Bias 2 in detail', r: () => {
   const d = D.biasd || {}, c = D.rank[2] || {rows: []}, top = c.rows.find(r => !r.grey) || {};
   if (!d.C) return head('Bias 2 · How it was handled', 'Details unavailable', '');
@@ -420,11 +439,11 @@ P.push({t: 'Bias 2 in detail', r: () => {
    + `<div class="bsteps">`
    + bstep(1, 'Search Reddit', 'We searched city subreddits (r/bangalore, r/mumbai, r/delhi and others) for need threads such as “recommend plumber” or “AC repair”. Reddit only, chosen for speed, and app-store reviewers have already booked.',
        `<b class="big">${cu(d.search, 500)}</b> of ${d.reddit} Reddit posts came from these searches.`, 200)
-   + bstep(2, 'AI spots the request', 'A zero-shot model (BART, facebook/bart-large-mnli) reads each Reddit post and picks: “asking for a recommendation of a service provider” or “sharing an experience”. 60% sure or more = flagged. The opening post of a recommendation thread also counts.',
-       `<b class="big">${cu(d.bart, 1200)}</b> flagged by the model. Add the opening posts of need threads: <b>${d.C}</b> posts in the group.`, 900)
-   + bstep(3, 'See where they went', 'The AI also notes who they turned to instead, if the post or its replies say so.',
+   + bstep(2, 'AI spots the request', 'An AI model reads each Reddit post and answers one question: is this person <b>asking for a service provider</b>, or just sharing an experience? If it is at least 60% sure it is a request, the post is flagged. (Model: BART, a free public model that can sort text into labels it was never trained on.)',
+       `<b class="big">${cu(d.bart, 1200)}</b> flagged by the AI. The first post of each search thread is always a request, so those count too: <b>${d.C}</b> in total.`, 900)
+   + bstep(3, 'See where they went', 'Why it matters: if they name who they used instead, that is a booking UC lost without any complaint. The AI notes it when the post or its replies say so.',
        `<b class="big">${cu(d.alt_n, 1900)}</b> say where they went:<br>${(d.alt || []).map(a => `${E(a[0])} ${a[1]}`).join(' · ')}`, 1600)
-   + bstep(4, 'Rank them on their own tab', 'They get their own ranking, so the much bigger pile of complaints can’t drown them out.',
+   + bstep(4, 'Rank them on their own tab', 'Why: there are far more complaint posts, so in one shared list these quiet posts would be drowned out. Same 3 questions, own list.',
        `#1: <b>${E(top.name || '')}</b><br>score <b class="big">${top.score ?? ''}</b>`, 2300)
    + `</div>`
    + `<div class="bnote rise" style="animation-delay:2900ms"><b>The four quiet-leaver ideas are kept, not dropped.</b> The need is rare, they forgot the app, they went direct to the pro, a friend recommended someone else. Each has too few posts to prove, so Part 2 interviews test them with people who stopped booking.</div>`
