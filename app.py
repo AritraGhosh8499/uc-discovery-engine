@@ -311,11 +311,40 @@ X["bias"] = {"neg": round(100 * tone.get("negative", 0) / tt), "negA": round(100
                     for r in ([_A[0], max(_A, key=lambda r: r["n"])] if _A and len(S) else [])],
              "churn": [[LENS[k][0], round(100 * cs_.get(k, 0)), LENS[k][2]] for k in LENS]}
 
+
+# Step-by-step numbers for the two "how each bias was handled" pages (same data and formulas as engine/score.py).
+def _bias_detail():
+    if not len(S) or not _A or "w" not in S:
+        return {}
+    left = S[S.repeat_signal == "didnt_return"]
+    A_ = S[S.view == "A_bad_experience"]
+
+    def step(r):
+        t = r["theme"]
+        pa = S.loc[S.theme == t, "w"].sum() / S.w.sum()
+        pl = left.loc[left.theme == t, "w"].sum() / max(left.w.sum(), 1e-9)
+        return {"name": pname(t), "n_a": int(r["n"]), "pa": round(100 * pa, 1), "pl": round(100 * pl, 1),
+                "freq": round(r["freq"], 2), "sev": round(r["severity"], 2), "link": round(r["repeat_link"], 2),
+                "score": round(r["score"], 2), "sev3": int(((A_.theme == t) & (A_.severity == 3)).sum())}
+    rd = S[S.source == "reddit"]
+    C_ = S[S.view == "C_who_do_i_call"]
+    alt = C_.alternative_used[~C_.alternative_used.isin(["none", "unknown"]) & C_.alternative_used.notna()]
+    w_ = S.groupby("source").agg(n=("id", "size"), w=("w", "first")).sort_values("n", ascending=False)
+    return {"N": int(len(S)), "L": int(len(left)), "R": int((S.repeat_signal == "returned").sum()),
+            "nA": int(len(A_)), "top": step(_A[0]), "loud": step(max(_A, key=lambda r: r["n"])),
+            "w": [[str(k), int(v.n), round(float(v.w), 2)] for k, v in w_.iterrows()],
+            "reddit": int(len(rd)), "search": int((rd.kind == "who_do_i_call").sum()),
+            "bart": int(rd.wdic.fillna(False).astype(bool).sum()), "C": int(len(C_)),
+            "c_uc": int((C_.kind == "uc_mention").sum()), "alt_n": int(len(alt)),
+            "alt": [[ALTN.get(k, k), int(v)] for k, v in alt.value_counts().items()]}
+
+
 CATN = {"ac_appliance_repair": "AC & appliance repair", "cleaning": "cleaning", "water_purifier": "water purifiers",
         "home_other": "other home services", "salon_women": "salon at home", "electrical": "electrician jobs",
         "plumbing": "plumbing", "app_general": "the app itself", "painting": "painting", "carpentry": "carpentry"}
 ALTN = {"local_provider": "a local provider", "other_platform": "another app", "neighbour_referral": "a neighbour's pick",
         "direct_to_same_professional": "the same pro, directly", "whatsapp_society_group": "a WhatsApp or society group"}
+X["biasd"] = _bias_detail()
 top = [r["theme"] for r in scores.get("per_view", {}).get("A_bad_experience", [])
        if r["theme"] not in ("other", "positive_experience_loyalty") and not r.get("out_of_scope")][:3]
 X["opps"] = []
