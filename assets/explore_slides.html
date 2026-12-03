@@ -77,10 +77,10 @@ ul.clean{margin:8px 0 0;padding-left:18px;font-size:15.5px;line-height:1.6}
 .tnh b{font-size:16px}.tnh span{margin-left:auto;font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 10px}
 .tnb{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px;font-size:13.5px;line-height:1.45}.tnb .proof{display:block;margin:0 0 2px}
 .tx{text-align:center;color:#C2502E;font-weight:800;font-size:16px;line-height:1}
-.opp{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.3fr) minmax(0,1fr) 110px;gap:14px;align-items:center;padding:9px 0;font-size:14px}
-.opp>div{display:flex;align-items:center;gap:8px}.opp .trk{flex:1}.opp .ct{min-width:34px;text-align:right;font-weight:700}
-.opp.hd{font-size:12px;color:#888;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:10px 0 6px}
-@media (max-width:760px){.tnb{grid-template-columns:1fr}.tnh span{margin-left:0}.opp{grid-template-columns:1fr 1fr}.opp.hd{display:none}}
+.orow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.3fr) minmax(0,1fr) 110px;gap:14px;align-items:center;padding:9px 0;font-size:14px}
+.orow>div{display:flex;align-items:center;gap:8px}.orow .trk{flex:1}.orow .ct{min-width:34px;text-align:right;font-weight:700}
+.orow.hd{font-size:14px;color:#888;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:10px 0 6px}
+@media (max-width:760px){.tnb{grid-template-columns:1fr}.tnh span{margin-left:0}.orow{grid-template-columns:1fr 1fr}.orow.hd{display:none}}
 .cmp{display:grid;grid-template-columns:minmax(0,1fr) 130px 130px minmax(0,1.8fr);gap:14px;align-items:center;padding:9px 0;font-size:14px}
 .cmp>div{display:flex;align-items:center;gap:8px}.cmp>div:last-child{display:block}.cmp .trk{flex:1}.cmp .ct{min-width:26px;text-align:right;font-weight:700}
 .cmp.hd{font-size:12px;color:#888;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:10px 0 6px}
@@ -91,7 +91,7 @@ ul.clean{margin:8px 0 0;padding-left:18px;font-size:15.5px;line-height:1.6}
 .fnl>b{font-size:22px;text-align:right}.fnl i{display:block;font-style:normal;color:#666;font-size:13.5px;line-height:1.4}
 @media (max-width:760px){.fnl{grid-template-columns:60px 1fr}.fnl span{grid-column:2}}
 .flw{display:grid;grid-template-columns:34px 150px 140px 1fr;gap:12px;align-items:baseline;padding:9px 0}
-@media (max-width:760px){.flw{grid-template-columns:28px 1fr;gap:4px 10px}.flw>div{grid-column:2}}
+@media (max-width:760px){.flw{grid-template-columns:28px 1fr;gap:4px 10px}.flw>*:not(:first-child){grid-column:2}}
 .fn{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid #F0F0F0;padding:8px 0}
 .fn b{font-size:30px;font-weight:800;min-width:70px}.fn span{font-size:15px;color:#444}
 .tt{border-radius:12px;padding:10px 12px;min-height:96px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
@@ -139,8 +139,8 @@ ul.clean{margin:8px 0 0;padding-left:18px;font-size:15.5px;line-height:1.6}
 /* opps */
 .opp{border-radius:16px;padding:20px;animation:slide .7s cubic-bezier(.2,.8,.2,1) both}
 @keyframes slide{from{opacity:0;transform:translateY(40px) rotate(-1.5deg)}to{opacity:1;transform:none}}
-.opp .no{font-size:13px;font-weight:800;color:#555}.opp .nm{font-size:24px;font-weight:800;margin:4px 0 10px}
-.opp .st{display:flex;gap:16px;margin-bottom:10px}.opp .st div b{display:block;font-size:28px;font-weight:800}.opp .st div span{font-size:12.5px;color:#444}
+.opp .no{font-size:14px;font-weight:800;color:#555}.opp .nm{font-size:24px;font-weight:800;margin:4px 0 10px}
+.opp .st{display:flex;gap:16px;margin-bottom:10px}.opp .st div b{display:block;font-size:28px;font-weight:800}.opp .st div span{font-size:14px;color:#444}
 .opp p{font-size:14.5px;line-height:1.5;margin:0}
 .quote{font-style:italic;font-size:14.5px;color:#333;border-left:3px solid rgba(0,0,0,.2);padding-left:12px;margin-top:12px;line-height:1.5}
 .quote small{display:block;font-style:normal;color:#666;margin-top:4px}
@@ -201,6 +201,8 @@ ul.clean{margin:8px 0 0;padding-left:18px;font-size:15.5px;line-height:1.6}
 .fsr{font-size:14px}.fs1 .fsr{color:#DDD}.fs2 .fsr{color:#555}
 .fine{margin-top:10px;font-size:14px;color:#666;line-height:1.45}
 @media (max-width:760px){.q3,.fscore{grid-template-columns:1fr}}
+@media (max-width:760px){.g2,.g3,.g4{grid-template-columns:1fr!important}.top{flex-wrap:wrap;gap:8px 12px;padding:12px 16px}.dots{order:3;flex-basis:100%;gap:4px}
+ .card[style*="display:flex"]{flex-wrap:wrap}.bar[style]{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}}
 </style></head>
 <body>
 <div class="app" id="app">
@@ -476,8 +478,8 @@ if (D.tree) P.push({t: 'Where to act', r: () => {
   const pn = n => (T.parts.find(p => p.no === n) || {}).name || '';
   return head('Part 2 · Highest-potential opportunities', `The biggest leak is at part ${best.part}: <b>${E(best.name)}</b>`,
     'Each theme is placed on the part of the metric it breaks, and ranked by the engine’s score (how common × how serious × how tied to leaving). Grey = out of scope (price) or an idea still to test.')
-   + `<div class="card" style="padding:6px 18px"><div class="opp hd"><span>Theme</span><span>Breaks part</span><span>Score</span><span>Posts · left</span></div>
-      ${o.map((x, i) => `<div class="opp rise" style="animation-delay:${150 + i * 90}ms;border-top:1px solid #F0F0F0;${x.grey ? 'color:#999' : ''}">
+   + `<div class="card" style="padding:6px 18px"><div class="orow hd"><span>Theme</span><span>Breaks part</span><span>Score</span><span>Posts · left</span></div>
+      ${o.map((x, i) => `<div class="orow rise" style="animation-delay:${150 + i * 90}ms;border-top:1px solid #F0F0F0;${x.grey ? 'color:#999' : ''}">
         <b>${E(x.name)}</b><span style="font-size:13px">${x.part} · ${E(pn(x.part))}</span>
         <div>${tr(100 * x.score / m, 200 + i * 90, x.grey ? 'gry' : 'acc')}<span class="ct">${x.score.toFixed(2)}</span></div>
         <span>${x.posts} · <b>${x.left}</b> left</span></div>`).join('')}</div>`
