@@ -458,7 +458,20 @@ if len(S):
     cs = S[~S.category.fillna("unknown").isin(["unknown", "multiple"]) & ~S.theme.isin(["other", "positive_experience_loyalty"])]
     bigc = cs.category.value_counts()
     bigc = bigc[bigc >= 8]
-    city = S.city[S.city.notna() & (S.city != "unknown")].value_counts()
+    # City is only known for some posts. Merge spelling variants ("delhi" = "Delhi") and pool places with
+    # under 3 posts into "Other places", so every city button has a readable base.
+    _cty = S.city.where(S.city.notna() & (S.city.astype(str).str.lower() != "unknown")).astype("string").str.strip().str.title()
+    _cvc = _cty.value_counts()
+    _cty = _cty.where(~_cty.isin(_cvc[_cvc < 3].index), "Other places")
+    city = _cty.value_counts()
+    city = pd.concat([city.drop("Other places", errors="ignore"), city.reindex(["Other places"]).dropna()]).astype(int)
+    othc = sorted(_cvc[_cvc < 3].index.tolist())
+    _cp = S.assign(cityn=_cty)[_cty.notna()]
+    cposts = [[str(r.cityn), CATL.get(r.category, "Not clear"),
+               "" if r.theme in ("other", "positive_experience_loyalty") else pname(r.theme),
+               FOUND.get(r.found_uc_via, ""), cut(r.text, 260), {'reddit': 'Reddit', 'play_store': 'Google Play', 'app_store': 'App Store', 'youtube': 'YouTube'}.get(r.source, r.source),
+               {"didnt_return": "Left", "returned": "Came back"}.get(r.repeat_signal, "")]
+              for r in _cp.itertuples()]
     found = S.found_uc_via.value_counts().drop("unknown", errors="ignore")
     Q.append({"no": "7", "q": "How do these patterns differ by service, city, household and how customers found UC?",
               "crux": "The main problem <b>changes by service</b>.",
@@ -466,7 +479,7 @@ if len(S):
                      "how people found the app are rarely mentioned, so they go to interviews.",
               "svc": [[CATL.get(c, c), pname(cs[cs.category == c].theme.value_counts().index[0]),
                        int(cs[cs.category == c].theme.value_counts().iloc[0]), int(n_)] for c, n_ in bigc.items()],
-              "city": sbars(city.head(6)), "cityn": int(city.sum()), "found": sbars(found, FOUND), "foundn": int(found.sum()),
+              "city": [[str(k), int(v_)] for k, v_ in city.items()], "cityn": int(city.sum()), "cposts": cposts, "othc": othc, "found": sbars(found, FOUND), "foundn": int(found.sum()),
               "base": int(bigc.sum()), "basetxt": "Services with fewer than 8 on-topic posts are left out."})
     needs = jload("unmet_needs.json")
     if needs and needs.get("needs"):
