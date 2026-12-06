@@ -1,0 +1,319 @@
+"""The thinking part of the Next-booking helper. No Streamlit here, so it can be tested on its own.
+
+Two jobs:
+  1. pick_step()  - a booking broke: read what the customer wrote and pick ONE next step from a fixed toolbox.
+                    The AI (Groq) picks when a key is set; keyword rules pick when it is not (or the AI fails).
+  2. plan_reminders() - nothing went wrong: work out the customer's usual gap and a reminder plan that never
+                    sends more than 3 reminders a month.
+
+Hard limits (from the case brief): nothing here books, messages Urban Company or a pro, touches an account,
+or reads Urban Company's site. It only uses what the customer types plus the public facts in PUBLIC_FACTS.
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+from dataclasses import dataclass, field
+from datetime import date, timedelta
+
+MAX_REMINDERS_A_MONTH = 3  # one form respondent said 3 a month is the most they'd accept
+
+# ---------------------------------------------------------------- the toolbox: the only steps the helper can pick
+TOOLS = {
+    "rebook_now": "Rebook a new slot on Urban Company now",
+    "fee_refund": "Ask Urban Company Help to reverse the cancellation fee",
+    "redo": "Ask for a free redo of the poor work",
+    "damage_claim": "Report damage with photos",
+    "escalate": "Escalate a support dead end",
+    "plan_next": "Plan your next booking (nothing to fix)",
+}
+ISSUES = {
+    "cancelled": "Pro cancelled, came late or didn't show",
+    "support": "Stuck with the app or support",
+    "poor_work": "Work was poor or left unfinished",
+    "damage": "Something was damaged or went missing",
+    "fine": "It went fine",
+}
+URGENCY = ["today", "this week", "no rush"]
+
+# Public facts the steps lean on. Kept short and dated so a mentor can check them.
+PUBLIC_FACTS = {
+    "fee": "Urban Company's public support notes say a cancellation fee can apply within 12 hours of the slot, "
+           "and is refunded when the professional caused the cancellation (cancelled, refused or came late).",
+    "window": "Urban Company's public support notes give a short window (3 days for home cleaning) to raise "
+              "poor work, with photos.",
+    "nch": "The National Consumer Helpline (call 1915 or consumerhelpline.gov.in) is the government's free "
+           "route when a company's own support doesn't answer. Urban Company is listed on it.",
+}
+SOURCES = {
+    "UC public support note (cancellation, poor service, damage)":
+        "https://urbancompany.helpsite.com/articles/125832-poor-service-cancellation-damage",
+    "National Consumer Helpline": "https://consumerhelpline.gov.in",
+}
+
+
+@dataclass
+class Pick:
+    issue: str
+    tool: str
+    also: str | None
+    reason: str
+    picked_by: str            # "AI (Groq ...)" or "Rules"
+    note_detail: str = ""     # one line the AI pulls out for the copy-ready note
+    flags: list[str] = field(default_factory=list)
+
+
+# ---------------------------------------------------------------- rules: used when no AI key, and as a safety net
+KEYWORDS = {
+    "damage": r"damag|broke|broken|scratch|stain(ed)? (my|the)|missing|stole|theft|crack|burn",
+    "cancelled": r"cancel|no.?show|didn.?t (come|show|turn)|never (came|showed)|late|reschedul|not assigned|"
+                 r"waiting for (the )?(pro|professional)",
+    "support": r"support|chat ?bot|bot|help ?(centre|center|section)|no (reply|response)|refund (not|pending)|"
+               r"call(ed)? (them|customer care)|ticket|stuck|app (crash|not)",
+    "poor_work": r"poor|bad (job|work|service)|not clean|dirty|unfinished|half|incomplete|redo|rework|"
+                 r"didn.?t (clean|finish|fix)|still (leak|not)|not (fixed|working)",
+}
+
+
+def rules_issue(text: str, chosen: str | None) -> str:
+    t = (text or "").lower()
+    for issue in ("damage", "cancelled", "support", "poor_work"):  # damage first: it is the most serious
+        if re.search(KEYWORDS[issue], t):
+            return issue
+    return chosen or "fine"
+
+
+def tool_for(issue: str, urgency: str, text: str = "") -> tuple[str, str | None, str]:
+    """Map an issue to one main step and at most one extra step. Returns (tool, also, reason)."""
+    t = (text or "").lower()
+    if issue == "cancelled":
+        if urgency == "today" or urgency == "this week":
+            return ("rebook_now", "fee_refund" if re.search(r"fee|charg|deduct", t) else None,
+                    "You still need the job done soon, so a new slot comes first. Sorting money can wait a day.")
+        if re.search(r"fee|charg|deduct|refund", t):
+            return ("fee_refund", "rebook_now", "You were charged for a cancellation you didn't cause.")
+        return ("rebook_now", None, "The pro cancelled, so the fastest fix is a fresh slot with some buffer.")
+    if issue == "support":
+        return ("escalate", None, "Support has stopped answering, so move it one level up with a clear, dated note.")
+    if issue == "poor_work":
+        return ("redo", None, "Poor work is usually fixed with a free redo, but only if you raise it fast with photos.")
+    if issue == "damage":
+        return ("damage_claim", None, "Damage needs photos and a written claim on the booking, the same day if you can.")
+    return ("plan_next", None, "Nothing to fix. The only risk is forgetting, so plan the next one.")
+
+
+def rules_pick(text: str, chosen: str | None, urgency: str) -> Pick:
+    issue = rules_issue(text, chosen)
+    tool, also, reason = tool_for(issue, urgency, text)
+    flags = []
+    if chosen and chosen != issue:
+        flags.append(f"You picked '{ISSUES[chosen]}', but your words read like '{ISSUES[issue]}'.")
+    return Pick(issue, tool, also, reason, "Rules", flags=flags)
+
+
+# ---------------------------------------------------------------- AI pick (Groq, OpenAI-compatible)
+SYSTEM = f"""You help an Urban Company customer whose home-service booking just went wrong (or went fine).
+Read their words and choose ONE main next step from this fixed toolbox, plus at most one extra step.
+Toolbox (use the key): {json.dumps(TOOLS)}
+Issue types (use the key): {json.dumps(ISSUES)}
+Rules:
+- Get the job done first: if the pro cancelled and they need it today or this week, main step = rebook_now.
+- fee_refund only if they mention a fee, charge or deduction.
+- poor work -> redo; damage, theft or missing items -> damage_claim (damage outranks everything else).
+- support not replying, bot loops, refund pending for days -> escalate.
+- Only pick plan_next if nothing went wrong.
+- Never suggest discounts, coupons, memberships, booking for them, or contacting the pro outside the app.
+- note_detail: one short factual line from their words for a complaint note (no names, phone numbers or addresses).
+Reply with ONE JSON object: {{"issue": key, "tool": key, "also": key or null, "reason": "max 25 words, plain English",
+"note_detail": "max 20 words"}}"""
+
+
+def _groq_key() -> str:
+    k = os.environ.get("GROQ_API_KEY", "").strip()
+    if not k:
+        try:
+            import streamlit as st
+            k = str(st.secrets.get("GROQ_API_KEY", "")).strip()
+        except Exception:  # noqa: BLE001  no secrets file is fine
+            k = ""
+    return k
+
+
+MODEL = os.environ.get("MVP_MODEL", "openai/gpt-oss-20b")
+
+
+def ai_available() -> bool:
+    return bool(_groq_key())
+
+
+def ai_pick(text: str, chosen: str | None, urgency: str, service: str) -> Pick:
+    from openai import OpenAI
+    c = OpenAI(base_url="https://api.groq.com/openai/v1", api_key=_groq_key(), max_retries=1, timeout=20)
+    user = (f"Service: {service}\nThey ticked: {ISSUES.get(chosen or '', 'nothing')}\n"
+            f"They need it done: {urgency}\nTheir words: {text or '(none)'}")
+    r = c.chat.completions.create(
+        model=MODEL, temperature=0, max_tokens=600, response_format={"type": "json_object"},
+        messages=[{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}],
+        extra_body={"reasoning_effort": "low"},
+    )
+    out = json.loads(r.choices[0].message.content)
+    issue, tool, also = out.get("issue"), out.get("tool"), out.get("also")
+    if issue not in ISSUES or tool not in TOOLS:
+        raise ValueError(f"AI answer outside the toolbox: {out}")
+    if also not in TOOLS or also == tool:
+        also = None
+    flags = []
+    if chosen and chosen != issue:
+        flags.append(f"You picked '{ISSUES[chosen]}', but your words read like '{ISSUES[issue]}'.")
+    return Pick(issue, tool, also, str(out.get("reason", ""))[:220], f"AI (Groq {MODEL})",
+                str(out.get("note_detail", ""))[:160], flags)
+
+
+def pick_step(text: str, chosen: str | None, urgency: str, service: str) -> Pick:
+    """AI first, rules as the safety net. The answer is always one of the TOOLS."""
+    if (text or "").strip() and ai_available():
+        try:
+            return ai_pick(text, chosen, urgency, service)
+        except Exception as e:  # noqa: BLE001  any AI failure falls back to rules
+            p = rules_pick(text, chosen, urgency)
+            p.picked_by = f"Rules (AI unavailable: {type(e).__name__})"
+            return p
+    return rules_pick(text, chosen, urgency)
+
+
+# ---------------------------------------------------------------- what each step tells the customer
+def steps_for(tool: str, service: str) -> list[str]:
+    s = service.lower()
+    return {
+        "rebook_now": [
+            f"Open the Urban Company app and book {s} again for the earliest slot that works.",
+            "Pick a slot with 2 to 3 hours of buffer before anything else you have planned that day.",
+            "Keep a second time in mind. If this slot also slips, rebook straight away instead of waiting.",
+        ],
+        "fee_refund": [
+            "Open the cancelled booking in the Urban Company app and tap Help.",
+            "Paste the note below. It says the pro caused the cancellation, so the fee should come back.",
+            "Screenshot the cancellation message and the fee line, in case you need them later.",
+        ],
+        "redo": [
+            "Take clear photos of what wasn't done, today.",
+            "Open the booking in the Urban Company app, tap Help, and ask for a redo. Paste the note below.",
+            "Raise it within 3 days. After that the window usually closes.",
+        ],
+        "damage_claim": [
+            "Photograph the damage now, close up and from a distance, before anything is cleaned or moved.",
+            "Open the booking in the Urban Company app, tap Help, and report damage. Paste the note below.",
+            "Keep any bill or warranty card for the damaged item.",
+        ],
+        "escalate": [
+            "Send the note below once more on the booking's Help chat, and save a screenshot with the date.",
+            "If there's no useful reply in 48 hours, file it with the National Consumer Helpline (call 1915 or "
+            "consumerhelpline.gov.in). It's free, and Urban Company is listed there.",
+            "Keep the job moving meanwhile: if the service itself is still pending, rebook a new slot.",
+        ],
+        "plan_next": [
+            "Nothing to fix. Set the reminder below so the next one is booked before you run out of time.",
+        ],
+    }[tool]
+
+
+def note_for(tool: str, service: str, when: date | None, detail: str) -> str:
+    day = when.strftime("%d %b %Y") if when else "[date]"
+    d = (detail or "").strip().rstrip(".")
+    extra = f" {d}." if d else ""
+    return {
+        "rebook_now": "",
+        "fee_refund": f"Hi, my {service.lower()} booking on {day} was cancelled by the professional, not by me, "
+                      f"but I was charged a cancellation fee.{extra} Please reverse the fee. Thank you.",
+        "redo": f"Hi, the {service.lower()} on {day} was not completed properly.{extra} Photos attached. "
+                f"Please arrange a redo at the earliest slot. Thank you.",
+        "damage_claim": f"Hi, during the {service.lower()} on {day} an item was damaged.{extra} Photos attached. "
+                        f"Please register a damage claim and tell me the next step. Thank you.",
+        "escalate": f"Hi, I raised an issue about my {service.lower()} booking on {day} and haven't had a "
+                    f"resolution.{extra} Please escalate this and reply with a resolution date. Thank you.",
+        "plan_next": "",
+    }[tool]
+
+
+# ---------------------------------------------------------------- reminder plan (nothing went wrong)
+FREQ_DAYS = {"Every week": 7, "Every 2 weeks": 14, "Every month": 30, "Every 6 weeks": 42,
+             "Every 2 months": 60, "Every 3 months": 90}
+
+
+@dataclass
+class Plan:
+    gap_days: int
+    gap_source: str
+    next_due: date
+    remind_on: date
+    every_days: int          # how often the reminder repeats
+    per_month: float
+    batch: int               # how many bookings to make per reminder (1 = one at a time)
+    explain: list[str]
+
+
+def usual_gap(dates: list[date]) -> int | None:
+    ds = sorted(set(dates))
+    if len(ds) < 2:
+        return None
+    gaps = [(b - a).days for a, b in zip(ds, ds[1:]) if (b - a).days > 0]
+    return round(sum(gaps) / len(gaps)) if gaps else None
+
+
+def plan_reminders(last: date, gap_from_dates: int | None, freq_label: str | None, today: date) -> Plan:
+    if gap_from_dates:
+        gap, src = gap_from_dates, "the dates you gave"
+    else:
+        gap, src = FREQ_DAYS.get(freq_label or "Every month", 30), f"what you picked ({freq_label})"
+    gap = max(gap, 3)
+    due = last + timedelta(days=gap)
+    while due < today:  # already overdue: next due is now-ish
+        due += timedelta(days=gap)
+    lead = 2 if gap <= 14 else 3  # book a few days ahead so a good slot is still free
+    remind = max(today, due - timedelta(days=lead))
+    # Over-nudging guard: never more than MAX_REMINDERS_A_MONTH. Short gaps get one reminder that books several.
+    batch = 1
+    every = gap
+    while 30 / every > MAX_REMINDERS_A_MONTH:
+        batch += 1
+        every = gap * batch
+    per_month = round(30 / every, 1)
+    explain = [f"Your usual gap is {gap} days, from {src}.",
+               f"Last booking {last:%d %b} + {gap} days = next due {due:%d %b}.",
+               (f"Reminder {lead} days before, on {remind:%d %b}, so a good slot is still open."
+                if remind > today else "That's due now, so the first reminder is today.")]
+    if batch > 1:
+        explain.append(f"A reminder every {gap} days would be {30 / gap:.0f} a month, over the cap of "
+                       f"{MAX_REMINDERS_A_MONTH}. So it reminds you every {every} days to book the next {batch} "
+                       f"visits in one go.")
+    explain.append(f"That's about {max(1, round(per_month))} reminder(s) a month (cap {MAX_REMINDERS_A_MONTH}), "
+                   "and you can delete it any time.")
+    return Plan(gap, src, due, remind, every, per_month, batch, explain)
+
+
+def ics(plan: Plan, service: str) -> str:
+    start = plan.remind_on.strftime("%Y%m%d")
+    end = (plan.remind_on + timedelta(days=1)).strftime("%Y%m%d")
+    what = f"Book {service.lower()}" + (f" (next {plan.batch} visits)" if plan.batch > 1 else "")
+    return "\r\n".join([
+        "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Next booking helper//EN", "BEGIN:VEVENT",
+        f"UID:nbh-{start}-{abs(hash(service)) % 10**8}@next-booking-helper",
+        f"DTSTAMP:{date.today():%Y%m%d}T000000Z",
+        f"DTSTART;VALUE=DATE:{start}", f"DTEND;VALUE=DATE:{end}",
+        f"RRULE:FREQ=DAILY;INTERVAL={plan.every_days};COUNT=6",
+        f"SUMMARY:{what} on Urban Company",
+        f"DESCRIPTION:Your usual gap is {plan.gap_days} days. Book a few days ahead to get a good slot.",
+        "BEGIN:VALARM", "TRIGGER:PT9H", "ACTION:DISPLAY", f"DESCRIPTION:{what}", "END:VALARM",
+        "END:VEVENT", "END:VCALENDAR", ""])
+
+
+def gcal_link(plan: Plan, service: str) -> str:
+    from urllib.parse import urlencode
+    start = plan.remind_on.strftime("%Y%m%d")
+    end = (plan.remind_on + timedelta(days=1)).strftime("%Y%m%d")
+    what = f"Book {service.lower()}" + (f" (next {plan.batch} visits)" if plan.batch > 1 else "") + " on Urban Company"
+    q = {"action": "TEMPLATE", "text": what, "dates": f"{start}/{end}",
+         "details": f"Your usual gap is {plan.gap_days} days. Book a few days ahead to get a good slot.",
+         "recur": f"RRULE:FREQ=DAILY;INTERVAL={plan.every_days};COUNT=6"}
+    return "https://calendar.google.com/calendar/render?" + urlencode(q)

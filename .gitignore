@@ -6,3 +6,4 @@ __pycache__/
 data/raw/
 data/last_batch_id.txt
 .DS_Store
+mvp/test_log.jsonl

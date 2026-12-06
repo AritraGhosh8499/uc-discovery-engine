@@ -1,0 +1,21 @@
+text,chosen,urgency,expected_tool
+Pro cancelled one hour before. Guests are coming tomorrow.,cancelled,today,rebook_now
+The beautician cancelled and they still charged me a fee. I can do any day next week.,cancelled,no rush,fee_refund
+Nobody showed up and the app keeps saying finding a professional,cancelled,this week,rebook_now
+Professional came 2 hours late and then left saying no time,cancelled,today,rebook_now
+Cleaner cancelled at 9pm for 8am slot. 999 deducted from my wallet,cancelled,no rush,fee_refund
+Refund pending for 10 days and the chat bot keeps closing my ticket,support,no rush,escalate
+I called customer care 4 times and no one replies,support,this week,escalate
+App crashed while paying and booking vanished. Support not responding,support,today,escalate
+Kitchen still dirty after deep cleaning. Half the cabinets not done.,poor_work,no rush,redo
+Bathroom cleaning was half done and they left early,poor_work,this week,redo
+AC still not cooling after service yesterday,poor_work,this week,redo
+Tap still leaking after the plumber fixed it,poor_work,today,redo
+They broke my glass table while moving it,damage,no rush,damage_claim
+After the cleaning my ring is missing from the dresser,damage,no rush,damage_claim
+Sofa fabric has a burn mark after shampooing,poor_work,no rush,damage_claim
+Pest control guy scratched the wooden floor,damage,this week,damage_claim
+Everything was fine. Just want to book again next month.,fine,no rush,plan_next
+Service went well. Same as always.,fine,no rush,plan_next
+Pro cancelled last minute and support never answered my complaint about it for a week,support,no rush,escalate
+Facial was rushed and skin not cleaned properly,poor_work,no rush,redo
