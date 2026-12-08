@@ -188,7 +188,7 @@ def steps_for(tool: str, service: str) -> list[str]:
     return {
         "rebook_now": [
             "Open the cancelled booking in the Urban Company app, tap Help, and paste the note below to ask why.",
-            f"Book {s} again for the first window above that's free. Leave 2 to 3 hours of buffer.",
+            f"Tap Make a new booking and book {s} again for the earliest free slot. Leave 2 to 3 hours of buffer.",
             "If this slot also slips, rebook straight away and say it's the second time in Help.",
         ],
         "fee_refund": [
@@ -351,3 +351,64 @@ def gcal_link(plan: Plan, service: str) -> str:
          "details": f"Your usual gap is {plan.gap_days} days. Book a few days ahead to get a good slot.",
          "recur": f"RRULE:FREQ=DAILY;INTERVAL={plan.every_days};COUNT=6"}
     return "https://calendar.google.com/calendar/render?" + urlencode(q)
+
+
+# ---------------------------------------------------------------- Help agent (chat after a cancellation)
+AGENT_SYSTEM = f"""You are the Help assistant shown when a customer's Urban Company booking was cancelled.
+Goal: get their job done, without starting over. Be warm and brief (max 90 words), plain English, no markdown headers.
+You cannot see their booking, the reason, slots, or their account. Never say you booked, messaged or refunded anything.
+Never offer discounts, coupons, memberships, or contacting the pro outside the app.
+Pick ONE next step from this toolbox when you know enough (key in "tool"): {json.dumps(TOOLS)}
+Rules: need it soon -> rebook_now first; mentions a fee/charge -> fee_refund (as main step if no rush, else as the 2nd
+thing to do); support not replying -> escalate (National Consumer Helpline 1915 after 48h); poor work -> redo;
+damage -> damage_claim. If you are unsure, ask ONE short question and set tool to null.
+When you pick a step, give 2-3 numbered taps and end with a short note they can paste into UC's Help chat, inside
+triple backticks. Public facts you may use: {json.dumps(PUBLIC_FACTS)}
+Reply with ONE JSON object: {{"reply": "...", "tool": key or null}}"""
+
+
+def _urgency_from(text: str) -> str:
+    t = text.lower()
+    if re.search(r"today|tonight|urgent|asap|guest|party|now|tomorrow|morning", t):
+        return "today"
+    if re.search(r"no rush|later|next week|whenever|any ?day", t):
+        return "no rush"
+    if re.search(r"this week|soon|need it done|still need", t):
+        return "this week"
+    return "no rush"
+
+
+def agent_rules(user_texts: list[str], service: str, when: date | None) -> tuple[str, str | None]:
+    text = " ".join(user_texts)
+    issue = rules_issue(text, "cancelled")
+    tool, also, _ = tool_for(issue, _urgency_from(text), text)
+    steps = "\n".join(f"{i}. {s}" for i, s in enumerate(steps_for(tool, service), 1))
+    note = note_for(tool, service, when, "")
+    out = f"Here's what I'd do: **{TOOLS[tool]}**.\n\n{steps}"
+    if note:
+        out += f"\n\nPaste this in UC's Help chat:\n```\n{note}\n```"
+    if also:
+        out += f"\n\nAfter that: {TOOLS[also]}."
+    return out, tool
+
+
+def agent_reply(history: list[dict], service: str, when: date | None, slot: str) -> tuple[str, str | None, str]:
+    """history = [{"role": "user"|"assistant", "content": str}]. Returns (reply, tool or None, picked_by)."""
+    users = [m["content"] for m in history if m["role"] == "user"]
+    if ai_available():
+        try:
+            from openai import OpenAI
+            c = OpenAI(base_url="https://api.groq.com/openai/v1", api_key=_groq_key(), max_retries=1, timeout=20)
+            ctx = f"Booking: {service} on {when:%a %d %b} at {slot}, cancelled. Today is {date.today():%a %d %b}."
+            msgs = [{"role": "system", "content": AGENT_SYSTEM + "\n" + ctx}] + history[-10:]
+            r = c.chat.completions.create(model=MODEL, temperature=0.2, max_tokens=900, messages=msgs,
+                                          response_format={"type": "json_object"},
+                                          extra_body={"reasoning_effort": "low"})
+            out = json.loads(r.choices[0].message.content)
+            tool = out.get("tool") if out.get("tool") in TOOLS else None
+            return str(out.get("reply", "")).strip(), tool, f"AI (Groq {MODEL})"
+        except Exception as e:  # noqa: BLE001
+            reply, tool = agent_rules(users, service, when)
+            return reply, tool, f"Rules (AI unavailable: {type(e).__name__})"
+    reply, tool = agent_rules(users, service, when)
+    return reply, tool, "Rules"
