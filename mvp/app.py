@@ -1,6 +1,6 @@
 """Next-booking helper: the Part 5 MVP, shown as a screen inside a home-services app.
 
-Scenario 1, booking cancelled: two buttons. "Make a new booking" shows slot windows to try (nothing is booked).
+Scenario 1, booking cancelled: the card shows why, plus a ready replacement slot to accept in one tap (demo only).
 "Help" opens an AI agent that picks ONE next step from a fixed toolbox and writes a note to paste in UC's Help chat.
 Scenario 2, booking finished: "Remind me when it's due" works out the due date; the customer taps Add to calendar.
 It never books, messages Urban Company or pros, touches an account, reads a calendar, or reads Urban Company's site.
@@ -167,10 +167,27 @@ if S.view == "home":
                     f'<div class="dt">{S.when:%a, %d %b} · {slot_txt}</div>'
                     f'<div class="msg"><b style="color:{INK}">Why:</b> {S.reason}. {brain.CANCEL_REASONS[S.reason]}'
                     f'</div></div>', unsafe_allow_html=True)
-        a, b = st.columns(2)
-        if a.button("Make a new booking", type="primary", use_container_width=True):
-            go("rebook"); st.rerun()
-        if b.button("Help", use_container_width=True):
+        if not S.get("newbk"):
+            fixes = brain.quick_fixes(S.reason, S.slot, NOW)
+            best = fixes[0]
+            day = "Today" if best["date"] == NOW.date() else "Tomorrow"
+            st.markdown(f'<div class="bk" style="border:1.5px solid {INK}"><span class="st ok">Quick fix ready</span>'
+                        f'<div class="nm">{day}, {best["time"]}</div><div class="dt">{best["pro"]} · {best["why"]}'
+                        f'</div><div class="msg">Same service, address and price. Nothing to fill in again.</div>'
+                        f'</div>', unsafe_allow_html=True)
+            if st.button(f"Accept {day.lower()} {best['time']}", type="primary", use_container_width=True):
+                S.newbk = {"day": best["date"].strftime("%a, %d %b"), "time": best["time"], "pro": best["pro"]}
+                log("quick_fix", choice=0, reason=S.reason)
+                st.rerun()
+            st.caption("Or pick another time")
+            cols = st.columns(len(fixes) - 1 or 1)
+            for i, f in enumerate(fixes[1:], 1):
+                d = "Today" if f["date"] == NOW.date() else "Tomorrow"
+                if cols[i - 1].button(f"{d} {f['time']}", key=f"fx{i}", use_container_width=True):
+                    S.newbk = {"day": f["date"].strftime("%a, %d %b"), "time": f["time"], "pro": f["pro"]}
+                    log("quick_fix", choice=i, reason=S.reason)
+                    st.rerun()
+        if st.button("Talk to Help", use_container_width=True):
             go("help"); st.rerun()
     else:
         done = S.when - timedelta(days=7) if S.when >= NOW.date() else S.when
@@ -241,6 +258,13 @@ elif S.view == "help":
         log("agent", turn=len(S.chat) // 2, words=len(msg.split()), tool=tool, by=by,
             ms=int((time.time() - t0) * 1000))
         st.rerun()
+    if len(S.chat) > 1 and not S.get("newbk"):
+        best = brain.quick_fixes(S.reason, S.slot, NOW)[0]
+        day = "today" if best["date"] == NOW.date() else "tomorrow"
+        if st.button(f"Accept quick fix: {day} {best['time']}", type="primary", use_container_width=True):
+            S.newbk = {"day": best["date"].strftime("%a, %d %b"), "time": best["time"], "pro": best["pro"]}
+            log("quick_fix", choice=0, reason=S.reason, from_help=True)
+            S.view = "home"; st.rerun()
     if S.get("last_tool") and not S.get(f"rated_{len(S.chat)}"):
         st.caption("Was this the right next step?")
         a, b = st.columns(2)

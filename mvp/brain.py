@@ -188,7 +188,7 @@ def steps_for(tool: str, service: str) -> list[str]:
     return {
         "rebook_now": [
             "Open the cancelled booking in the Urban Company app, tap Help, and paste the note below to ask why.",
-            f"Tap Make a new booking and book {s} again for the earliest free slot. Leave 2 to 3 hours of buffer.",
+            "Tap Accept on the quick fix (a ready slot with the same service, address and price), or pick another time.",
             "If this slot also slips, rebook straight away and say it's the second time in Help.",
         ],
         "fee_refund": [
@@ -394,8 +394,8 @@ def agent_rules(user_texts: list[str], service: str, when: date | None, reason: 
     text = " ".join(user_texts)
     last = (user_texts[-1] if user_texts else "").lower()
     if re.search(r"\bwhy\b|reason|what happened", last) and reason:
-        out = (f"**Why:** {reason}. {CANCEL_REASONS.get(reason, '')}\n\nThe fastest fix is to tap **Make a new "
-               f"booking**. Your service, address and price are already filled in, so you just pick a time.")
+        out = (f"**Why:** {reason}. {CANCEL_REASONS.get(reason, '')}\n\nThe fastest fix is ready: tap **Accept** "
+               f"below. Same service, address and price, so you don't fill in anything again.")
         if reason == "Reason not given":
             out += f"\n\nPaste this in UC's Help chat:\n```\n{note_for('rebook_now', service, when, '')}\n```"
         return out, "rebook_now"
@@ -421,7 +421,7 @@ def agent_reply(history: list[dict], service: str, when: date | None, slot: str,
             c = OpenAI(base_url="https://api.groq.com/openai/v1", api_key=_groq_key(), max_retries=1, timeout=20)
             ctx = (f"Booking: {service} on {when:%a %d %b} at {slot}, cancelled. Reason the professional gave: {reason}. "
                    f"Today is {date.today():%a %d %b}. If they ask why, explain the reason plainly first. The app has a "
-                   f"'Make a new booking' button with service, address and price already filled in; point to it.")
+                   f"'Accept' button for a ready replacement slot (same service, address, price); point to it.")
             msgs = [{"role": "system", "content": AGENT_SYSTEM + "\n" + ctx}] + history[-10:]
             r = c.chat.completions.create(model=MODEL, temperature=0.2, max_tokens=900, messages=msgs,
                                           response_format={"type": "json_object"},
@@ -434,3 +434,27 @@ def agent_reply(history: list[dict], service: str, when: date | None, slot: str,
             return reply, tool, f"Rules (AI unavailable: {type(e).__name__})"
     reply, tool = agent_rules(users, service, when, reason)
     return reply, tool, "Rules"
+
+
+def quick_fixes(reason: str, slot: time, now: datetime) -> list[dict]:
+    """Ready-made replacement options shown right on the cancelled booking, best first.
+    In the real app these would come from live availability; in this prototype they are sample slots."""
+    def at(d: date, h: int) -> dict:
+        return {"date": d, "time": f"{h % 12 or 12}:00 {'AM' if h < 12 else 'PM'}"}
+    today, tmr = now.date(), now.date() + timedelta(days=1)
+    soon = max(now.hour + 2, slot.hour + 2, 9)
+    opts = []
+    if reason == "Previous job ran over time" and soon <= 18:
+        opts.append({**at(today, soon), "pro": "Same pro", "why": "Your pro can still come, just later"})
+    if reason != "No professional free in your area" and soon <= 18:
+        opts.append({**at(today, min(soon + (2 if opts else 0), 18)), "pro": "Another top-rated pro",
+                     "why": "Fastest way to get it done today"})
+    opts.append({**at(tmr, 9), "pro": "Another top-rated pro" if reason != "Previous job ran over time" else "Same pro",
+                 "why": "Earliest slot tomorrow"})
+    opts.append({**at(tmr, slot.hour), "pro": "Any top-rated pro", "why": "Your usual time, tomorrow"})
+    seen, out = set(), []
+    for o in opts:
+        k = (o["date"], o["time"])
+        if k not in seen:
+            seen.add(k); out.append(o)
+    return out[:3]
