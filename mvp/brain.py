@@ -354,7 +354,7 @@ def gcal_link(plan: Plan, service: str) -> str:
 
 
 # ---------------------------------------------------------------- Help agent (chat after a cancellation)
-AGENT_SYSTEM = f"""You are the Help assistant shown when a customer's Urban Company booking was cancelled.
+AGENT_SYSTEM = f"""You are the Help assistant shown when a customer's Urban Company booking was cancelled or the work was poor.
 Goal: get their job done, without starting over. Be warm and brief (max 90 words), plain English, no markdown headers.
 You only know the booking details and reason given below; you cannot see slots or their account. Never say you booked, messaged or refunded anything.
 Never offer discounts, coupons, memberships, or contacting the pro outside the app.
@@ -390,9 +390,35 @@ CANCEL_REASONS = {
 }
 
 
-def agent_rules(user_texts: list[str], service: str, when: date | None, reason: str = "") -> tuple[str, str | None]:
+AREAS = {
+    "Home cleaning": ["Kitchen", "Bathroom", "Floors", "Windows", "Fans and lights", "Cabinets"],
+    "Salon at home": ["Haircut", "Waxing", "Facial", "Threading", "Manicure", "Pedicure"],
+    "AC or appliance repair": ["Still not cooling", "Noise", "Leak", "Not starting", "Same fault came back"],
+    "Plumbing or electrical": ["Still leaking", "Still not working", "Left a mess", "Part not fixed"],
+    "Pest control": ["Pests still seen", "Areas skipped", "Smell or residue"],
+}
+
+
+def agent_rules(user_texts: list[str], service: str, when: date | None, reason: str = "",
+                situation: str = "cancelled") -> tuple[str, str | None]:
     text = " ".join(user_texts)
     last = (user_texts[-1] if user_texts else "").lower()
+    if situation == "poor_work":
+        if re.search(r"damag|broke|missing|stole|scratch|burn", last):
+            tool = "damage_claim"
+        elif re.search(r"support|no reply|not respond|ignored", last):
+            tool = "escalate"
+        else:
+            tool = "redo"
+        steps = "\n".join(f"{i}. {x}" for i, x in enumerate(steps_for(tool, service), 1))
+        lead = {"redo": "You can get a **free redo**, and it's ready to accept below. Raise it within 3 days, with photos.",
+                "damage_claim": "That's a **damage claim**, which is separate from the redo. Do it today, with photos.",
+                "escalate": "Let's **escalate** it with a dated note."}[tool]
+        if re.search(r"refund|money", last):
+            lead = ("A free redo usually comes first. If you'd rather have money back, ask for a partial refund in the "
+                    "same note, with photos.")
+        return (f"{lead}\n\n{steps}\n\nPaste this in UC's Help chat:\n```\n{note_for(tool, service, when, reason.capitalize())}\n```",
+                tool)
     if re.search(r"\bwhy\b|reason|what happened", last) and reason:
         out = (f"**Why:** {reason}. {CANCEL_REASONS.get(reason, '')}\n\nThe fastest fix is ready: tap **Accept** "
                f"below. Same service, address and price, so you don't fill in anything again.")
@@ -412,14 +438,17 @@ def agent_rules(user_texts: list[str], service: str, when: date | None, reason: 
 
 
 def agent_reply(history: list[dict], service: str, when: date | None, slot: str,
-                reason: str = "") -> tuple[str, str | None, str]:
+                reason: str = "", situation: str = "cancelled") -> tuple[str, str | None, str]:
     """history = [{"role": "user"|"assistant", "content": str}]. Returns (reply, tool or None, picked_by)."""
     users = [m["content"] for m in history if m["role"] == "user"]
     if ai_available():
         try:
             from openai import OpenAI
             c = OpenAI(base_url="https://api.groq.com/openai/v1", api_key=_groq_key(), max_retries=1, timeout=20)
-            ctx = (f"Booking: {service} on {when:%a %d %b} at {slot}, cancelled. Reason the professional gave: {reason}. "
+            ctx = (f"Booking: {service} on {when:%a %d %b} at {slot}, finished but the work was poor or unfinished "
+                   f"({reason}). A free redo slot is ready with an 'Accept' button; poor work must be raised within 3 "
+                   f"days with photos. Today is {date.today():%a %d %b}.") if situation == "poor_work" else (
+                   f"Booking: {service} on {when:%a %d %b} at {slot}, cancelled. Reason the professional gave: {reason}. "
                    f"Today is {date.today():%a %d %b}. If they ask why, explain the reason plainly first. The app has a "
                    f"'Accept' button for a ready replacement slot (same service, address, price); point to it.")
             msgs = [{"role": "system", "content": AGENT_SYSTEM + "\n" + ctx}] + history[-10:]
@@ -430,9 +459,9 @@ def agent_reply(history: list[dict], service: str, when: date | None, slot: str,
             tool = out.get("tool") if out.get("tool") in TOOLS else None
             return str(out.get("reply", "")).strip(), tool, f"AI (Groq {MODEL})"
         except Exception as e:  # noqa: BLE001
-            reply, tool = agent_rules(users, service, when, reason)
+            reply, tool = agent_rules(users, service, when, reason, situation)
             return reply, tool, f"Rules (AI unavailable: {type(e).__name__})"
-    reply, tool = agent_rules(users, service, when, reason)
+    reply, tool = agent_rules(users, service, when, reason, situation)
     return reply, tool, "Rules"
 
 

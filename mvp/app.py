@@ -144,8 +144,9 @@ SERVICES = ["Home cleaning", "Salon at home", "AC or appliance repair", "Plumbin
 # ================================================================ HOME: the booking screen
 if S.view == "home":
     appbar("My bookings", "Prototype · not the real Urban Company app", back=False)
-    scen = st.segmented_control("Try a scenario", ["Booking cancelled", "Booking finished"],
-                                default="Booking cancelled", key="scen", label_visibility="collapsed")
+    scen = st.segmented_control("Try a scenario", ["Cancelled", "Poor work", "All good"],
+                                default=S.get("scen_keep", "Cancelled"), label_visibility="collapsed")
+    S.scen_keep = scen or "Cancelled"
     with st.expander("Change demo booking"):
         S.service = st.selectbox("Service", SERVICES, index=SERVICES.index(S.get("service", "Home cleaning")))
         S.when = st.date_input("Date", value=S.get("when", NOW.date()), format="DD/MM/YYYY")
@@ -162,7 +163,35 @@ if S.view == "home":
                     f'<div class="nm">{S.service}</div><div class="dt">{nb["day"]} · {nb["time"]} · {nb["pro"]}</div>'
                     f'<div class="msg">Demo only: nothing was sent to Urban Company.</div></div>',
                     unsafe_allow_html=True)
-    if scen != "Booking finished":
+    if scen == "Poor work":
+        done = NOW.date() - timedelta(days=1)
+        S.pw_when = done
+        st.markdown(f'<div class="bk"><span class="st ok">Completed</span><div class="nm">{S.service}</div>'
+                    f'<div class="dt">{done:%a, %d %b} · {slot_txt} · You rated it ★★☆☆☆</div>'
+                    f'<div class="msg"><b style="color:{INK}">Something not right?</b> You can get a free redo until '
+                    f'{done + timedelta(days=3):%a %d %b}.</div></div>', unsafe_allow_html=True)
+        areas = st.pills("What wasn't done right?", brain.AREAS.get(S.service, ["Part of the job"]),
+                         selection_mode="multi", key=f"areas_{S.service}")
+        st.file_uploader("Add photos (optional, they stay on your phone in this demo)", type=["jpg", "jpeg", "png"],
+                         accept_multiple_files=True, key="photos")
+        if areas and not S.get("newbk"):
+            S.pw_reason = ", ".join(areas) + " not done properly"
+            best = {"date": NOW.date() + timedelta(days=1), "time": "10:00 AM"}
+            st.markdown(f'<div class="bk" style="border:1.5px solid {INK}"><span class="st ok">Free redo ready</span>'
+                        f'<div class="nm">Tomorrow, 10:00 AM</div><div class="dt">A senior pro · only the parts you '
+                        f'picked: {", ".join(areas).lower()}</div><div class="msg">No charge. Nothing to fill in again.'
+                        f'</div></div>', unsafe_allow_html=True)
+            if st.button("Accept free redo", type="primary", use_container_width=True):
+                S.newbk = {"day": best["date"].strftime("%a, %d %b"), "time": best["time"], "pro": "Free redo"}
+                log("redo_accept", areas=areas, photos=len(S.get("photos") or []))
+                st.rerun()
+        if st.button("Talk to Help", use_container_width=True, key="help_pw"):
+            S.situation = "poor_work"; S.chat = []
+            if not areas:
+                S.pw_reason = "work not done properly"
+            go("help"); st.rerun()
+    elif scen != "All good":
+        S.situation = "cancelled"
         st.markdown(f'<div class="bk"><span class="st red">Cancelled</span><div class="nm">{S.service}</div>'
                     f'<div class="dt">{S.when:%a, %d %b} · {slot_txt}</div>'
                     f'<div class="msg"><b style="color:{INK}">Why:</b> {S.reason}. {brain.CANCEL_REASONS[S.reason]}'
@@ -188,6 +217,7 @@ if S.view == "home":
                     log("quick_fix", choice=i, reason=S.reason)
                     st.rerun()
         if st.button("Talk to Help", use_container_width=True):
+            S.situation = "cancelled"; S.chat = []
             go("help"); st.rerun()
     else:
         done = S.when - timedelta(days=7) if S.when >= NOW.date() else S.when
@@ -229,15 +259,20 @@ elif S.view == "rebook":
 # ================================================================ HELP: the AI agent
 elif S.view == "help":
     appbar("Help", "Assistant · " + ("AI" if brain.ai_available() else "rules mode"), back=True)
+    sit = S.get("situation", "cancelled")
     if not S.chat:
         S.chat = [{"role": "assistant", "content":
                    f"Sorry your {S.service.lower()} got cancelled. I can tell you why and help you get it done "
-                   "today. What do you need most right now?"}]
+                   "today. What do you need most right now?" if sit == "cancelled" else
+                   f"Sorry your {S.service.lower()} wasn't done right. You can still get it fixed for free. "
+                   "What do you need most right now?"}]
     for m in S.chat:
         with st.chat_message(m["role"], avatar="🧑" if m["role"] == "user" else "✨"):
             st.markdown(m["content"])
     if len(S.chat) == 1:
-        quick = ["Why was it cancelled?", "I still need it done soon", "I was charged a fee", "Support isn't replying"]
+        quick = (["Why was it cancelled?", "I still need it done soon", "I was charged a fee", "Support isn't replying"]
+                 if sit == "cancelled" else
+                 ["What can I get?", "I want a refund", "Something got damaged", "Support isn't replying"])
         cols = st.columns(2)
         for i, q in enumerate(quick):
             if cols[i % 2].button(q, key=f"q{i}", use_container_width=True):
@@ -251,14 +286,22 @@ elif S.view == "help":
         S.chat.append({"role": "user", "content": msg})
         with st.spinner("Thinking..."):
             t0 = time.time()
-            reply, tool, by = brain.agent_reply(S.chat, S.service, S.when, S.slot.strftime("%H:%M"), S.reason)
+            reply, tool, by = brain.agent_reply(S.chat, S.service, S.get("pw_when", S.when) if sit == "poor_work" else S.when,
+                                                S.slot.strftime("%H:%M"),
+                                                S.get("pw_reason", "") if sit == "poor_work" else S.reason, sit)
         S.chat.append({"role": "assistant", "content": reply})
         if tool:
             S.last_tool = tool
         log("agent", turn=len(S.chat) // 2, words=len(msg.split()), tool=tool, by=by,
             ms=int((time.time() - t0) * 1000))
         st.rerun()
-    if len(S.chat) > 1 and not S.get("newbk"):
+    if len(S.chat) > 1 and not S.get("newbk") and sit == "poor_work":
+        if st.button("Accept free redo: tomorrow 10:00 AM", type="primary", use_container_width=True):
+            S.newbk = {"day": (NOW.date() + timedelta(days=1)).strftime("%a, %d %b"), "time": "10:00 AM",
+                       "pro": "Free redo"}
+            log("redo_accept", from_help=True)
+            S.view = "home"; st.rerun()
+    elif len(S.chat) > 1 and not S.get("newbk"):
         best = brain.quick_fixes(S.reason, S.slot, NOW)[0]
         day = "today" if best["date"] == NOW.date() else "tomorrow"
         if st.button(f"Accept quick fix: {day} {best['time']}", type="primary", use_container_width=True):
