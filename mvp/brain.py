@@ -15,7 +15,7 @@ import json
 import os
 import re
 from dataclasses import dataclass, field
-from datetime import date, timedelta
+from datetime import date, datetime, time, timedelta
 
 MAX_REMINDERS_A_MONTH = 3  # one form respondent said 3 a month is the most they'd accept
 
@@ -187,9 +187,9 @@ def steps_for(tool: str, service: str) -> list[str]:
     s = service.lower()
     return {
         "rebook_now": [
-            f"Open the Urban Company app and book {s} again for the earliest slot that works.",
-            "Pick a slot with 2 to 3 hours of buffer before anything else you have planned that day.",
-            "Keep a second time in mind. If this slot also slips, rebook straight away instead of waiting.",
+            "Open the cancelled booking in the Urban Company app, tap Help, and paste the note below to ask why.",
+            f"Book {s} again for the first window above that's free. Leave 2 to 3 hours of buffer.",
+            "If this slot also slips, rebook straight away and say it's the second time in Help.",
         ],
         "fee_refund": [
             "Open the cancelled booking in the Urban Company app and tap Help.",
@@ -223,7 +223,8 @@ def note_for(tool: str, service: str, when: date | None, detail: str) -> str:
     d = (detail or "").strip().rstrip(".")
     extra = f" {d}." if d else ""
     return {
-        "rebook_now": "",
+        "rebook_now": f"Hi, my {service.lower()} booking on {day} was cancelled.{extra} Please tell me why it was "
+                      f"cancelled, and show me the next free slots today or tomorrow. Thank you.",
         "fee_refund": f"Hi, my {service.lower()} booking on {day} was cancelled by the professional, not by me, "
                       f"but I was charged a cancellation fee.{extra} Please reverse the fee. Thank you.",
         "redo": f"Hi, the {service.lower()} on {day} was not completed properly.{extra} Photos attached. "
@@ -234,6 +235,39 @@ def note_for(tool: str, service: str, when: date | None, detail: str) -> str:
                     f"resolution.{extra} Please escalate this and reply with a resolution date. Thank you.",
         "plan_next": "",
     }[tool]
+
+
+# ---------------------------------------------------------------- first 10 minutes after a cancellation
+# What the discovery engine saw in public posts about last-minute cancellations (data/subthemes.json, 37 posts).
+CANCEL_PATTERNS = [("Nobody turned up, no notice", 12), ("Cancelled close to the slot", 11),
+                   ("Kept happening (2+ times)", 11), ("Moved without asking", 3)]
+
+
+def other_slots(slot: time, urgency: str, now: datetime) -> list[tuple[str, str]]:
+    """Three windows to look for in the app, in order. Built only from the customer's own slot time and urgency;
+    we can't see Urban Company's real slots, so these are where to look first, not promises."""
+    def fmt(dt: datetime) -> str:
+        return dt.strftime("%I:%M %p").lstrip("0")
+    base = datetime.combine(now.date(), slot)
+    tomorrow_morning = datetime.combine(now.date() + timedelta(days=1), time(9, 0))
+    out = []
+    if urgency == "today":
+        start = max(now + timedelta(hours=1), base)
+        start = start.replace(minute=0, second=0, microsecond=0) + timedelta(hours=1)
+        if start.hour <= 18:
+            out.append(("Later today", f"from {fmt(start)}"))
+        if start.hour + 2 <= 19:
+            out.append(("Later today, with buffer", f"from {fmt(start + timedelta(hours=2))}"))
+        out.append(("Tomorrow, first slot", f"from {fmt(tomorrow_morning)}"))
+        out.append(("Tomorrow, your usual time", f"{fmt(base)}"))
+    elif urgency == "this week":
+        out += [("Tomorrow, first slot", f"from {fmt(tomorrow_morning)}"),
+                ("Tomorrow, your usual time", fmt(base)),
+                ("Weekend morning", "Sat or Sun from 9 AM")]
+    else:
+        out += [("Same time next week", fmt(base)), ("A weekday morning", "from 9 AM, usually easier to fill"),
+                ("Weekend morning", "Sat or Sun from 9 AM")]
+    return out[:3]
 
 
 # ---------------------------------------------------------------- reminder plan (nothing went wrong)
