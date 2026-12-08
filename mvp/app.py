@@ -150,14 +150,23 @@ if S.view == "home":
         S.service = st.selectbox("Service", SERVICES, index=SERVICES.index(S.get("service", "Home cleaning")))
         S.when = st.date_input("Date", value=S.get("when", NOW.date()), format="DD/MM/YYYY")
         S.slot = st.time_input("Time", value=S.get("slot", datetime.strptime("10:00", "%H:%M").time()), step=1800)
+        rs = list(brain.CANCEL_REASONS)
+        S.reason = st.selectbox("Why the pro cancelled", rs, index=rs.index(S.get("reason", rs[0])))
+    S.setdefault("reason", list(brain.CANCEL_REASONS)[0])
     S.setdefault("service", "Home cleaning"); S.setdefault("when", NOW.date())
     S.setdefault("slot", datetime.strptime("10:00", "%H:%M").time())
     slot_txt = S.slot.strftime("%I:%M %p").lstrip("0")
+    if S.get("newbk"):
+        nb = S.newbk
+        st.markdown(f'<div class="bk" style="border-color:{GREEN}"><span class="st ok">Confirmed · demo</span>'
+                    f'<div class="nm">{S.service}</div><div class="dt">{nb["day"]} · {nb["time"]} · {nb["pro"]}</div>'
+                    f'<div class="msg">Demo only: nothing was sent to Urban Company.</div></div>',
+                    unsafe_allow_html=True)
     if scen != "Booking finished":
         st.markdown(f'<div class="bk"><span class="st red">Cancelled</span><div class="nm">{S.service}</div>'
                     f'<div class="dt">{S.when:%a, %d %b} · {slot_txt}</div>'
-                    f'<div class="msg">Sorry, your professional cancelled this booking.</div></div>',
-                    unsafe_allow_html=True)
+                    f'<div class="msg"><b style="color:{INK}">Why:</b> {S.reason}. {brain.CANCEL_REASONS[S.reason]}'
+                    f'</div></div>', unsafe_allow_html=True)
         a, b = st.columns(2)
         if a.button("Make a new booking", type="primary", use_container_width=True):
             go("rebook"); st.rerun()
@@ -169,8 +178,8 @@ if S.view == "home":
         st.markdown(f'<div class="bk"><span class="st ok">Completed</span><div class="nm">{S.service}</div>'
                     f'<div class="dt">{done:%a, %d %b} · {slot_txt}</div></div>', unsafe_allow_html=True)
         a, b = st.columns(2)
-        a.button("Book again", type="primary", use_container_width=True, disabled=True,
-                 help="Booking happens in the real app. This prototype never books.")
+        if a.button("Book again", type="primary", use_container_width=True):
+            go("rebook"); st.rerun()
         if b.button("Remind me when due", use_container_width=True):
             go("remind"); st.rerun()
     st.markdown('<div class="small" style="margin-top:18px">This prototype never books, never messages Urban '
@@ -179,28 +188,39 @@ if S.view == "home":
 
 # ================================================================ NEW BOOKING: where to look (nothing is booked)
 elif S.view == "rebook":
-    appbar("Make a new booking", S.service, back=True)
-    st.markdown("**Slots to try first**")
-    for i, (a, b) in enumerate(brain.other_slots(S.slot, "today", NOW)):
-        if st.button(f"{a} · {b}", key=f"slot{i}", use_container_width=True):
-            log("slot_pick", slot=a)
-            S.picked = a
-    if S.get("picked"):
-        st.success(f"In the real app this would open {S.picked}. This prototype doesn't book anything.")
-    st.caption("Built from your booked time. We can't see Urban Company's real slots.")
+    appbar("Make a new booking", "Same service, address and price", back=True)
+    st.markdown(f'<div class="bk"><div class="nm">{S.service}</div><div class="dt">Your saved address · same price '
+                f'as before</div></div>', unsafe_allow_html=True)
+    days = {"Today": NOW.date(), "Tomorrow": NOW.date() + timedelta(days=1),
+            (NOW.date() + timedelta(days=2)).strftime("%a %d"): NOW.date() + timedelta(days=2)}
+    day = st.segmented_control("Day", list(days), default="Today", key="bk_day")
+    d = days.get(day or "Today")
+    start = max(NOW.hour + 2, 8) if d == NOW.date() else 8
+    times = [f"{h % 12 or 12}:00 {'AM' if h < 12 else 'PM'}" for h in range(start, 20, 2)]
+    if not times:
+        st.caption("No more slots today. Try tomorrow.")
+    else:
+        t = st.segmented_control("Time", times, default=times[0], key=f"bk_t_{day}")
+        pro = st.radio("Professional", ["Any top-rated pro (fastest)", "Same pro, if free"], key="bk_pro")
+        if st.button("Confirm booking", type="primary", use_container_width=True):
+            S.newbk = {"day": d.strftime("%a, %d %b"), "time": t or times[0], "pro": pro.split(" (")[0]}
+            log("rebook_demo", day=day, time=t, pro=pro)
+            S.view = "home"
+            st.rerun()
+    st.caption("Demo booking: nothing is sent to Urban Company. In the real app this would be a normal booking.")
 
 # ================================================================ HELP: the AI agent
 elif S.view == "help":
     appbar("Help", "Assistant · " + ("AI" if brain.ai_available() else "rules mode"), back=True)
     if not S.chat:
         S.chat = [{"role": "assistant", "content":
-                   f"Sorry your {S.service.lower()} got cancelled. Only Urban Company can see why, but I can help "
-                   "you get it done. What do you need most right now?"}]
+                   f"Sorry your {S.service.lower()} got cancelled. I can tell you why and help you get it done "
+                   "today. What do you need most right now?"}]
     for m in S.chat:
         with st.chat_message(m["role"], avatar="🧑" if m["role"] == "user" else "✨"):
             st.markdown(m["content"])
     if len(S.chat) == 1:
-        quick = ["I still need it done soon", "I was charged a fee", "Support isn't replying", "Find out why"]
+        quick = ["Why was it cancelled?", "I still need it done soon", "I was charged a fee", "Support isn't replying"]
         cols = st.columns(2)
         for i, q in enumerate(quick):
             if cols[i % 2].button(q, key=f"q{i}", use_container_width=True):
@@ -214,7 +234,7 @@ elif S.view == "help":
         S.chat.append({"role": "user", "content": msg})
         with st.spinner("Thinking..."):
             t0 = time.time()
-            reply, tool, by = brain.agent_reply(S.chat, S.service, S.when, S.slot.strftime("%H:%M"))
+            reply, tool, by = brain.agent_reply(S.chat, S.service, S.when, S.slot.strftime("%H:%M"), S.reason)
         S.chat.append({"role": "assistant", "content": reply})
         if tool:
             S.last_tool = tool

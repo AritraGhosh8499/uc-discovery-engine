@@ -356,7 +356,7 @@ def gcal_link(plan: Plan, service: str) -> str:
 # ---------------------------------------------------------------- Help agent (chat after a cancellation)
 AGENT_SYSTEM = f"""You are the Help assistant shown when a customer's Urban Company booking was cancelled.
 Goal: get their job done, without starting over. Be warm and brief (max 90 words), plain English, no markdown headers.
-You cannot see their booking, the reason, slots, or their account. Never say you booked, messaged or refunded anything.
+You only know the booking details and reason given below; you cannot see slots or their account. Never say you booked, messaged or refunded anything.
 Never offer discounts, coupons, memberships, or contacting the pro outside the app.
 Pick ONE next step from this toolbox when you know enough (key in "tool"): {json.dumps(TOOLS)}
 Rules: need it soon -> rebook_now first; mentions a fee/charge -> fee_refund (as main step if no rush, else as the 2nd
@@ -378,8 +378,27 @@ def _urgency_from(text: str) -> str:
     return "no rush"
 
 
-def agent_rules(user_texts: list[str], service: str, when: date | None) -> tuple[str, str | None]:
+CANCEL_REASONS = {
+    "Previous job ran over time": "Their earlier job overran, so they couldn't reach you on time. It's about scheduling, "
+                                  "not you. Another pro or a later slot today usually works.",
+    "Professional fell ill": "Your pro is unwell. They can't come today, so a different pro is the quickest fix.",
+    "Vehicle broke down on the way": "Your pro was on the way but their vehicle broke down. A later slot or another pro "
+                                     "nearby is the quickest fix.",
+    "No professional free in your area": "Every pro near you got booked up. Try a less busy time, like early morning "
+                                         "or tomorrow.",
+    "Reason not given": "The pro didn't give a reason. You can ask Urban Company Help, and I'll write the note for you.",
+}
+
+
+def agent_rules(user_texts: list[str], service: str, when: date | None, reason: str = "") -> tuple[str, str | None]:
     text = " ".join(user_texts)
+    last = (user_texts[-1] if user_texts else "").lower()
+    if re.search(r"\bwhy\b|reason|what happened", last) and reason:
+        out = (f"**Why:** {reason}. {CANCEL_REASONS.get(reason, '')}\n\nThe fastest fix is to tap **Make a new "
+               f"booking**. Your service, address and price are already filled in, so you just pick a time.")
+        if reason == "Reason not given":
+            out += f"\n\nPaste this in UC's Help chat:\n```\n{note_for('rebook_now', service, when, '')}\n```"
+        return out, "rebook_now"
     issue = rules_issue(text, "cancelled")
     tool, also, _ = tool_for(issue, _urgency_from(text), text)
     steps = "\n".join(f"{i}. {s}" for i, s in enumerate(steps_for(tool, service), 1))
@@ -392,14 +411,17 @@ def agent_rules(user_texts: list[str], service: str, when: date | None) -> tuple
     return out, tool
 
 
-def agent_reply(history: list[dict], service: str, when: date | None, slot: str) -> tuple[str, str | None, str]:
+def agent_reply(history: list[dict], service: str, when: date | None, slot: str,
+                reason: str = "") -> tuple[str, str | None, str]:
     """history = [{"role": "user"|"assistant", "content": str}]. Returns (reply, tool or None, picked_by)."""
     users = [m["content"] for m in history if m["role"] == "user"]
     if ai_available():
         try:
             from openai import OpenAI
             c = OpenAI(base_url="https://api.groq.com/openai/v1", api_key=_groq_key(), max_retries=1, timeout=20)
-            ctx = f"Booking: {service} on {when:%a %d %b} at {slot}, cancelled. Today is {date.today():%a %d %b}."
+            ctx = (f"Booking: {service} on {when:%a %d %b} at {slot}, cancelled. Reason the professional gave: {reason}. "
+                   f"Today is {date.today():%a %d %b}. If they ask why, explain the reason plainly first. The app has a "
+                   f"'Make a new booking' button with service, address and price already filled in; point to it.")
             msgs = [{"role": "system", "content": AGENT_SYSTEM + "\n" + ctx}] + history[-10:]
             r = c.chat.completions.create(model=MODEL, temperature=0.2, max_tokens=900, messages=msgs,
                                           response_format={"type": "json_object"},
@@ -408,7 +430,7 @@ def agent_reply(history: list[dict], service: str, when: date | None, slot: str)
             tool = out.get("tool") if out.get("tool") in TOOLS else None
             return str(out.get("reply", "")).strip(), tool, f"AI (Groq {MODEL})"
         except Exception as e:  # noqa: BLE001
-            reply, tool = agent_rules(users, service, when)
+            reply, tool = agent_rules(users, service, when, reason)
             return reply, tool, f"Rules (AI unavailable: {type(e).__name__})"
-    reply, tool = agent_rules(users, service, when)
+    reply, tool = agent_rules(users, service, when, reason)
     return reply, tool, "Rules"
