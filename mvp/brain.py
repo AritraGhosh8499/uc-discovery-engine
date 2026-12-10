@@ -403,6 +403,17 @@ def agent_rules(user_texts: list[str], service: str, when: date | None, reason: 
                 situation: str = "cancelled") -> tuple[str, str | None]:
     text = " ".join(user_texts)
     last = (user_texts[-1] if user_texts else "").lower()
+    if situation == "support":
+        note = (f"Hi, my request about the {service.lower()} booking has been open for 5 days with only bot replies. "
+                f"Issue: {user_texts[-1] if user_texts else 'refund pending'}. Please have a person reply with a "
+                f"resolution date. Thank you.")
+        steps = "\n".join(f"{i}. {x}" for i, x in enumerate([
+            "Tap **Talk to a human instead** below. Your case is already written, so you won't repeat yourself.",
+            "If no person replies in 48 hours, file it free with the National Consumer Helpline (1915 or "
+            "consumerhelpline.gov.in). Urban Company is listed there.",
+            "Keep screenshots of the bot replies and dates."], 1))
+        return (f"You've waited long enough, so let's **get a person on it**.\n\n{steps}\n\nYour case note:\n```\n"
+                f"{note}\n```", "escalate")
     if situation == "poor_work":
         if re.search(r"damag|broke|missing|stole|scratch|burn", last):
             tool = "damage_claim"
@@ -445,7 +456,10 @@ def agent_reply(history: list[dict], service: str, when: date | None, slot: str,
         try:
             from openai import OpenAI
             c = OpenAI(base_url="https://api.groq.com/openai/v1", api_key=_groq_key(), max_retries=1, timeout=20)
-            ctx = (f"Booking: {service} on {when:%a %d %b} at {slot}, finished but the work was poor or unfinished "
+            ctx = (f"A help request about {service} has been open 5 days with only bot replies. The app has a "
+                   f"'Talk to a human' button that hands their written case to a person; point to it. "
+                   f"National Consumer Helpline 1915 after 48h with no reply.") if situation == "support" else (
+                   f"Booking: {service} on {when:%a %d %b} at {slot}, finished but the work was poor or unfinished "
                    f"({reason}). A free redo slot is ready with an 'Accept' button; poor work must be raised within 3 "
                    f"days with photos. Today is {date.today():%a %d %b}.") if situation == "poor_work" else (
                    f"Booking: {service} on {when:%a %d %b} at {slot}, cancelled. Reason the professional gave: {reason}. "
