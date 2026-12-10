@@ -168,6 +168,19 @@ def slot_picker(key: str, first: dict | None = None) -> dict | None:
     return {"date": d, "time": t}
 
 
+def keep(*keys):
+    """Streamlit forgets a widget's value when its screen is left. Restore it from a saved copy."""
+    for k in keys:
+        if k not in S and f"_keep_{k}" in S:
+            S[k] = S[f"_keep_{k}"]
+
+
+def save(*keys):
+    for k in keys:
+        if k in S:
+            S[f"_keep_{k}"] = S[k]
+
+
 def ask_confirm(bk: dict):
     S.pending_bk = bk
     S.back_to = S.view
@@ -221,7 +234,8 @@ if S.view == "start":
                 S.scen_keep = name
                 S.setdefault("done_by", {}).pop(name, None)
                 S.notif_open = True
-                for k in ("r_work", "r_pro"):
+                for k in [k for k in list(S.keys()) if str(k).startswith(("r_work", "r_pro", "iss_", "pw_",
+                                                                             "_keep_"))]:
                     S.pop(k, None)
                 go("home"); st.rerun()
     with st.expander("Demo settings (optional)"):
@@ -253,6 +267,8 @@ elif S.view == "home":
         st.markdown(f'<div class="bk"><span class="st ok">Job finished</span><div class="nm">{S.service}</div>'
                     f'<div class="dt">Today · {slot_txt} · Free fix window open till '
                     f'{done + timedelta(days=3):%a %d %b}</div></div>', unsafe_allow_html=True)
+        pw_keys = ("r_work", "r_pro", f"iss_{S.service}", "iss_other", "pw_fix", "pw_pro")
+        keep(*pw_keys)
         st.markdown("**Rate the work**")
         r_work = st.feedback("stars", key="r_work")
         st.markdown("**Rate the professional**")
@@ -292,10 +308,12 @@ elif S.view == "home":
                                 f'surprise charges on the day.</div></div>', unsafe_allow_html=True)
                     pick = slot_picker("pw", {"date": NOW.date() + timedelta(days=1), "time": "10:00 AM"})
                     if pick and st.button("Continue", type="primary", use_container_width=True, key="pw_go"):
+                        save(*pw_keys)
                         ask_confirm({**pick, "kind": "redo", "pro": pro.split(" (")[0], "what": fix,
                                      "price": "₹0 extra, price locked"})
                 if st.button("Talk to a human agent", use_container_width=True, key="pw_human"):
-                    go("human"); st.rerun()
+                    save(*pw_keys); go("human"); st.rerun()
+        save(*pw_keys)
     elif scen != "All good":
         S.situation = "cancelled"
         if not S.done_by.get("Cancelled") and S.get("notif_open", True):
@@ -317,7 +335,7 @@ elif S.view == "home":
                     f'<div class="dt">{done:%a, %d %b} · {slot_txt}</div></div>', unsafe_allow_html=True)
         a, b = st.columns(2)
         if a.button("Book again", type="primary", use_container_width=True):
-            go("rebook"); st.rerun()
+            go("rebook_later"); st.rerun()
         if b.button("Remind me when due", use_container_width=True):
             go("remind"); st.rerun()
     st.markdown('<div class="small" style="margin-top:18px">This prototype never books, never messages Urban '
