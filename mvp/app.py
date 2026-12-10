@@ -90,6 +90,7 @@ st.markdown(f"""<style>
 div[data-testid="stSegmentedControl"] button {{ font-size:13px; }}
 .st-key-back_rebook button, .st-key-back_help button, .st-key-back_remind button {{ border:0; padding:0 6px;
   min-height:32px; font-size:20px; }}
+[class*="st-key-sc_"] {{ border:1px solid {LINE}; border-radius:16px; padding:14px 14px 4px; margin-bottom:10px; }}
 .st-key-notif {{ background:#111; color:#fff; border-radius:18px; padding:14px 14px 10px; margin:0 0 14px;
   box-shadow:0 12px 30px rgba(0,0,0,.25); }}
 .st-key-notif .nt-h {{ font-weight:700; font-size:15px; color:#fff; }}
@@ -107,7 +108,7 @@ IST = timezone(timedelta(hours=5, minutes=30))
 NOW = datetime.now(IST).replace(tzinfo=None)
 S = st.session_state
 S.setdefault("sid", uuid.uuid4().hex[:8])
-S.setdefault("view", "home")       # home | rebook | help | remind
+S.setdefault("view", "start")      # start | home | rebook_today | rebook_later | confirm | human | help | remind
 S.setdefault("chat", [])
 
 
@@ -140,7 +141,7 @@ def appbar(title: str, sub: str, back: bool):
     c1, c2 = st.columns([1.6, 8.4], vertical_alignment="center")
     if back:
         if c1.button("←", key=f"back_{S.view}"):
-            S.view = "home"
+            S.view = "start" if S.view == "home" else "home"
             st.rerun()
     c2.markdown(f'<div class="t" style="font-weight:700;font-size:17px">{title}</div>'
                 f'<div class="small">{sub}</div>', unsafe_allow_html=True)
@@ -197,20 +198,46 @@ def cancel_notice():
 SERVICES = ["Home cleaning", "Salon at home", "AC or appliance repair", "Plumbing or electrical", "Pest control"]
 
 # ================================================================ HOME: the booking screen
-if S.view == "home":
-    appbar("My bookings", "Prototype · not the real Urban Company app", back=False)
-    scen = st.segmented_control("Try a scenario", ["Cancelled", "Poor work", "All good"],
-                                default=S.get("scen_keep", "Cancelled"), label_visibility="collapsed")
-    S.scen_keep = scen or "Cancelled"
-    with st.expander("Change demo booking"):
-        S.service = st.selectbox("Service", SERVICES, index=SERVICES.index(S.get("service", "Home cleaning")))
-        S.when = st.date_input("Date", value=S.get("when", NOW.date()), format="DD/MM/YYYY")
-        S.slot = st.time_input("Time", value=S.get("slot", datetime.strptime("10:00", "%H:%M").time()), step=1800)
+S.setdefault("reason", list(brain.CANCEL_REASONS)[0])
+S.setdefault("service", "Home cleaning"); S.setdefault("when", NOW.date())
+S.setdefault("slot", datetime.strptime("10:00", "%H:%M").time())
+
+# ================================================================ START: pick a situation to try (outside the app)
+if S.view == "start":
+    st.markdown('<div class="status"><span>9:41</span><span>●●● ▴ ▮</span></div>', unsafe_allow_html=True)
+    st.markdown('<div class="eyebrow" style="margin-top:10px">Prototype · Next-booking helper</div>'
+                '<div class="lead">Pick a situation to try</div>'
+                '<div class="sub">Each one opens the app at the moment it happens.</div>', unsafe_allow_html=True)
+    SCENES = [("Cancelled", "The pro cancels at the last minute", "Rebook today or another date, with the reason shown"),
+              ("Poor work", "The job is finished but not done right", "Rate it, say what went wrong, get a free fix"),
+              ("All good", "The job went fine", "Set a reminder for when it's due again")]
+    for name, title, sub in SCENES:
+        with st.container(key=f"sc_{name.replace(' ', '_')}"):
+            st.markdown(f'<div class="nm" style="font-weight:700;font-size:16px">{title}</div>'
+                        f'<div class="dt" style="color:{MUTED};font-size:13px;margin-bottom:6px">{sub}</div>',
+                        unsafe_allow_html=True)
+            if st.button("Try this", key=f"go_{name}", use_container_width=True,
+                         type="primary" if name == "Cancelled" else "secondary"):
+                S.scen_keep = name
+                S.setdefault("done_by", {}).pop(name, None)
+                S.notif_open = True
+                for k in ("r_work", "r_pro"):
+                    S.pop(k, None)
+                go("home"); st.rerun()
+    with st.expander("Demo settings (optional)"):
+        S.service = st.selectbox("Service", SERVICES, index=SERVICES.index(S.service))
+        S.when = st.date_input("Booking date", value=S.when, format="DD/MM/YYYY")
+        S.slot = st.time_input("Booking time", value=S.slot, step=1800)
         rs = list(brain.CANCEL_REASONS)
-        S.reason = st.selectbox("Why the pro cancelled", rs, index=rs.index(S.get("reason", rs[0])))
-    S.setdefault("reason", list(brain.CANCEL_REASONS)[0])
-    S.setdefault("service", "Home cleaning"); S.setdefault("when", NOW.date())
-    S.setdefault("slot", datetime.strptime("10:00", "%H:%M").time())
+        S.reason = st.selectbox("Reason the pro picks when cancelling", rs, index=rs.index(S.reason))
+    st.markdown('<div class="small" style="margin-top:14px">This prototype never books, never messages Urban '
+                'Company or a professional, and never touches your account. Not built or endorsed by Urban '
+                'Company.</div>', unsafe_allow_html=True)
+
+# ================================================================ HOME: the booking screen inside the app
+elif S.view == "home":
+    appbar("My bookings", "Demo app · prototype", back=True)
+    scen = S.get("scen_keep", "Cancelled")
     slot_txt = S.slot.strftime("%I:%M %p").lstrip("0")
     S.setdefault("done_by", {})
     if S.done_by.get(S.scen_keep):
