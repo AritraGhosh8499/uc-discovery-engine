@@ -101,7 +101,13 @@ div[data-testid="stSegmentedControl"] button {{ font-size:13px; }}
 .st-key-notif .stButton>button[kind="secondary"] {{ background:transparent; color:#fff; border-color:#555; }}
 pre, pre code {{ white-space:pre-wrap !important; word-break:break-word; font-size:12.5px !important; }}
 [data-testid="stForm"] {{ position:sticky; bottom:0; background:#fff; padding:8px 0 4px; z-index:4; }}
-[data-testid="stHorizontalBlock"] {{ flex-wrap:nowrap !important; }}
+[data-testid="stHorizontalBlock"] {{ flex-wrap:nowrap !important; gap:10px !important; }}
+[data-testid="stHorizontalBlock"] > [data-testid="stColumn"], [data-testid="stHorizontalBlock"] > div {{
+  min-width:0 !important; }}
+html, body, .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {{ overflow-x:hidden !important; max-width:100vw; }}
+@media (max-width:640px) {{ .block-container {{ padding:0 14px 28px !important; }}
+  .appbar, .status {{ margin-left:-14px; margin-right:-14px; }}
+  .lead {{ font-size:22px; }} }}
 </style>""", unsafe_allow_html=True)
 
 IST = timezone(timedelta(hours=5, minutes=30))
