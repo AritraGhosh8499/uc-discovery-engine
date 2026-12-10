@@ -9,6 +9,7 @@ Run: streamlit run mvp/app.py
 from __future__ import annotations
 
 import json
+import re
 import os
 import sys
 import time
@@ -89,6 +90,14 @@ st.markdown(f"""<style>
 div[data-testid="stSegmentedControl"] button {{ font-size:13px; }}
 .st-key-back_rebook button, .st-key-back_help button, .st-key-back_remind button {{ border:0; padding:0 6px;
   min-height:32px; font-size:20px; }}
+.st-key-notif {{ background:#111; color:#fff; border-radius:18px; padding:14px 14px 10px; margin:0 0 14px;
+  box-shadow:0 12px 30px rgba(0,0,0,.25); }}
+.st-key-notif .nt-h {{ font-weight:700; font-size:15px; color:#fff; }}
+.st-key-notif .nt-b {{ font-size:13px; color:#ddd; margin:6px 0; line-height:1.45; }}
+.st-key-notif .nt-b b {{ color:#fff; }}
+.st-key-notif .nt-s {{ font-size:11px; color:#aaa; margin-bottom:6px; }}
+.st-key-notif .stButton>button[kind="primary"] {{ background:#fff; color:#111; border-color:#fff; }}
+.st-key-notif .stButton>button[kind="secondary"] {{ background:transparent; color:#fff; border-color:#555; }}
 pre, pre code {{ white-space:pre-wrap !important; word-break:break-word; font-size:12.5px !important; }}
 [data-testid="stForm"] {{ position:sticky; bottom:0; background:#fff; padding:8px 0 4px; z-index:4; }}
 [data-testid="stHorizontalBlock"] {{ flex-wrap:nowrap !important; }}
@@ -165,13 +174,32 @@ def ask_confirm(bk: dict):
     log("confirm_open", kind=bk.get("kind"))
     st.rerun()
 
+PRO_TYPES = ["Fastest available pro", "Top-rated pro (4.8★+)", "Experienced pro (500+ jobs)"]
+
+
+def cancel_notice():
+    """In-app notification shown over the booking the moment the pro cancels."""
+    with st.container(key="notif"):
+        st.markdown(f'<div class="nt-h">🔔 Your professional cancelled</div>'
+                    f'<div class="nt-b">{S.service}, {S.when:%a %d %b} · {S.slot.strftime("%I:%M %p").lstrip("0")}'
+                    f'<br><b>Reason:</b> {S.reason}. {brain.CANCEL_REASONS[S.reason]}</div>'
+                    f'<div class="nt-s">Pros must choose a reason before they can cancel.</div>',
+                    unsafe_allow_html=True)
+        if st.button("Rebook immediately (today)", type="primary", use_container_width=True, key="nt_now"):
+            S.notif_open = False; go("rebook_today"); st.rerun()
+        if st.button("Rebook for another date", use_container_width=True, key="nt_later"):
+            S.notif_open = False; go("rebook_later"); st.rerun()
+        if st.button("Not now", use_container_width=True, key="nt_x"):
+            S.notif_open = False; log("notice_dismissed"); st.rerun()
+
+
 # ---------------------------------------------------------------- demo details (what the customer would have)
 SERVICES = ["Home cleaning", "Salon at home", "AC or appliance repair", "Plumbing or electrical", "Pest control"]
 
 # ================================================================ HOME: the booking screen
 if S.view == "home":
     appbar("My bookings", "Prototype · not the real Urban Company app", back=False)
-    scen = st.segmented_control("Try a scenario", ["Cancelled", "Support", "Poor work", "All good"],
+    scen = st.segmented_control("Try a scenario", ["Cancelled", "Poor work", "All good"],
                                 default=S.get("scen_keep", "Cancelled"), label_visibility="collapsed")
     S.scen_keep = scen or "Cancelled"
     with st.expander("Change demo booking"):
@@ -192,67 +220,69 @@ if S.view == "home":
                     f'<div class="msg">Demo only: nothing was sent to Urban Company.</div></div>',
                     unsafe_allow_html=True)
     if scen == "Poor work":
-        done = NOW.date() - timedelta(days=1)
+        done = NOW.date()
         S.pw_when = done
-        st.markdown(f'<div class="bk"><span class="st ok">Completed</span><div class="nm">{S.service}</div>'
-                    f'<div class="dt">{done:%a, %d %b} · {slot_txt} · You rated it ★★☆☆☆</div>'
-                    f'<div class="msg"><b style="color:{INK}">Something not right?</b> You can get a free redo until '
-                    f'{done + timedelta(days=3):%a %d %b}.</div></div>', unsafe_allow_html=True)
-        areas = st.pills("What wasn't done right?", brain.AREAS.get(S.service, ["Part of the job"]),
-                         selection_mode="multi", key=f"areas_{S.service}")
-        st.file_uploader("Add photos (optional, they stay on your phone in this demo)", type=["jpg", "jpeg", "png"],
-                         accept_multiple_files=True, key="photos")
-        if areas and not S.done_by.get("Poor work"):
-            S.pw_reason = ", ".join(areas) + " not done properly"
-            fix = st.radio("What should happen?", ["Finish only the parts that were missed", "Redo the whole job"],
-                           key="pw_fix")
-            pro = st.radio("Who comes?", ["An experienced pro (4.8★, 500+ jobs)", "The same pro"], key="pw_pro")
-            st.markdown(f'<div class="bk" style="border:1.5px solid {GREEN}"><span class="st ok">Extra charge: ₹0</span>'
-                        f'<div class="dt" style="margin-top:6px">Price is locked. No surprise charges on the day. '
-                        f'If the pro asks for more, don\'t pay; tap Help.</div></div>', unsafe_allow_html=True)
-            st.markdown("**Pick a time for the visit**")
-            pick = slot_picker("pw", {"date": NOW.date() + timedelta(days=1), "time": "10:00 AM"})
-            if pick and st.button("Continue", type="primary", use_container_width=True, key="pw_go"):
-                ask_confirm({**pick, "kind": "redo", "pro": pro.split(" (")[0],
-                             "what": fix, "price": "₹0 extra, price locked"})
-        if st.button("Talk to Help", use_container_width=True, key="help_pw"):
-            S.situation = "poor_work"; S.chat = []
-            if not areas:
-                S.pw_reason = "work not done properly"
-            go("help"); st.rerun()
-    elif scen == "Support":
-        S.situation = "support"
-        st.markdown(f'<div class="bk"><span class="st red">Help request open · 5 days</span>'
-                    f'<div class="nm">Refund for {S.service.lower()}</div>'
-                    f'<div class="dt">{S.when - timedelta(days=5):%a, %d %b} · 3 bot replies, no answer</div>'
-                    f'<div class="msg">Most asked in public posts: let me reach a human by call or chat.</div></div>',
-                    unsafe_allow_html=True)
-        if st.button("Talk to a human", type="primary", use_container_width=True, key="sup_h"):
-            go("human"); st.rerun()
-        if st.button("Ask the assistant first", use_container_width=True, key="sup_a"):
-            S.chat = []; go("help"); st.rerun()
+        S.situation = "poor_work"
+        st.markdown(f'<div class="bk"><span class="st ok">Job finished</span><div class="nm">{S.service}</div>'
+                    f'<div class="dt">Today · {slot_txt} · Free fix window open till '
+                    f'{done + timedelta(days=3):%a %d %b}</div></div>', unsafe_allow_html=True)
+        st.markdown("**Rate the work**")
+        r_work = st.feedback("stars", key="r_work")
+        st.markdown("**Rate the professional**")
+        r_pro = st.feedback("stars", key="r_pro")
+        low = (r_work is not None and r_work <= 2) or (r_pro is not None and r_pro <= 2)
+        if r_work is not None and r_pro is not None and not low:
+            st.success("Thanks for rating. Glad it went well.")
+        elif low:
+            issues = brain.AREAS.get(S.service, []) + ["Left unfinished", "Pro was rushed or rude",
+                                                       "Asked for extra money", "Something got damaged", "Other"]
+            st.markdown("**What went wrong?**")
+            picked = st.pills("What went wrong?", issues, selection_mode="multi", key=f"iss_{S.service}",
+                              label_visibility="collapsed") or []
+            other = st.text_input("Tell us in your words", key="iss_other",
+                                  placeholder="e.g. the stove top is still greasy") if "Other" in picked else ""
+            if picked:
+                S.pw_reason = ", ".join([x for x in picked if x != "Other"] + ([other] if other else [])) or "other"
+                text = " ".join(picked) + " " + (other or "")
+                pick_ai = brain.pick_step(text, "poor_work", "this week", S.service)
+                if other:
+                    who = "AI" if pick_ai.picked_by.startswith("AI") else "We"
+                    st.caption(f"{who} read your words as: {brain.ISSUES[pick_ai.issue].lower()}.")
+                if pick_ai.tool == "damage_claim":
+                    st.markdown(f'<div class="flag">Damage is handled as a claim, with photos, by a person. '
+                                f'Tap Talk to a human agent below.</div>', unsafe_allow_html=True)
+                if "Asked for extra money" in picked or re.search(r"extra|charge|money|₹|\brs\b|\d{3,}", other.lower()):
+                    st.markdown(f'<div class="flag">You never owe more than the price you booked. Tell the agent '
+                                f'below, and don\'t pay extra on the day.</div>', unsafe_allow_html=True)
+                if not S.done_by.get("Poor work"):
+                    st.markdown("**Get it fixed, free**")
+                    fix = st.radio("What should happen?", ["Finish only what was missed", "Redo the whole job"],
+                                   key="pw_fix")
+                    pro = st.radio("Who comes?", ["An experienced pro (4.8★, 500+ jobs)", "The same pro"],
+                                   key="pw_pro")
+                    st.markdown(f'<div class="bk" style="border:1.5px solid {GREEN}"><span class="st ok">Extra '
+                                f'charge: ₹0</span><div class="dt" style="margin-top:6px">Price is locked. No '
+                                f'surprise charges on the day.</div></div>', unsafe_allow_html=True)
+                    pick = slot_picker("pw", {"date": NOW.date() + timedelta(days=1), "time": "10:00 AM"})
+                    if pick and st.button("Continue", type="primary", use_container_width=True, key="pw_go"):
+                        ask_confirm({**pick, "kind": "redo", "pro": pro.split(" (")[0], "what": fix,
+                                     "price": "₹0 extra, price locked"})
+                if st.button("Talk to a human agent", use_container_width=True, key="pw_human"):
+                    go("human"); st.rerun()
     elif scen != "All good":
         S.situation = "cancelled"
-        st.markdown(f'<div class="bk"><span class="st red">Cancelled</span><div class="nm">{S.service}</div>'
-                    f'<div class="dt">{S.when:%a, %d %b} · {slot_txt}</div>'
-                    f'<div class="msg"><b style="color:{INK}">Why:</b> {S.reason}. {brain.CANCEL_REASONS[S.reason]}'
-                    f'</div></div>', unsafe_allow_html=True)
-        if not S.done_by.get("Cancelled"):
-            best = brain.quick_fixes(S.reason, S.slot, NOW)[0]
-            bday = "Today" if best["date"] == NOW.date() else "Tomorrow"
-            st.markdown(f'<div class="bk" style="border:1.5px solid {INK}"><span class="st ok">Fastest new slot</span>'
-                        f'<div class="nm">{bday}, {best["time"]}</div><div class="dt">{best["pro"]} · {best["why"]}'
-                        f'</div><div class="msg">Same service, address and price. Picked for you below; change it if '
-                        f'you like.</div></div>', unsafe_allow_html=True)
-            st.markdown("**Choose a new slot**")
-            pick = slot_picker("cx", best)
-            pro = st.radio("Professional", [best["pro"], "Any top-rated pro"] if best["pro"] != "Any top-rated pro"
-                           else ["Any top-rated pro", "Same pro, if free"], key="cx_pro")
-            if pick and st.button("Continue", type="primary", use_container_width=True, key="cx_go"):
-                ask_confirm({**pick, "kind": "rebook", "pro": pro, "price": "Same price as before"})
-        if st.button("Talk to Help", use_container_width=True):
-            S.situation = "cancelled"; S.chat = []
-            go("help"); st.rerun()
+        if not S.done_by.get("Cancelled") and S.get("notif_open", True):
+            cancel_notice()
+        st.markdown(f'<div class="bk"><span class="st red">Cancelled by the professional</span>'
+                    f'<div class="nm">{S.service}</div><div class="dt">{S.when:%a, %d %b} · {slot_txt}</div>'
+                    f'<div class="msg"><b style="color:{INK}">Reason given by the pro:</b> {S.reason}. '
+                    f'{brain.CANCEL_REASONS[S.reason]}</div></div>', unsafe_allow_html=True)
+        if not S.done_by.get("Cancelled") and not S.get("notif_open", True):
+            a, b = st.columns(2)
+            if a.button("Rebook today", type="primary", use_container_width=True, key="cx_now"):
+                go("rebook_today"); st.rerun()
+            if b.button("Another date", use_container_width=True, key="cx_later"):
+                go("rebook_later"); st.rerun()
     else:
         done = S.when - timedelta(days=7) if S.when >= NOW.date() else S.when
         S.done = done
@@ -290,6 +320,36 @@ elif S.view == "rebook":
             S.view = "home"
             st.rerun()
     st.caption("Demo booking: nothing is sent to Urban Company. In the real app this would be a normal booking.")
+
+# ================================================================ REBOOK TODAY / ANOTHER DATE
+elif S.view in ("rebook_today", "rebook_later"):
+    today_only = S.view == "rebook_today"
+    appbar("Rebook today" if today_only else "Rebook for another date", "Same service, address and price", back=True)
+    if today_only:
+        start = max(NOW.hour + 1, 8)
+        times = [f"{h % 12 or 12}:00 {'AM' if h < 12 else 'PM'}" for h in range(start, 21)]
+        if not times:
+            st.info("No slots left today. Try another date.")
+            pick = None
+        else:
+            st.markdown(f"**Slots left today, {NOW:%a %d %b}**")
+            t = st.pills("Time", times, default=times[0], key="rt_t", label_visibility="collapsed") or times[0]
+            pick = {"date": NOW.date(), "time": t}
+    else:
+        days = [NOW.date() + timedelta(days=i) for i in range(1, 8)]
+        labs = [d.strftime("%a %d %b") for d in days]
+        st.markdown("**Date**")
+        lab = st.pills("Date", labs, default=labs[0], key="rl_d", label_visibility="collapsed") or labs[0]
+        d = days[labs.index(lab)]
+        times = [f"{h % 12 or 12}:00 {'AM' if h < 12 else 'PM'}" for h in range(8, 20, 2)]
+        st.markdown("**Time**")
+        t = st.pills("Time", times, default=times[1], key=f"rl_t_{lab}", label_visibility="collapsed") or times[1]
+        pick = {"date": d, "time": t}
+    opts = PRO_TYPES + (["Same pro, later today"] if today_only and S.reason == "Previous job ran over time" else [])
+    st.markdown("**What kind of professional?**")
+    pro = st.radio("Professional", opts, key=f"pt_{S.view}", label_visibility="collapsed")
+    if pick and st.button("Book this slot", type="primary", use_container_width=True):
+        ask_confirm({**pick, "kind": "rebook", "pro": pro, "price": "Same price as before"})
 
 # ================================================================ CONFIRM: nothing is booked without this
 elif S.view == "confirm":
