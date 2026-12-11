@@ -127,9 +127,16 @@ def log(event: str, **data):
         url = ""
     try:
         if url:
+            import threading
             import urllib.request
-            urllib.request.urlopen(urllib.request.Request(url, data=json.dumps(row).encode(), method="POST",
-                                   headers={"Content-Type": "application/json"}), timeout=5)
+
+            def _send():  # in the background, so a slow sheet never slows the app
+                try:
+                    urllib.request.urlopen(urllib.request.Request(url, data=json.dumps(row).encode(), method="POST",
+                                           headers={"Content-Type": "application/json"}), timeout=10)
+                except Exception:  # noqa: BLE001
+                    pass
+            threading.Thread(target=_send, daemon=True).start()
         else:
             with open(os.path.join(os.path.dirname(__file__), "test_log.jsonl"), "a", encoding="utf-8") as f:
                 f.write(json.dumps(row) + "\n")
@@ -139,7 +146,7 @@ def log(event: str, **data):
 
 def go(view: str):
     S.view = view
-    log("open", view=view)
+    log("open", view=view, scenario=S.get("scen_keep", ""))
 
 
 def appbar(title: str, sub: str, back: bool):
@@ -191,7 +198,7 @@ def ask_confirm(bk: dict):
     S.pending_bk = bk
     S.back_to = S.view
     S.view = "confirm"
-    log("confirm_open", kind=bk.get("kind"))
+    log("confirm_open", scenario=S.get("scen_keep", ""), kind=bk.get("kind"))
     st.rerun()
 
 PRO_TYPES = ["Fastest available pro", "Top-rated pro (4.8★+)", "Experienced pro (500+ jobs)"]
@@ -238,9 +245,10 @@ if S.view == "start":
             if st.button("Try this", key=f"go_{name}", use_container_width=True,
                          type="primary" if name == "Cancelled" else "secondary"):
                 S.scen_keep = name
+                log("scenario_start", scenario=name)
                 S.setdefault("done_by", {}).pop(name, None)
                 S.notif_open = True
-                for k in [k for k in list(S.keys()) if str(k).startswith(("r_work", "r_pro", "iss_", "pw_",
+                for k in [k for k in list(S.keys()) if str(k).startswith(("r_work", "r_pro", "iss_", "pw_", "fit_",
                                                                              "_keep_"))]:
                     S.pop(k, None)
                 go("home"); st.rerun()
@@ -266,6 +274,13 @@ elif S.view == "home":
                     f'<div class="nm">{S.service}</div><div class="dt">{nb["day"]} · {nb["time"]} · {nb["pro"]}</div>'
                     f'<div class="msg">Demo only: nothing was sent to Urban Company.</div></div>',
                     unsafe_allow_html=True)
+        st.markdown("**Was this the right fix for you?**")
+        fit = st.feedback("thumbs", key=f"fit_{scen}")
+        if fit is not None and not S.get(f"fit_logged_{scen}"):
+            S[f"fit_logged_{scen}"] = True
+            log("fix_rating", scenario=scen, helpful=(fit == 1), pro=nb["pro"])
+        if fit is not None:
+            st.caption("Thanks, noted.")
     if scen == "Poor work":
         done = NOW.date()
         S.pw_when = done
@@ -343,7 +358,11 @@ elif S.view == "home":
         if a.button("Book again", type="primary", use_container_width=True):
             go("rebook_later"); st.rerun()
         if b.button("Remind me when due", use_container_width=True):
-            go("remind"); st.rerun()
+            log("reminder_on"); go("remind"); st.rerun()
+        if st.button("No reminders, thanks", use_container_width=True, key="rem_off"):
+            log("reminder_off"); S.rem_off = True
+        if S.get("rem_off"):
+            st.caption("Okay, no reminders. You can turn them on any time.")
     st.markdown('<div class="small" style="margin-top:18px">This prototype never books, never messages Urban '
                 'Company or a professional, and never touches your account. Not built or endorsed by Urban '
                 'Company.</div>', unsafe_allow_html=True)
@@ -419,7 +438,7 @@ elif S.view == "confirm":
         S.setdefault("done_by", {})["Poor work" if bk["kind"] == "redo" else "Cancelled"] = {
                    "day": bk["date"].strftime("%a, %d %b"), "time": bk["time"],
                    "pro": ("Redo · " if bk["kind"] == "redo" else "") + bk["pro"]}
-        log("confirmed", kind=bk["kind"], date=str(bk["date"]), time=bk["time"], pro=bk["pro"])
+        log("confirmed", scenario=S.get("scen_keep", ""), kind=bk["kind"], date=str(bk["date"]), time=bk["time"], pro=bk["pro"])
         S.view = "home"; st.rerun()
     st.caption("Demo: confirming here sends nothing to Urban Company.")
 
